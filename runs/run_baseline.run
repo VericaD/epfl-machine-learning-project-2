@@ -1,7 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=baseline
 #SBATCH --account=cs-433
-#SBATCH --qos=academic
 #SBATCH --partition=h100
 #SBATCH --gres=gpu:1
 #SBATCH --nodes=1
