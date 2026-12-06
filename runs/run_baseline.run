@@ -1,0 +1,33 @@
+#!/bin/bash
+#SBATCH --job-name=baseline
+#SBATCH --account=cs-433
+#SBATCH --qos=academic
+#SBATCH --partition=h100
+#SBATCH --gres=gpu:1
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=6
+#SBATCH --mem=48G
+#SBATCH --time=04:00:00
+#SBATCH --output=logs/%j.out
+#SBATCH --error=logs/%j.out
+# Submit from the repo root, after `mkdir -p logs` (Slurm does not create it):
+#   sbatch runs/run_baseline.run
+
+set -e
+cd "$SLURM_SUBMIT_DIR"
+
+echo "STARTING AT $(date) on $(hostname)"
+nvidia-smi
+
+# Keep the large files off the home quota: data, tokenizer, checkpoints, and uv's package cache
+SCRATCH_DIR="${SCRATCH:-/scratch/$USER}"
+export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$SCRATCH_DIR/nanochat}"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$SCRATCH_DIR/uv-cache}"
+export PATH="$HOME/.local/bin:$PATH"   # where the uv installer puts uv
+echo "NANOCHAT_BASE_DIR=$NANOCHAT_BASE_DIR"
+
+# baseline.sh creates/syncs .venv and activates it itself
+bash runs/baseline.sh
+
+echo "FINISHED AT $(date)"
