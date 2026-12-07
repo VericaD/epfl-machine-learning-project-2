@@ -1,0 +1,7 @@
+# SFT round 1 on d12_baseline. One change vs the baseline mixture per line.
+# Baseline: gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1  (tinygsm = 21K rows)
+# Format: <name> <mixture>   (source:epochs; 0.25 = first 25% of the source)
+B0_rep            gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1
+H1_tinygsm50k     gsm8k:4,mbpp:8,tinygsm_200k:0.25,smoltalk:1
+H1_tinygsm200k    gsm8k:4,mbpp:8,tinygsm_200k:1,smoltalk:1
+H2_metamath60k    gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,metamathqa:0.25
