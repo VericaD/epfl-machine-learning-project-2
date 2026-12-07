@@ -1,0 +1,60 @@
+#!/bin/bash
+#SBATCH --job-name=pretrain_mix
+#SBATCH --account=cs-433
+#SBATCH --qos=academic
+#SBATCH --partition=l40s
+#SBATCH --gres=gpu:1
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=46G
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/%j_pretrain_mix.out
+#SBATCH --error=logs/%j_pretrain_mix.out
+# H3 (CodeParrot in pretraining), small-scale proxy at ISO-FLOPs: only the mixture changes between runs.
+# Default size: d8, 1920 steps x 256 x 1024 tokens = 5.0e8 tokens (12 tokens/param, 5% of B), from
+# `python -m scripts.plan_budget --depth 8`. Then the SAME SFT for every run, evaluation and error analysis.
+#
+#   sbatch runs/pretrain_mix.run d8_fw100      "fineweb:1.0"
+#   sbatch runs/pretrain_mix.run d8_fw80_cp20  "fineweb:0.8,codeparrot:0.2"
+# Overrides (env): DEPTH, ITERS, BATCH, SFT_MIXTURE (default: the baseline SFT mixture)
+
+set -e
+cd "$SLURM_SUBMIT_DIR"
+TAG="${1:?usage: sbatch runs/pretrain_mix.run <tag> <mixture>}"
+MIXTURE="${2:?usage: sbatch runs/pretrain_mix.run <tag> <mixture>}"
+SCRATCH_DIR="${SCRATCH:-/scratch/$USER}"
+export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$SCRATCH_DIR/nanochat}"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$SCRATCH_DIR/uv-cache}"
+export PATH="$HOME/.local/bin:$PATH"
+export OMP_NUM_THREADS=1
+DEPTH="${DEPTH:-8}"
+ITERS="${ITERS:-1920}"
+BATCH="${BATCH:-256}"
+DEVICE_BS="${DEVICE_BS:-16}"
+SFT_MIXTURE="${SFT_MIXTURE:-gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1}"
+source .venv/bin/activate
+mkdir -p results/pretrain
+echo "STARTING AT $(date) | $TAG | d$DEPTH x $ITERS steps x $BATCH | mixture=$MIXTURE | SFT=$SFT_MIXTURE"
+
+# data (CPU; already-built sources are reused) + the fixed tokenizer (already trained by the baseline)
+python -m scripts.prepare_data --config configs/data/data_exp.json --only fineweb,codeparrot,gsm8k,mbpp,tinygsm,smoltalk
+[ -f "$NANOCHAT_BASE_DIR/tokenizer/tokenizer.pkl" ] || python -m scripts.tok_train
+
+python -m scripts.base_train \
+    --depth="$DEPTH" --max-seq-len=1024 --window-pattern=L \
+    --mixture="$MIXTURE" \
+    --num-iterations="$ITERS" --batch-size="$BATCH" \
+    --device-batch-size="$DEVICE_BS" \
+    --model-tag="$TAG" --run=dummy
+
+python -m scripts.chat_sft \
+    --model-tag="$TAG" --output-tag="$TAG" \
+    --mixture="$SFT_MIXTURE" \
+    --device-batch-size="$DEVICE_BS" \
+    --val-every=0 --save-every=-1 --run=dummy
+
+python -m scripts.evaluate --model "sft:$TAG" --output "results/pretrain/${TAG}.json" \
+    --save-outputs "results/pretrain/${TAG}_outputs.jsonl"
+python -m analysis.error_analysis --outputs "results/pretrain/${TAG}_outputs.jsonl" --out "results/analysis/${TAG}"
+echo "FINISHED AT $(date)"
