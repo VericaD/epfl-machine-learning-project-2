@@ -1,0 +1,65 @@
+{
+  "team": "<team name>",
+  "sources": [
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "smoltalk",
+      "kind": "sft",
+      "spec": {
+        "registry": "smoltalk",
+        "max_docs": 46000
+      },
+      "train_docs": 46000,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 21000
+      },
+      "train_docs": 21000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    }
+  ],
+  "notes": "<anything the graders should know about your data: selection, filtering, dedup, repetition, mixtures, ...>",
+  "data_flops": 0.0
+}
