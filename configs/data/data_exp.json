@@ -1,0 +1,15 @@
+{
+  "comment": "Data for H1-H3 experiments. Baseline sources are unchanged; TinyGSM 200K supports H1, MetaMathQA supports H2, and CodeParrot supports H3.",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 4}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "tinygsm_200k": {"registry": "tinygsm", "max_docs": 200000},
+    "metamathqa": {"registry": "metamathqa"},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
+  }
+}
