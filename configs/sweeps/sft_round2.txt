@@ -1,0 +1,7 @@
+# SFT round 2 on d12_baseline. Reference = best of round 1 (H1_tinygsm200k). ONE change vs the reference per line.
+# Reference: gsm8k:4,mbpp:8,tinygsm_200k:1,smoltalk:1   (final 12.94, python_math 45.0, C_SFT 6.9e16)
+# Format: <name> <mixture>
+R2_ref_rep        gsm8k:4,mbpp:8,tinygsm_200k:1,smoltalk:1
+H1_tinygsm700k    gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1
+H4_no_smoltalk    gsm8k:4,mbpp:8,tinygsm_200k:1
+H2_metamath_on_ref gsm8k:4,mbpp:8,tinygsm_200k:1,smoltalk:1,metamathqa:0.25
