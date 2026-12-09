@@ -1,0 +1,5 @@
+# Scale check 2: the SFT reference R (TinyGSM 700K) on the d8_fw100 base (5% of B). Compare with
+# d12_baseline + R (34% of B, 21.12) and d12_fs_fw + R (81% of B, round 3): score vs C_pretrain with a strong SFT.
+#   sbatch --export=ALL,BASE_TAG=d8_fw100 runs/sft_sweep.run configs/sweeps/scale_check_700k.txt     (vdimitro: holds d8_fw100)
+# Format: <name> <mixture>
+S700_on_d8        gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1

@@ -1,0 +1,7 @@
+# SFT round 3b on d12_baseline: arithmetic chain H4 -> H5. Reference R = gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1 (21.12).
+# H4_700k = R without SmolTalk (round 2: calculator use 0 -> 23/40 on arithmetic, but the model keeps going after the right number).
+# H5_short = H4_700k + GSM8K train problems with 1-2 calculator calls (my_filters:gsm8k_le2_calls), x8: teaches "compute, then stop".
+#   sbatch runs/sft_sweep.run configs/sweeps/sft_round3b.txt          (ebarde)
+# Format: <name> <mixture>
+H4_700k           gsm8k:4,mbpp:8,tinygsm_700k:1
+H5_short          gsm8k:4,mbpp:8,tinygsm_700k:1,gsm8k_short:8

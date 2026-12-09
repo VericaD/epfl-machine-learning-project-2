@@ -1,0 +1,6 @@
+# SFT round 3a on d12_baseline. Reference R = H1_tinygsm700k: gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1 (final 21.12, C_SFT 1.63e17).
+# tinygsm_700k = the whole TinyGSM shard of the catalog (679K rows): more TinyGSM can only come from repetition.
+#   sbatch runs/sft_sweep.run configs/sweeps/sft_round3a.txt          (ebarde: holds d12_baseline)
+# Format: <name> <mixture>
+R3_ref_rep        gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1
+H1_700k_x2        gsm8k:4,mbpp:8,tinygsm_700k:2,smoltalk:1

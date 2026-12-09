@@ -1,0 +1,7 @@
+# SFT round 3c on d12_baseline. Reference R = gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1 (21.12).
+# H2_700k = R + MetaMathQA 58K (round 2 on the 200K reference: gsm8k +5.7, python_math -7.5): does it hold at 700K?
+# COMBO   = every round-3 change together (TinyGSM x2, no SmolTalk, short GSM8K x8, MetaMathQA 58K): are the gains additive?
+#   sbatch runs/sft_sweep.run configs/sweeps/sft_round3c.txt          (ebarde)
+# Format: <name> <mixture>
+H2_700k           gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1,metamathqa:0.25
+COMBO             gsm8k:4,mbpp:8,tinygsm_700k:2,gsm8k_short:8,metamathqa:0.25
