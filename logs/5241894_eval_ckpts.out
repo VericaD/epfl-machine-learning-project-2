@@ -1,0 +1,370 @@
+STARTING AT mar 08 déc 2026 23:17:47 CET | TAG=d12_baseline | NANOCHAT_BASE_DIR=/scratch/ebarde/nanochat
+SFT checkpoints found: 25
+50
+75
+85
+2026-12-08 23:17:58,388 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 23:17:58,389 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/ebarde/nanochat/base_checkpoints/d12_baseline with step 2520
+2026-12-08 23:17:59,091 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: base:d12_baseline | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 1.95% | 26s
+  [512/638] running accuracy 1.17% | 55s
+  [638/638] running accuracy 0.94% | 72s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:   0.00%  (n=200)
+             math/arithmetic:   0.50%  (n=200)
+             math/gsm8k_easy:   3.40%  (n=147)
+                 family code:   0.00%
+                 family math:   1.95%
+                 FINAL SCORE:   0.98
+--------------------------------------------------------------------------------
+      inference tokens: mean 556 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 1.28e+11 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 0.000e+00 FLOPs (  0.00% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.022e+18 FLOPs ( 34.08% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 72s
+Wrote results/sft_ckpt/d12_baseline/step0_base.json
+Wrote results/sft_ckpt/d12_baseline/step0_base_outputs.jsonl
+2026-12-08 23:19:15,483 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 23:19:15,483 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/ebarde/nanochat/chatsft_checkpoints/d12_baseline with step 25
+2026-12-08 23:19:15,914 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:d12_baseline:25 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 7.81% | 22s
+  [512/638] running accuracy 5.86% | 39s
+  [638/638] running accuracy 5.02% | 50s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:   5.00%  (n=200)
+             math/arithmetic:   9.50%  (n=200)
+             math/gsm8k_easy:   2.04%  (n=147)
+                 family code:   2.50%
+                 family math:   5.77%
+                 FINAL SCORE:   4.14
+--------------------------------------------------------------------------------
+      inference tokens: mean 333 / max 665 per problem (allowance 16,384; inference FLOPs, not charged: 7.60e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 1.014e+16 FLOPs (  0.34% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.033e+18 FLOPs ( 34.42% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 50s
+Wrote results/sft_ckpt/d12_baseline/step25.json
+Wrote results/sft_ckpt/d12_baseline/step25_outputs.jsonl
+{
+ "arithmetic": {
+  "acc": 0.095,
+  "copied_number_from_question": 131,
+  "far_off": 33,
+  "correct": 19,
+  "right_magnitude": 12,
+  "sign_error": 3,
+  "degenerate_number": 2
+ },
+ "gsm8k_easy": {
+  "acc": 0.02,
+  "far_off": 79,
+  "right_magnitude": 31,
+  "copied_number_from_question": 25,
+  "degenerate_number": 7,
+  "correct": 3,
+  "no_answer": 2
+ },
+ "python_math": {
+  "acc": 0.05,
+  "wrong:wrong_computation": 117,
+  "wrong:returns_a_number_from_question": 20,
+  "syntax:other": 17,
+  "syntax:degenerate_repetition": 13,
+  "runtime:NameError": 11,
+  "correct": 10,
+  "wrong:non_numeric_return": 7,
+  "runtime:UnboundLocalError": 2,
+  "syntax:truncated_at_512": 2,
+  "runtime:ZeroDivisionError": 1
+ },
+ "mbpp_easy": {
+  "acc": 0.0,
+  "runtime:TypeError": 31,
+  "wrong:fails_visible_test": 20,
+  "syntax:degenerate_repetition": 17,
+  "syntax:other": 6,
+  "passes_visible_fails_hidden": 4,
+  "runtime:AttributeError": 4,
+  "syntax:truncated_at_512": 4,
+  "wrong_or_missing_function_name": 3,
+  "runtime:UnboundLocalError": 2
+ }
+}
+{"1d composite (a op b) op c": {"correct": 0, "n": 13}, "2d minus": {"correct": 4, "n": 37}, "2d plus": {"correct": 4, "n": 39}, "2d times": {"correct": 1, "n": 43}, "3d minus": {"correct": 8, "n": 33}, "3d plus": {"correct": 2, "n": 35}}
+Wrote results/analysis/d12_baseline_step25/summary.json and results/analysis/d12_baseline_step25/report.md
+2026-12-08 23:20:17,181 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 23:20:17,182 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/ebarde/nanochat/chatsft_checkpoints/d12_baseline with step 50
+2026-12-08 23:20:17,603 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:d12_baseline:50 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 1.95% | 24s
+  [512/638] running accuracy 3.52% | 66s
+  [638/638] running accuracy 3.13% | 98s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:   5.50%  (n=200)
+             math/arithmetic:   2.00%  (n=200)
+             math/gsm8k_easy:   3.40%  (n=147)
+                 family code:   2.75%
+                 family math:   2.70%
+                 FINAL SCORE:   2.73
+--------------------------------------------------------------------------------
+      inference tokens: mean 427 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 9.81e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 2.029e+16 FLOPs (  0.68% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.043e+18 FLOPs ( 34.76% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 98s
+Wrote results/sft_ckpt/d12_baseline/step50.json
+Wrote results/sft_ckpt/d12_baseline/step50_outputs.jsonl
+{
+ "arithmetic": {
+  "acc": 0.02,
+  "copied_number_from_question": 168,
+  "far_off": 16,
+  "right_magnitude": 11,
+  "correct": 4,
+  "close_<10%": 1
+ },
+ "gsm8k_easy": {
+  "acc": 0.034,
+  "far_off": 58,
+  "right_magnitude": 42,
+  "copied_number_from_question": 32,
+  "degenerate_number": 6,
+  "correct": 5,
+  "close_<10%": 3,
+  "no_answer": 1
+ },
+ "python_math": {
+  "acc": 0.055,
+  "wrong:wrong_computation": 52,
+  "runtime:NameError": 52,
+  "wrong:non_numeric_return": 48,
+  "syntax:degenerate_repetition": 17,
+  "correct": 11,
+  "syntax:other": 8,
+  "runtime:UnboundLocalError": 6,
+  "wrong:returns_a_number_from_question": 3,
+  "runtime:timeout": 2,
+  "runtime:ZeroDivisionError": 1
+ },
+ "mbpp_easy": {
+  "acc": 0.0,
+  "runtime:TypeError": 22,
+  "syntax:degenerate_repetition": 17,
+  "wrong:fails_visible_test": 16,
+  "syntax:truncated_at_512": 10,
+  "syntax:other": 8,
+  "runtime:NameError": 3,
+  "passes_visible_fails_hidden": 3,
+  "runtime:AttributeError": 3,
+  "runtime:UnboundLocalError": 3,
+  "runtime:IndexError": 2,
+  "runtime:timeout": 2,
+  "runtime:ModuleNotFoundError": 1,
+  "runtime:RecursionError": 1
+ }
+}
+{"1d composite (a op b) op c": {"correct": 1, "n": 13}, "2d minus": {"correct": 0, "n": 37}, "2d plus": {"correct": 2, "n": 39}, "2d times": {"correct": 1, "n": 43}, "3d minus": {"correct": 0, "n": 33}, "3d plus": {"correct": 0, "n": 35}}
+Wrote results/analysis/d12_baseline_step50/summary.json and results/analysis/d12_baseline_step50/report.md
+2026-12-08 23:22:11,910 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 23:22:11,910 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/ebarde/nanochat/chatsft_checkpoints/d12_baseline with step 75
+2026-12-08 23:22:12,327 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:d12_baseline:75 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 1.95% | 16s
+  [512/638] running accuracy 7.23% | 33s
+  [638/638] running accuracy 7.37% | 43s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:  17.50%  (n=200)
+             math/arithmetic:   2.00%  (n=200)
+             math/gsm8k_easy:   5.44%  (n=147)
+                 family code:   8.75%
+                 family math:   3.72%
+                 FINAL SCORE:   6.24
+--------------------------------------------------------------------------------
+      inference tokens: mean 248 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 5.62e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 3.043e+16 FLOPs (  1.01% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.053e+18 FLOPs ( 35.09% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 43s
+Wrote results/sft_ckpt/d12_baseline/step75.json
+Wrote results/sft_ckpt/d12_baseline/step75_outputs.jsonl
+{
+ "arithmetic": {
+  "acc": 0.02,
+  "copied_number_from_question": 148,
+  "far_off": 28,
+  "right_magnitude": 18,
+  "correct": 4,
+  "degenerate_number": 2
+ },
+ "gsm8k_easy": {
+  "acc": 0.054,
+  "far_off": 59,
+  "right_magnitude": 55,
+  "copied_number_from_question": 16,
+  "correct": 8,
+  "degenerate_number": 5,
+  "no_answer": 2,
+  "close_<10%": 2
+ },
+ "python_math": {
+  "acc": 0.175,
+  "wrong:wrong_computation": 105,
+  "correct": 35,
+  "wrong:returns_a_number_from_question": 19,
+  "wrong:non_numeric_return": 15,
+  "runtime:NameError": 14,
+  "syntax:other": 6,
+  "runtime:UnboundLocalError": 2,
+  "syntax:degenerate_repetition": 2,
+  "runtime:ZeroDivisionError": 1,
+  "syntax:truncated_at_512": 1
+ },
+ "mbpp_easy": {
+  "acc": 0.0,
+  "runtime:TypeError": 30,
+  "wrong:fails_visible_test": 20,
+  "syntax:other": 18,
+  "syntax:degenerate_repetition": 10,
+  "runtime:AttributeError": 3,
+  "wrong_or_missing_function_name": 2,
+  "syntax:truncated_at_512": 2,
+  "runtime:NameError": 2,
+  "runtime:SyntaxError": 1,
+  "passes_visible_fails_hidden": 1,
+  "runtime:IndexError": 1,
+  "runtime:UnboundLocalError": 1
+ }
+}
+{"1d composite (a op b) op c": {"correct": 1, "n": 13}, "2d minus": {"correct": 0, "n": 37}, "2d plus": {"correct": 2, "n": 39}, "2d times": {"correct": 1, "n": 43}, "3d minus": {"correct": 0, "n": 33}, "3d plus": {"correct": 0, "n": 35}}
+Wrote results/analysis/d12_baseline_step75/summary.json and results/analysis/d12_baseline_step75/report.md
+2026-12-08 23:23:05,241 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 23:23:05,241 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/ebarde/nanochat/chatsft_checkpoints/d12_baseline with step 85
+2026-12-08 23:23:05,733 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:d12_baseline:85 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 1.56% | 16s
+  [512/638] running accuracy 8.01% | 32s
+  [638/638] running accuracy 7.52% | 49s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:  18.00%  (n=200)
+             math/arithmetic:   1.50%  (n=200)
+             math/gsm8k_easy:   6.12%  (n=147)
+                 family code:   9.00%
+                 family math:   3.81%
+                 FINAL SCORE:   6.41
+--------------------------------------------------------------------------------
+      inference tokens: mean 257 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 5.82e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 3.449e+16 FLOPs (  1.15% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.057e+18 FLOPs ( 35.23% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 49s
+Wrote results/sft_ckpt/d12_baseline/step85.json
+Wrote results/sft_ckpt/d12_baseline/step85_outputs.jsonl
+{
+ "arithmetic": {
+  "acc": 0.015,
+  "copied_number_from_question": 149,
+  "far_off": 27,
+  "right_magnitude": 20,
+  "correct": 3,
+  "no_answer": 1
+ },
+ "gsm8k_easy": {
+  "acc": 0.061,
+  "right_magnitude": 59,
+  "far_off": 55,
+  "copied_number_from_question": 15,
+  "correct": 9,
+  "degenerate_number": 7,
+  "no_answer": 1,
+  "close_<10%": 1
+ },
+ "python_math": {
+  "acc": 0.18,
+  "wrong:wrong_computation": 104,
+  "correct": 36,
+  "wrong:non_numeric_return": 17,
+  "wrong:returns_a_number_from_question": 15,
+  "runtime:NameError": 11,
+  "syntax:degenerate_repetition": 7,
+  "syntax:other": 5,
+  "runtime:ZeroDivisionError": 2,
+  "runtime:UnboundLocalError": 2,
+  "syntax:truncated_at_512": 1
+ },
+ "mbpp_easy": {
+  "acc": 0.0,
+  "syntax:other": 23,
+  "runtime:TypeError": 21,
+  "wrong:fails_visible_test": 20,
+  "syntax:degenerate_repetition": 11,
+  "runtime:NameError": 6,
+  "passes_visible_fails_hidden": 2,
+  "wrong_or_missing_function_name": 2,
+  "runtime:AttributeError": 2,
+  "syntax:truncated_at_512": 2,
+  "runtime:IndexError": 1,
+  "runtime:SyntaxError": 1
+ }
+}
+{"1d composite (a op b) op c": {"correct": 1, "n": 13}, "2d minus": {"correct": 0, "n": 37}, "2d plus": {"correct": 1, "n": 39}, "2d times": {"correct": 1, "n": 43}, "3d minus": {"correct": 0, "n": 33}, "3d plus": {"correct": 0, "n": 35}}
+Wrote results/analysis/d12_baseline_step85/summary.json and results/analysis/d12_baseline_step85/report.md
+2026-12-08 23:24:04,009 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 23:24:04,010 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/ebarde/nanochat/chatsft_checkpoints/d12_baseline with step 85
+2026-12-08 23:24:04,410 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Wrote 160 raw generations to results/raw/d12_baseline_raw.jsonl
+      subset | n | correct | uses calculator | has #### | hit max tokens | mean gen. tokens
+  arithmetic | 40 | 1 | 0 | 0 | 10 | 246
+  gsm8k_easy | 40 | 2 | 34 | 28 | 7 | 199
+   mbpp_easy | 40 | 0 | 0 | 0 | 5 | 146
+ python_math | 40 | 12 | 0 | 0 | 4 | 165
+2026-12-08 23:24:34,472 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 23:24:34,472 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/ebarde/nanochat/chatsft_checkpoints/d12_baseline with step 25
+2026-12-08 23:24:34,876 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Wrote 160 raw generations to results/raw/d12_baseline_step25_raw.jsonl
+      subset | n | correct | uses calculator | has #### | hit max tokens | mean gen. tokens
+  arithmetic | 40 | 3 | 8 | 4 | 31 | 433
+  gsm8k_easy | 40 | 1 | 34 | 23 | 17 | 300
+   mbpp_easy | 40 | 0 | 0 | 0 | 9 | 157
+ python_math | 40 | 4 | 0 | 0 | 7 | 183
+| run | arithmetic | gsm8k_easy | python_math | mbpp_easy | final | arith: copies operand | mbpp: valid syntax | mbpp: passes visible test | pymath: valid syntax | hit 512 tok |
+|---|---|---|---|---|---|---|---|---|---|---|
+| step0_base_outputs.jsonl | 0.5 | 3.4 | 0.0 | 0.0 | 0.98 | 82% | 13% | 0% | 0% | 100% |
+| step25_outputs.jsonl | 9.5 | 2.0 | 5.0 | 0.0 | 4.14 | 66% | 70% | 4% | 84% | 44% |
+| step50_outputs.jsonl | 2.0 | 3.4 | 5.5 | 0.0 | 2.73 | 84% | 62% | 3% | 88% | 65% |
+| step75_outputs.jsonl | 2.0 | 5.4 | 17.5 | 0.0 | 6.24 | 74% | 67% | 1% | 96% | 21% |
+| step85_outputs.jsonl | 1.5 | 6.1 | 18.0 | 0.0 | 6.41 | 74% | 60% | 2% | 94% | 20% |
+FINISHED AT mar 08 déc 2026 23:25:46 CET

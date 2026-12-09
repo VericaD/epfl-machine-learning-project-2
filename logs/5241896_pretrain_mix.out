@@ -1,0 +1,34 @@
+STARTING AT mar 08 déc 2026 23:18:29 CET | d8_fw100 | d8 x 1920 steps x 256 | mixture=fineweb:1.0 | SFT=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1
+=== pretrain source 'fineweb': {'registry': 'fineweb', 'num_shards': 4}
+[fineweb] already built (fingerprint 3ffcc40e161c), skipping
+=== pretrain source 'codeparrot': {'registry': 'codeparrot', 'num_shards': 4}
+Downloaded 00002.parquet
+Downloaded 00003.parquet
+Attempt 1/8 failed for https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/0.parquet: [Errno 2] No such file or directory: '/scratch/ebarde/nanochat/raw/codeparrot--codeparrot-clean/default/train/00000.parquet.tmp' -> '/scratch/ebarde/nanochat/raw/codeparrot--codeparrot-clean/default/train/00000.parquet'
+Downloaded 00000.parquet
+Attempt 1/8 failed for https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/1.parquet: [Errno 2] No such file or directory: '/scratch/ebarde/nanochat/raw/codeparrot--codeparrot-clean/default/train/00001.parquet.tmp' -> '/scratch/ebarde/nanochat/raw/codeparrot--codeparrot-clean/default/train/00001.parquet'
+Downloaded 00001.parquet
+Traceback (most recent call last):
+  File "/home/ebarde/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/ebarde/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/scripts/prepare_data.py", line 246, in <module>
+    manifests = build_config(config, only=set(args.only.split(",")) if args.only else None,
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/scripts/prepare_data.py", line 208, in build_config
+    manifests[(kind, name)] = build_source(name, kind, spec, parts, to_doc, list(suites),
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/nanochat/datapipe.py", line 377, in build_source
+    outputs.append({"file": os.path.relpath(path, tmp_dir), "bytes": os.path.getsize(path), "content_sha256": content_sha256(path)})
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/nanochat/datapipe.py", line 117, in content_sha256
+    for text in pf.read_row_group(i, columns=["text"]).column(0).to_pylist():
+  File "/scratch/ebarde/venvs/cs433/lib/python3.10/site-packages/pyarrow/parquet/core.py", line 483, in read_row_group
+    return self.reader.read_row_group(i, column_indices=column_indices,
+  File "pyarrow/_parquet.pyx", line 1818, in pyarrow._parquet.ParquetReader.read_row_group
+  File "pyarrow/_parquet.pyx", line 1854, in pyarrow._parquet.ParquetReader.read_row_groups
+  File "pyarrow/error.pxi", line 155, in pyarrow.lib.pyarrow_internal_check_status
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+OSError: Unexpected end of stream: Page was smaller (3242567) than expected (3712762)
+[codeparrot] part 1/4: 49,796 unique documents, 0 contaminated
+[codeparrot] part 2/4: 48,161 unique documents, 0 contaminated
+[codeparrot] part 3/4: 46,899 unique documents, 0 contaminated
+[codeparrot] part 4/4: 48,409 unique documents, 0 contaminated

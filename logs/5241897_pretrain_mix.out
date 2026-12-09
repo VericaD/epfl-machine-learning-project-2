@@ -1,0 +1,30 @@
+STARTING AT mar 08 déc 2026 23:18:29 CET | d8_fw80_cp20 | d8 x 1920 steps x 256 | mixture=fineweb:0.8,codeparrot:0.2 | SFT=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1
+=== pretrain source 'fineweb': {'registry': 'fineweb', 'num_shards': 4}
+[fineweb] already built (fingerprint 3ffcc40e161c), skipping
+=== pretrain source 'codeparrot': {'registry': 'codeparrot', 'num_shards': 4}
+Downloaded 00000.parquet
+Downloaded 00001.parquet
+Attempt 1/8 failed for https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/2.parquet: [Errno 2] No such file or directory: '/scratch/ebarde/nanochat/raw/codeparrot--codeparrot-clean/default/train/00002.parquet.tmp' -> '/scratch/ebarde/nanochat/raw/codeparrot--codeparrot-clean/default/train/00002.parquet'
+Downloaded 00002.parquet
+Attempt 1/8 failed for https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/3.parquet: [Errno 2] No such file or directory: '/scratch/ebarde/nanochat/raw/codeparrot--codeparrot-clean/default/train/00003.parquet.tmp' -> '/scratch/ebarde/nanochat/raw/codeparrot--codeparrot-clean/default/train/00003.parquet'
+Downloaded 00003.parquet
+Traceback (most recent call last):
+  File "/home/ebarde/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/ebarde/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/scripts/prepare_data.py", line 246, in <module>
+    manifests = build_config(config, only=set(args.only.split(",")) if args.only else None,
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/scripts/prepare_data.py", line 208, in build_config
+    manifests[(kind, name)] = build_source(name, kind, spec, parts, to_doc, list(suites),
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/nanochat/datapipe.py", line 372, in build_source
+    shutil.rmtree(spill_dir)
+  File "/home/ebarde/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/shutil.py", line 715, in rmtree
+    onerror(os.lstat, path, sys.exc_info())
+  File "/home/ebarde/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/shutil.py", line 713, in rmtree
+    orig_st = os.lstat(path)
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/ebarde/nanochat/data/codeparrot.spill'
+[codeparrot] part 1/4: 49,796 unique documents, 0 contaminated
+[codeparrot] part 2/4: 48,161 unique documents, 0 contaminated
+[codeparrot] part 3/4: 46,899 unique documents, 0 contaminated
+[codeparrot] part 4/4: 48,409 unique documents, 0 contaminated
