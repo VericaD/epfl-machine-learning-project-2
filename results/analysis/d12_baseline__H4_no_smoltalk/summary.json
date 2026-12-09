@@ -1,0 +1,101 @@
+{
+  "outputs": "results/sft/d12_baseline__H4_no_smoltalk_outputs.jsonl",
+  "subsets": {
+    "arithmetic": {
+      "n": 200,
+      "correct": 7,
+      "categories": {
+        "copied_number_from_question": 73,
+        "right_magnitude": 53,
+        "far_off": 49,
+        "close_<10%": 8,
+        "correct": 7,
+        "no_answer": 6,
+        "degenerate_number": 3,
+        "sign_error": 1
+      },
+      "truncated_512": 87,
+      "accuracy": 0.035,
+      "tokens_mean": 300.775,
+      "tokens_median": 184
+    },
+    "gsm8k_easy": {
+      "n": 147,
+      "correct": 8,
+      "categories": {
+        "right_magnitude": 66,
+        "far_off": 52,
+        "copied_number_from_question": 14,
+        "correct": 8,
+        "degenerate_number": 5,
+        "close_<10%": 2
+      },
+      "truncated_512": 15,
+      "accuracy": 0.05442176870748299,
+      "tokens_mean": 220.70068027210885,
+      "tokens_median": 174
+    },
+    "python_math": {
+      "n": 200,
+      "correct": 104,
+      "categories": {
+        "correct": 104,
+        "wrong:wrong_computation": 75,
+        "wrong:returns_a_number_from_question": 19,
+        "runtime:NameError": 2
+      },
+      "truncated_512": 0,
+      "accuracy": 0.52,
+      "tokens_mean": 179.465,
+      "tokens_median": 176
+    },
+    "mbpp_easy": {
+      "n": 91,
+      "correct": 0,
+      "categories": {
+        "runtime:TypeError": 26,
+        "syntax:other": 23,
+        "wrong:fails_visible_test": 13,
+        "syntax:degenerate_repetition": 9,
+        "runtime:NameError": 7,
+        "syntax:truncated_at_512": 6,
+        "runtime:timeout": 2,
+        "runtime:IndexError": 1,
+        "runtime:AttributeError": 1,
+        "wrong_or_missing_function_name": 1,
+        "runtime:SyntaxError": 1,
+        "runtime:UnboundLocalError": 1
+      },
+      "truncated_512": 17,
+      "accuracy": 0.0,
+      "tokens_mean": 251.26373626373626,
+      "tokens_median": 180
+    }
+  },
+  "arithmetic_by_type": {
+    "1d composite (a op b) op c": {
+      "correct": 1,
+      "n": 13
+    },
+    "2d minus": {
+      "correct": 0,
+      "n": 37
+    },
+    "2d plus": {
+      "correct": 3,
+      "n": 39
+    },
+    "2d times": {
+      "correct": 0,
+      "n": 43
+    },
+    "3d minus": {
+      "correct": 0,
+      "n": 33
+    },
+    "3d plus": {
+      "correct": 3,
+      "n": 35
+    }
+  }
+}
