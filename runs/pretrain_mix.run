@@ -11,13 +11,18 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/%j_pretrain_mix.out
 #SBATCH --error=logs/%j_pretrain_mix.out
-# H3 (CodeParrot in pretraining), small-scale proxy at ISO-FLOPs: only the mixture changes between runs.
-# Default size: d8, 1920 steps x 256 x 1024 tokens = 5.0e8 tokens (12 tokens/param, 5% of B), from
-# `python -m scripts.plan_budget --depth 8`. Then the SAME SFT for every run, evaluation and error analysis.
+# Pretraining-data runs: pretraining on <mixture>, then the SAME SFT for every run, evaluation, error analysis, raw traces.
+# Only the pretraining mixture changes between runs that are compared (iso-FLOP: same depth, steps, batch).
 #
+# H3 (closed), d8 proxy, 1920 steps x 256 x 1024 = 5.0e8 tokens (5% of B):
 #   sbatch runs/pretrain_mix.run d8_fw100      "fineweb:1.0"
 #   sbatch runs/pretrain_mix.run d8_fw80_cp20  "fineweb:0.8,codeparrot:0.2"
-# Overrides (env): DEPTH, ITERS, BATCH, SFT_MIXTURE (default: best SFT mixture of round 1)
+# Final scale (round 3), d12, 6000 steps x 512 x 1024 = 3.15e9 tokens: C_pretrain 2.434e18 (81.1% of B), which leaves
+# 5.66e17 for SFT (TinyGSM 700K SFT = 1.63e17, x2 epochs ~3.2e17) -> every pipeline stays within B. ~6 h on L40S + data.
+#   sbatch --time=20:00:00 --export=ALL,DEPTH=12,ITERS=6000,BATCH=512,DEVICE_BS=32,SAVE_EVERY=1500 runs/pretrain_mix.run d12_fs_fw      "fineweb6:1.0"
+#   sbatch --time=20:00:00 --export=ALL,DEPTH=12,ITERS=6000,BATCH=512,DEVICE_BS=32,SAVE_EVERY=1500 runs/pretrain_mix.run d12_fs_fw70_fm30 "fineweb6:0.7,finemath:0.3"
+# SAVE_EVERY=1500: intermediate checkpoints, so a killed job can resume (base_train --resume-from-step) instead of restarting.
+# Overrides (env): DEPTH, ITERS, BATCH, DEVICE_BS, SAVE_EVERY, SFT_MIXTURE (default: current SFT reference, H1_tinygsm700k)
 
 set -e
 cd "$SLURM_SUBMIT_DIR"
@@ -32,21 +37,20 @@ DEPTH="${DEPTH:-8}"
 ITERS="${ITERS:-1920}"
 BATCH="${BATCH:-256}"
 DEVICE_BS="${DEVICE_BS:-16}"
-SFT_MIXTURE="${SFT_MIXTURE:-gsm8k:4,mbpp:8,tinygsm_200k:1,smoltalk:1}"   # best SFT of round 1 (H1_tinygsm200k)
+SFT_MIXTURE="${SFT_MIXTURE:-gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1}"   # SFT reference since round 2 (H1_tinygsm700k, 21.12)
 source .venv/bin/activate
-mkdir -p results/pretrain "$NANOCHAT_BASE_DIR"
+mkdir -p results/pretrain results/raw "$NANOCHAT_BASE_DIR"
 echo "STARTING AT $(date) | $TAG | d$DEPTH x $ITERS steps x $BATCH | mixture=$MIXTURE | SFT=$SFT_MIXTURE"
 
-# data (CPU; already-built sources are reused) + the fixed tokenizer (already trained by the baseline)
-# flock: the two H3 jobs run in parallel and must not build codeparrot at the same time (crash of jobs 5241896/7)
-flock "$NANOCHAT_BASE_DIR/.prepare_data.lock" python -m scripts.prepare_data --config configs/data/data_exp.json --only fineweb,codeparrot,gsm8k,mbpp,tinygsm_200k,smoltalk
+# data (CPU; already-built sources are reused), one lock per source (runs/build_sources.sh), + the fixed tokenizer
+bash runs/build_sources.sh configs/data/data_exp.json "$MIXTURE,$SFT_MIXTURE"
 [ -f "$NANOCHAT_BASE_DIR/tokenizer/tokenizer.pkl" ] || python -m scripts.tok_train
 
 python -m scripts.base_train \
     --depth="$DEPTH" --max-seq-len=1024 --window-pattern=L \
     --mixture="$MIXTURE" \
     --num-iterations="$ITERS" --batch-size="$BATCH" \
-    --device-batch-size="$DEVICE_BS" \
+    --device-batch-size="$DEVICE_BS" --save-every="${SAVE_EVERY:--1}" \
     --model-tag="$TAG" --run=dummy
 
 python -m scripts.chat_sft \
@@ -58,4 +62,6 @@ python -m scripts.chat_sft \
 python -m scripts.evaluate --model "sft:$TAG" --output "results/pretrain/${TAG}.json" \
     --save-outputs "results/pretrain/${TAG}_outputs.jsonl"
 python -m analysis.error_analysis --outputs "results/pretrain/${TAG}_outputs.jsonl" --out "results/analysis/${TAG}"
+# raw traces (40 problems/subset): calculator use and #### in arithmetic, lost by --save-outputs
+python -m analysis.dump_generations --model "sft:$TAG" --per-subset 40 --out "results/raw/${TAG}_raw.jsonl"
 echo "FINISHED AT $(date)"
