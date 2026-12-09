@@ -1,0 +1,106 @@
+{
+  "outputs": "results/sft/d8_fw100__S_ref_on_d8_outputs.jsonl",
+  "subsets": {
+    "arithmetic": {
+      "n": 200,
+      "correct": 6,
+      "categories": {
+        "copied_number_from_question": 108,
+        "far_off": 48,
+        "right_magnitude": 34,
+        "correct": 6,
+        "close_<10%": 3,
+        "sign_error": 1
+      },
+      "truncated_512": 133,
+      "accuracy": 0.03,
+      "tokens_mean": 401.695,
+      "tokens_median": 524
+    },
+    "gsm8k_easy": {
+      "n": 147,
+      "correct": 7,
+      "categories": {
+        "right_magnitude": 68,
+        "far_off": 40,
+        "copied_number_from_question": 21,
+        "degenerate_number": 9,
+        "correct": 7,
+        "close_<10%": 1,
+        "no_answer": 1
+      },
+      "truncated_512": 27,
+      "accuracy": 0.047619047619047616,
+      "tokens_mean": 253.37414965986395,
+      "tokens_median": 176
+    },
+    "python_math": {
+      "n": 200,
+      "correct": 102,
+      "categories": {
+        "correct": 102,
+        "wrong:wrong_computation": 76,
+        "wrong:returns_a_number_from_question": 12,
+        "syntax:other": 4,
+        "syntax:degenerate_repetition": 3,
+        "syntax:truncated_at_512": 1,
+        "wrong:non_numeric_return": 1,
+        "runtime:NameError": 1
+      },
+      "truncated_512": 5,
+      "accuracy": 0.51,
+      "tokens_mean": 187.39,
+      "tokens_median": 176
+    },
+    "mbpp_easy": {
+      "n": 91,
+      "correct": 0,
+      "categories": {
+        "wrong:fails_visible_test": 27,
+        "runtime:TypeError": 23,
+        "syntax:other": 17,
+        "syntax:degenerate_repetition": 5,
+        "runtime:NameError": 5,
+        "syntax:truncated_at_512": 4,
+        "runtime:UnboundLocalError": 2,
+        "runtime:IndexError": 2,
+        "runtime:AttributeError": 1,
+        "runtime:ModuleNotFoundError": 1,
+        "wrong_or_missing_function_name": 1,
+        "runtime:ValueError": 1,
+        "runtime:SyntaxError": 1,
+        "passes_visible_fails_hidden": 1
+      },
+      "truncated_512": 18,
+      "accuracy": 0.0,
+      "tokens_mean": 241.56043956043956,
+      "tokens_median": 165
+    }
+  },
+  "arithmetic_by_type": {
+    "1d composite (a op b) op c": {
+      "correct": 0,
+      "n": 13
+    },
+    "2d minus": {
+      "correct": 0,
+      "n": 37
+    },
+    "2d plus": {
+      "correct": 2,
+      "n": 39
+    },
+    "2d times": {
+      "correct": 3,
+      "n": 43
+    },
+    "3d minus": {
+      "correct": 0,
+      "n": 33
+    },
+    "3d plus": {
+      "correct": 1,
+      "n": 35
+    }
+  }
+}
