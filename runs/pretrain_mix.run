@@ -17,7 +17,7 @@
 #
 #   sbatch runs/pretrain_mix.run d8_fw100      "fineweb:1.0"
 #   sbatch runs/pretrain_mix.run d8_fw80_cp20  "fineweb:0.8,codeparrot:0.2"
-# Overrides (env): DEPTH, ITERS, BATCH, SFT_MIXTURE (default: the baseline SFT mixture)
+# Overrides (env): DEPTH, ITERS, BATCH, SFT_MIXTURE (default: best SFT mixture of round 1)
 
 set -e
 cd "$SLURM_SUBMIT_DIR"
@@ -32,13 +32,14 @@ DEPTH="${DEPTH:-8}"
 ITERS="${ITERS:-1920}"
 BATCH="${BATCH:-256}"
 DEVICE_BS="${DEVICE_BS:-16}"
-SFT_MIXTURE="${SFT_MIXTURE:-gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1}"
+SFT_MIXTURE="${SFT_MIXTURE:-gsm8k:4,mbpp:8,tinygsm_200k:1,smoltalk:1}"   # best SFT of round 1 (H1_tinygsm200k)
 source .venv/bin/activate
-mkdir -p results/pretrain
+mkdir -p results/pretrain "$NANOCHAT_BASE_DIR"
 echo "STARTING AT $(date) | $TAG | d$DEPTH x $ITERS steps x $BATCH | mixture=$MIXTURE | SFT=$SFT_MIXTURE"
 
 # data (CPU; already-built sources are reused) + the fixed tokenizer (already trained by the baseline)
-python -m scripts.prepare_data --config configs/data/data_exp.json --only fineweb,codeparrot,gsm8k,mbpp,tinygsm,smoltalk
+# flock: the two H3 jobs run in parallel and must not build codeparrot at the same time (crash of jobs 5241896/7)
+flock "$NANOCHAT_BASE_DIR/.prepare_data.lock" python -m scripts.prepare_data --config configs/data/data_exp.json --only fineweb,codeparrot,gsm8k,mbpp,tinygsm_200k,smoltalk
 [ -f "$NANOCHAT_BASE_DIR/tokenizer/tokenizer.pkl" ] || python -m scripts.tok_train
 
 python -m scripts.base_train \

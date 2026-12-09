@@ -8,7 +8,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=46G
-#SBATCH --time=02:00:00
+#SBATCH --time=03:00:00
 #SBATCH --output=logs/%j_sft_sweep.out
 #SBATCH --error=logs/%j_sft_sweep.out
 # H1/H2 (SFT data): several SFT runs on the SAME pretrained checkpoint, one SFT mixture per line of a sweep file.
@@ -30,12 +30,13 @@ export OMP_NUM_THREADS=1
 DEVICE_BS="${DEVICE_BS:-16}"
 BASE_TAG="${BASE_TAG:-d12_baseline}"
 source .venv/bin/activate
-mkdir -p results/sft
+mkdir -p results/sft results/raw
 echo "STARTING AT $(date) | sweep=$SWEEP | base=$BASE_TAG | NANOCHAT_BASE_DIR=$NANOCHAT_BASE_DIR"
 
 # SFT sources (cheap, CPU). Existing sources with the same spec are reused.
-python -m scripts.prepare_data --config configs/data/data_exp.json \
-    --only gsm8k,mbpp,tinygsm,tinygsm_200k,metamathqa,smoltalk
+# flock: never let two jobs build the same source at the same time (that crashed the first H3 jobs)
+flock "$NANOCHAT_BASE_DIR/.prepare_data.lock" python -m scripts.prepare_data --config configs/data/data_exp.json \
+    --only gsm8k,mbpp,tinygsm,tinygsm_200k,tinygsm_700k,metamathqa,smoltalk
 
 DONE=()
 # fd 3, so that python cannot swallow the sweep file through stdin
@@ -51,9 +52,11 @@ while read -r -u 3 NAME MIXTURE; do
     python -m scripts.evaluate --model "sft:$SFT_TAG" \
         --output "results/sft/${SFT_TAG}.json" --save-outputs "results/sft/${SFT_TAG}_outputs.jsonl"
     python -m analysis.error_analysis --outputs "results/sft/${SFT_TAG}_outputs.jsonl" --out "results/analysis/${SFT_TAG}"
+    # raw traces (40 problems/subset): calculator use and #### in arithmetic, lost by --save-outputs
+    python -m analysis.dump_generations --model "sft:$SFT_TAG" --per-subset 40 --out "results/raw/${SFT_TAG}_raw.jsonl"
     DONE+=("results/sft/${SFT_TAG}_outputs.jsonl")
 done 3< "$SWEEP"
 
 NAME_OF_SWEEP=$(basename "$SWEEP" .txt)
-python -m analysis.error_analysis --compare results/d12_baseline_outputs.jsonl "${DONE[@]}" | tee "results/sft/${BASE_TAG}__${NAME_OF_SWEEP}_comparison.md"
+python -m analysis.error_analysis --compare "${DONE[@]}" | tee "results/sft/${BASE_TAG}__${NAME_OF_SWEEP}_comparison.md"
 echo "FINISHED AT $(date)"
