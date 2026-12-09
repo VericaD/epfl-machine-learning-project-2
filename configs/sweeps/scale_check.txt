@@ -1,0 +1,6 @@
+# Scale check (budget allocation): the round-1 reference SFT on a d8 base (5% of B) vs on d12_baseline (34% of B, final 12.94).
+# Question: once SFT is strong, does a bigger pretraining still pay? Decides how to split B between pretraining and SFT.
+# Run from the account that holds the d8_fw100 base (job 5247567):
+#   sbatch --export=ALL,BASE_TAG=d8_fw100 runs/sft_sweep.run configs/sweeps/scale_check.txt
+# Format: <name> <mixture>
+S_ref_on_d8       gsm8k:4,mbpp:8,tinygsm_200k:1,smoltalk:1
