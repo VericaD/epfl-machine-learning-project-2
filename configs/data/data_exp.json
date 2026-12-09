@@ -1,16 +1,51 @@
 {
-  "comment": "Data for H1-H3 experiments. Baseline sources are unchanged; TinyGSM 200K supports H1, MetaMathQA supports H2, and CodeParrot supports H3.",
+  "comment": "Data for H1-H6. Baseline sources unchanged. tinygsm_* = H1 (tinygsm_700k = the whole catalog shard, ~680K rows), metamathqa = H2, codeparrot = H3 (closed), smoltalk removal = H4, gsm8k_short = H5 (GSM8K train with 1-2 calculator calls, matches gsm8k_easy), fineweb6/finemath = final-scale pretraining and H6 (6 FineWeb files ~4.2B tokens > 3.15B used; 8 FineMath files ~1.25B tokens).",
   "pretrain": {
-    "fineweb": {"registry": "fineweb", "num_shards": 4},
-    "codeparrot": {"registry": "codeparrot", "num_shards": 4}
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "codeparrot": {
+      "registry": "codeparrot",
+      "num_shards": 4
+    },
+    "fineweb6": {
+      "registry": "fineweb",
+      "num_shards": 6
+    },
+    "finemath": {
+      "registry": "finemath",
+      "num_shards": 8
+    }
   },
   "sft": {
-    "gsm8k": {"registry": "gsm8k"},
-    "mbpp": {"registry": "mbpp"},
-    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
-    "tinygsm_200k": {"registry": "tinygsm", "max_docs": 200000},
-    "tinygsm_700k": {"registry": "tinygsm"},
-    "metamathqa": {"registry": "metamathqa"},
-    "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 21000
+    },
+    "tinygsm_200k": {
+      "registry": "tinygsm",
+      "max_docs": 200000
+    },
+    "tinygsm_700k": {
+      "registry": "tinygsm"
+    },
+    "metamathqa": {
+      "registry": "metamathqa"
+    },
+    "smoltalk": {
+      "registry": "smoltalk",
+      "max_docs": 46000
+    },
+    "gsm8k_short": {
+      "registry": "gsm8k",
+      "filter": "my_filters:gsm8k_le2_calls"
+    }
   }
 }
