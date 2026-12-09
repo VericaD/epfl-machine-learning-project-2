@@ -242,9 +242,11 @@ def main():
     args = p.parse_args()
 
     if args.compare:
-        # accuracies (%) + secondary diagnostics, more sensitive than accuracy when it is near 0
-        diag_names = ["arith: copies operand", "mbpp: valid syntax", "mbpp: passes visible test",
-                      "pymath: valid syntax", "hit 512 tok"]
+        # accuracies (%) + diagnostics chosen after round 1 (see report/BROUILLON_RAPPORT.md):
+        #   C_SFT (more SFT data = more steps: a confound), arithmetic calculator use (raw traces, if dumped),
+        #   mbpp valid syntax / runs cleanly (accuracy is ~0), generations cut at 512 tokens
+        diag_names = ["C_SFT", "arith: uses calc. (raw n=40)", "arith: copies operand",
+                      "mbpp: valid syntax", "mbpp: runs cleanly", "hit 512 tok"]
         print("| run | " + " | ".join(SUBSETS) + " | final | " + " | ".join(diag_names) + " |")
         print("|---|" + "---|" * (len(SUBSETS) + 1 + len(diag_names)))
         for path in args.compare:
@@ -255,15 +257,28 @@ def main():
 
             def share(subset, pred):
                 s = S.get(subset)
-                return 100 * sum(c for k, c in s["categories"].items() if pred(k)) / s["n"] if s else float("nan")
+                return f"{100 * sum(c for k, c in s['categories'].items() if pred(k)) / s['n']:.0f}%" if s else "-"
+            # sibling files written by the run scripts: <run>.json (budget) and results/raw/<run>_raw_stats.json
+            run = os.path.basename(path).replace("_outputs.jsonl", "")
+            budget_json = path.replace("_outputs.jsonl", ".json")
+            c_sft = "-"
+            if os.path.exists(budget_json):
+                c_sft = f"{json.load(open(budget_json))['budget']['sft_flops']:.1e}"
+            raw_stats = os.path.join("results", "raw", f"{run}_raw_stats.json")
+            calc = "-"
+            if os.path.exists(raw_stats):
+                a = json.load(open(raw_stats)).get("arithmetic")
+                calc = f"{a['uses_calculator']}/{a['n']}" if a else "-"
             not_syntax = lambda k: not k.startswith("syntax") and k != "empty"
-            diags = [share("arithmetic", lambda k: k == "copied_number_from_question"),
+            runs_clean = lambda k: k in ("correct", "passes_visible_fails_hidden", "wrong:fails_visible_test")
+            diags = [c_sft, calc,
+                     share("arithmetic", lambda k: k == "copied_number_from_question"),
                      share("mbpp_easy", not_syntax),
-                     share("mbpp_easy", lambda k: k in ("correct", "passes_visible_fails_hidden")),
-                     share("python_math", not_syntax),
-                     100 * sum(s["truncated_512"] for s in S.values()) / sum(s["n"] for s in S.values())]
-            print(f"| {os.path.basename(path)} | " + " | ".join(f"{100*acc.get(k,0):.1f}" for k in SUBSETS)
-                  + f" | {final:.2f} | " + " | ".join(f"{d:.0f}%" for d in diags) + " |")
+                     share("mbpp_easy", runs_clean),
+                     f"{100 * sum(s['truncated_512'] for s in S.values()) / sum(s['n'] for s in S.values()):.0f}%"]
+            print(f"| {run} | " + " | ".join(f"{100*acc.get(k,0):.1f}" for k in SUBSETS)
+                  + f" | {final:.2f} | " + " | ".join(diags) + " |")
+        print("\nNoise: val sampling alone = ±1.7 pts on the final score (95%); SFT rerun gap measured at 1.2 pts (B0_rep).")
         return
 
     summary, examples = analyse(args.outputs, args.suite)
