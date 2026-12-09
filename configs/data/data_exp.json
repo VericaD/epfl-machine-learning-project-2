@@ -9,6 +9,7 @@
     "mbpp": {"registry": "mbpp"},
     "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
     "tinygsm_200k": {"registry": "tinygsm", "max_docs": 200000},
+    "tinygsm_700k": {"registry": "tinygsm"},
     "metamathqa": {"registry": "metamathqa"},
     "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
   }
