@@ -1,0 +1,24 @@
+STARTING AT mer 09 déc 2026 18:34:56 CET | sweep=configs/sweeps/sft_round3c.txt | base=d12_baseline | NANOCHAT_BASE_DIR=/scratch/ebarde/nanochat
+=== sft source 'gsm8k': {'registry': 'gsm8k'}
+[gsm8k] already built (fingerprint 041b5f20507a), skipping
+
+Summary:
+       sft              gsm8k: train 7,100 | val 373 | duplicates 0 | contaminated 0 | fingerprint 041b5f20507a
+=== sft source 'gsm8k_short': {'registry': 'gsm8k', 'filter': 'my_filters:gsm8k_le2_calls'}
+Traceback (most recent call last):
+  File "/home/ebarde/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/ebarde/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/scripts/prepare_data.py", line 246, in <module>
+    manifests = build_config(config, only=set(args.only.split(",")) if args.only else None,
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/scripts/prepare_data.py", line 208, in build_config
+    manifests[(kind, name)] = build_source(name, kind, spec, parts, to_doc, list(suites),
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/nanochat/datapipe.py", line 366, in build_source
+    _write_jsonl(spill, train, os.path.join(tmp_dir, "train.jsonl"))
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/nanochat/datapipe.py", line 231, in _write_jsonl
+    f.write(spill.get(i) + "\n")
+  File "/home/ebarde/CS-433-ML/epfl-machine-learning-project-2/nanochat/datapipe.py", line 185, in get
+    self.reader = open(self.path, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/ebarde/nanochat/data/sft/gsm8k_short.spill/kept'
+[gsm8k_short] part 1/1: 2,579 unique documents, 0 contaminated
