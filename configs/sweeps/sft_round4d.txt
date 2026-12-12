@@ -1,0 +1,6 @@
+# Round 4d on the FineMath base d12_fs_fw70_fm30 (vdimitro). Final SFT candidates, part 2.
+# F_x2 = R with TinyGSM x2 (on d12_baseline: +1.6 final, +8.5 python_math, C_SFT 2.97e17).
+# F_COMBO = TinyGSM x2 + no SmolTalk + short GSM8K x8 (the candidate final mixture if H4/H5/x2 each help).
+#   sbatch --export=ALL,BASE_TAG=d12_fs_fw70_fm30 runs/sft_sweep.run configs/sweeps/sft_round4d.txt
+F_x2              gsm8k:4,mbpp:8,tinygsm_700k:2,smoltalk:1
+F_COMBO           gsm8k:4,mbpp:8,tinygsm_700k:2,gsm8k_short:8

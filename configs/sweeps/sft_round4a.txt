@@ -1,0 +1,5 @@
+# Round 4a on d12_baseline (ebarde). H5 redone (round 3 trained on 0 rows of gsm8k_short: concurrent build), last H2 test.
+# Reference for H5 = H4_700k (gsm8k:4,mbpp:8,tinygsm_700k:1; 22.98 and 20.96 = two runs, since "H5_short" had no short rows).
+#   sbatch runs/sft_sweep.run configs/sweeps/sft_round4a.txt
+H5_short_fixed    gsm8k:4,mbpp:8,tinygsm_700k:1,gsm8k_short:8
+H2_700k           gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1,metamathqa:0.25

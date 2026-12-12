@@ -1,0 +1,4 @@
+# Round 4b on d12_fs_fw (ebarde): SFT rerun of R on the FineWeb final-scale base (18.54). Separates SFT noise from
+# base noise before reading H6 (FineMath base 23.91) and the scale curve (d12 34% B: 20.85 > d12 81% B: 18.54?).
+#   sbatch --export=ALL,BASE_TAG=d12_fs_fw runs/sft_sweep.run configs/sweeps/sft_round4b.txt
+FW_R_rep          gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1
