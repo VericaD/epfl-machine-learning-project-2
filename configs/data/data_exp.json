@@ -1,5 +1,5 @@
 {
-  "comment": "Data for H1-H6. Baseline sources unchanged. tinygsm_* = H1 (tinygsm_700k = the whole catalog shard, ~680K rows), metamathqa = H2, codeparrot = H3 (closed), smoltalk removal = H4, gsm8k_short = H5 (GSM8K train with 1-2 calculator calls, matches gsm8k_easy), fineweb6/finemath = final-scale pretraining and H6 (6 FineWeb files ~4.2B tokens > 3.15B used; 8 FineMath files ~1.25B tokens).",
+  "comment": "Data for H1-H6. Baseline sources unchanged. tinygsm_* = H1 (tinygsm_700k = the whole catalog shard, 679K rows), metamathqa = H2, codeparrot = H3 (closed), smoltalk removal = H4, gsm8k_short = H5 (GSM8K train with 1-2 calculator calls, matches gsm8k_easy), fineweb6/finemath/finemath16 = final-scale pretraining and H6. Measured from the epoch counters of round 3: fineweb6 = 2.86B tokens (476M/file), finemath (8 files) = 0.82B tokens (103M/file); finemath16 = ~1.65B tokens > the 1.57B needed by a 50% FineMath run of 6000 steps.",
   "pretrain": {
     "fineweb": {
       "registry": "fineweb",
@@ -16,6 +16,10 @@
     "finemath": {
       "registry": "finemath",
       "num_shards": 8
+    },
+    "finemath16": {
+      "registry": "finemath",
+      "num_shards": 16
     }
   },
   "sft": {
