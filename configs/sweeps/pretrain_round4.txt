@@ -1,0 +1,7 @@
+# Pretraining round 4 (H6 dose): FineMath 50% instead of 30%, same final-scale settings as round 3 (2.434e18 FLOPs, 81% of B).
+# finemath16 (16 files) instead of finemath (8 files, 0.82B tokens): a 50% run needs 1.57B FineMath tokens. Even so the
+# log shows FineMath entering a 2nd epoch at step 5846, i.e. the last 2.6% of FineMath tokens were repeated.
+#   sbatch --time=20:00:00 --export=ALL,DEPTH=12,ITERS=6000,BATCH=512,DEVICE_BS=32,SAVE_EVERY=1500 runs/pretrain_mix.run <tag> "<mixture>"
+# Job: d12_fs_fw50_fm50 -> 5286761 (ebarde).
+# Format: <tag> <mixture>
+d12_fs_fw50_fm50  fineweb6:0.5,finemath16:0.5

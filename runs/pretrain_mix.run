@@ -13,6 +13,7 @@
 #SBATCH --error=logs/%j_pretrain_mix.out
 # Pretraining-data runs: pretraining on <mixture>, then the SAME SFT for every run, evaluation, error analysis, raw traces.
 # Only the pretraining mixture changes between runs that are compared (iso-FLOP: same depth, steps, batch).
+# The mixture is passed on the command line; every run we launched is recorded in configs/sweeps/pretrain_*.txt.
 #
 # H3 (closed), d8 proxy, 1920 steps x 256 x 1024 = 5.0e8 tokens (5% of B):
 #   sbatch runs/pretrain_mix.run d8_fw100      "fineweb:1.0"

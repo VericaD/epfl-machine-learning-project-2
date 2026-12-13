@@ -1,0 +1,7 @@
+# Pretraining round 3 (H6, FineMath), final scale: d12, 6000 steps x 512 x 1024 = 3.15e9 tokens = 2.434e18 FLOPs (81% of B).
+# Same steps/batch for both (iso-FLOP); both then get the SFT reference R (gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1, default).
+#   sbatch --time=20:00:00 --export=ALL,DEPTH=12,ITERS=6000,BATCH=512,DEVICE_BS=32,SAVE_EVERY=1500 runs/pretrain_mix.run <tag> "<mixture>"
+# Jobs: d12_fs_fw -> 5249941 (ebarde), d12_fs_fw70_fm30 -> 5265037 (vdimitro; = F, the final base candidate).
+# Format: <tag> <mixture>
+d12_fs_fw         fineweb6:1.0
+d12_fs_fw70_fm30  fineweb6:0.7,finemath:0.3

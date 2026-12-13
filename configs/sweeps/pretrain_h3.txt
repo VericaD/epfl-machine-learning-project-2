@@ -1,0 +1,10 @@
+# Pretraining H3 (code in pretraining), d8 proxy: 1920 steps x 256 x 1024 = 5.0e8 tokens (5% of B), iso-FLOP.
+# Only the pretraining mixture differs; both runs then get the baseline SFT (SFT_MIXTURE=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1).
+# pretrain_mix.run takes the mixture on the command line (one job per line). At the time the script's default SFT was the
+# baseline SFT; it is now R, so to reproduce set it in the environment (commas cannot go inside --export):
+#   SFT_MIXTURE=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1 sbatch runs/pretrain_mix.run <tag> "<mixture>"
+# Jobs: d8_fw100 -> 5247567 (vdimitro), d8_fw80_cp20 -> 5247566 (ebarde).
+# First try (5241896/7, both on ebarde) crashed: the two jobs built the same data files at the same time.
+# Format: <tag> <mixture>
+d8_fw100          fineweb:1.0
+d8_fw80_cp20      fineweb:0.8,codeparrot:0.2
