@@ -3,5 +3,5 @@
 # Fixed in runs/build_sources.sh (commit 4e22f95): only lines with a "messages" field count, otherwise --force rebuild.
 # Reference = H4_700k on d12_baseline (gsm8k:4,mbpp:8,tinygsm_700k:1): 22.98, 20.96, 21.97 = three runs, mean 21.97.
 # New name (_v2) so that the void run's results/sft/d12_baseline__H5_short_fixed* files are not overwritten.
-#   sbatch runs/sft_sweep.run configs/sweeps/sft_round4e.txt          (ebarde, not run yet)
+#   sbatch runs/sft_sweep.run configs/sweeps/sft_round4e.txt          (ebarde) -> job 5311258 (2,451 rows loaded): 25.20
 H5_short_v2       gsm8k:4,mbpp:8,tinygsm_700k:1,gsm8k_short:8
