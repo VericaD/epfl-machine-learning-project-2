@@ -1,0 +1,7 @@
+# Round 4e on d12_baseline (ebarde). H5 redone a second time: in round 4a (job 5286758) the gsm8k_short build on ebarde
+# still held 2,451 EMPTY lines from the round-3 race; the check counted lines, chat_sft skipped blank lines -> 0 rows (void).
+# Fixed in runs/build_sources.sh (commit 4e22f95): only lines with a "messages" field count, otherwise --force rebuild.
+# Reference = H4_700k on d12_baseline (gsm8k:4,mbpp:8,tinygsm_700k:1): 22.98, 20.96, 21.97 = three runs, mean 21.97.
+# New name (_v2) so that the void run's results/sft/d12_baseline__H5_short_fixed* files are not overwritten.
+#   sbatch runs/sft_sweep.run configs/sweeps/sft_round4e.txt          (ebarde, not run yet)
+H5_short_v2       gsm8k:4,mbpp:8,tinygsm_700k:1,gsm8k_short:8
