@@ -1,0 +1,6 @@
+# Confirmation before freezing the final recipe, on the FineMath base d12_fs_fw70_fm30 (vdimitro).
+# COMBO won round 4 (26.61 vs R mean 23.69) in a single run among 5 candidates -> rerun it once (winner's curse check).
+# F_H4 (25.24) is the simpler fallback (no repetition, half the SFT FLOPs) -> rerun it too.
+#   sbatch --export=ALL,BASE_TAG=d12_fs_fw70_fm30 runs/sft_sweep.run configs/sweeps/final_confirm.txt
+F_COMBO_rep       gsm8k:4,mbpp:8,tinygsm_700k:2,gsm8k_short:8
+F_H4_rep          gsm8k:4,mbpp:8,tinygsm_700k:1
