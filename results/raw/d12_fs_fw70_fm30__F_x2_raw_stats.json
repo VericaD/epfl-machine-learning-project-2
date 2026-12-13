@@ -1,0 +1,34 @@
+{
+  "arithmetic": {
+    "n": 40,
+    "correct": 3,
+    "uses_calculator": 0,
+    "has_####": 0,
+    "hit_max": 20,
+    "tokens": 12271
+  },
+  "gsm8k_easy": {
+    "n": 40,
+    "correct": 6,
+    "uses_calculator": 36,
+    "has_####": 36,
+    "hit_max": 0,
+    "tokens": 4529
+  },
+  "mbpp_easy": {
+    "n": 40,
+    "correct": 1,
+    "uses_calculator": 0,
+    "has_####": 0,
+    "hit_max": 3,
+    "tokens": 5054
+  },
+  "python_math": {
+    "n": 40,
+    "correct": 31,
+    "uses_calculator": 0,
+    "has_####": 0,
+    "hit_max": 0,
+    "tokens": 5279
+  }
+}

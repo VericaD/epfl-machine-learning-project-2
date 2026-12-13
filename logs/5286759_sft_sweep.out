@@ -1,0 +1,1696 @@
+STARTING AT sam 12 déc 2026 20:11:06 CET | sweep=configs/sweeps/sft_round4d.txt | base=d12_fs_fw70_fm30 | NANOCHAT_BASE_DIR=/scratch/vdimitro/nanochat
+=== sft source 'gsm8k': {'registry': 'gsm8k'}
+[gsm8k] already built (fingerprint 041b5f20507a), skipping
+
+Summary:
+       sft              gsm8k: train 7,100 | val 373 | duplicates 0 | contaminated 0 | fingerprint 041b5f20507a
+[check] sft gsm8k: manifest train=7,100, found rows=7,100 -> OK
+=== sft source 'gsm8k_short': {'registry': 'gsm8k', 'filter': 'my_filters:gsm8k_le2_calls'}
+[gsm8k_short] already built (fingerprint 80bb791cf665), skipping
+
+Summary:
+       sft        gsm8k_short: train 2,451 | val 128 | duplicates 0 | contaminated 0 | fingerprint 80bb791cf665
+[check] sft gsm8k_short: manifest train=2,451, found rows=2,451 -> OK
+=== sft source 'mbpp': {'registry': 'mbpp'}
+[mbpp] already built (fingerprint b141a30b4cec), skipping
+
+Summary:
+       sft               mbpp: train 446 | val 23 | duplicates 0 | contaminated 5 | fingerprint b141a30b4cec
+[check] sft mbpp: manifest train=446, found rows=446 -> OK
+=== sft source 'smoltalk': {'registry': 'smoltalk', 'max_docs': 46000}
+[smoltalk] already built (fingerprint 68317451f44f), skipping
+
+Summary:
+       sft           smoltalk: train 46,000 | val 500 | duplicates 129 | contaminated 5 | fingerprint 68317451f44f
+[check] sft smoltalk: manifest train=46,000, found rows=46,000 -> OK
+=== sft source 'tinygsm_700k': {'registry': 'tinygsm'}
+[tinygsm_700k] already built (fingerprint f7253d358440), skipping
+
+Summary:
+       sft       tinygsm_700k: train 679,132 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint f7253d358440
+[check] sft tinygsm_700k: manifest train=679,132, found rows=679,132 -> OK
+================ d12_fs_fw70_fm30__F_x2 | mixture: gsm8k:4,mbpp:8,tinygsm_700k:2,smoltalk:1 | sam 12 déc 2026 20:11:37 CET
+2026-12-12 20:11:58,002 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 20:11:58,005 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/vdimitro/nanochat/base_checkpoints/d12_fs_fw70_fm30 with step 6000
+2026-12-12 20:11:58,480 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+2026-12-12 20:12:00,546 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading optimizer state from /scratch/vdimitro/nanochat/base_checkpoints/d12_fs_fw70_fm30/optim_006000_rank0.pt
+2026-12-12 20:56:43,804 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_x2/model_000731.pt
+2026-12-12 20:56:43,805 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_x2/meta_000731.json
+2026-12-12 20:56:44,920 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_x2/optim_000731_rank0.pt
+Autodetected device type: cuda
+COMPUTE_DTYPE: torch.bfloat16 (auto-detected: CUDA SM 89 (bf16 supported))
+GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+WARNING: Flash Attention 3 not available, using PyTorch SDPA fallback. Training will be less efficient.
+Parent checkpoint training compute: 2.434e+18 FLOPs (81.1% of budget)
+Inherited max_seq_len=1024 from pretrained checkpoint
+NOTE: --device-batch-size=16 overrides pretrained value of 32
+Inherited batch_size=512 from pretrained checkpoint
+Inherited embedding_lr=0.3 from pretrained checkpoint
+Inherited unembedding_lr=0.008 from pretrained checkpoint
+Inherited matrix_lr=0.02 from pretrained checkpoint
+Tokens / micro-batch / rank: 16 x 1024 = 16,384
+Tokens / micro-batch: 16,384
+Total batch size 524,288 => gradient accumulation steps: 32
+Scaling the LR for the AdamW parameters ∝1/√(768/768) = 1.000000
+Loaded optimizer state from pretrained checkpoint (momentum buffers only, LRs reset)
+Training mixture: 1,436,232 rows: gsm8k x4 (7,100 rows), mbpp x8 (446 rows), tinygsm_700k x2 (679,132 rows), smoltalk x1 (46,000 rows)
+Held-out val mixture (for val bpb): 1,396 rows
+Validation suite: 400 problems from data/val
+Step 00000 | Validation bpb: 0.6392
+step 00001 (0.14%) | loss: 0.725719 | lrm: 1.00 | dt: 37851.09ms | tok/sec: 13,851 | mfu: 2.96 | epoch: 1 | total time: 0.00m
+step 00002 (0.27%) | loss: 0.911508 | lrm: 1.00 | dt: 3344.93ms | tok/sec: 156,740 | mfu: 33.51 | epoch: 1 | total time: 0.00m
+step 00003 (0.41%) | loss: 0.892564 | lrm: 1.00 | dt: 3353.31ms | tok/sec: 156,349 | mfu: 33.42 | epoch: 1 | total time: 0.00m
+step 00004 (0.55%) | loss: 0.824633 | lrm: 1.00 | dt: 3362.45ms | tok/sec: 155,924 | mfu: 33.33 | epoch: 1 | total time: 0.00m
+step 00005 (0.69%) | loss: 0.771056 | lrm: 1.00 | dt: 3365.41ms | tok/sec: 155,787 | mfu: 33.30 | epoch: 1 | total time: 0.00m
+step 00006 (0.82%) | loss: 0.735539 | lrm: 1.00 | dt: 3373.92ms | tok/sec: 155,394 | mfu: 33.22 | epoch: 1 | total time: 0.00m
+step 00007 (0.96%) | loss: 0.715132 | lrm: 1.00 | dt: 3379.99ms | tok/sec: 155,115 | mfu: 33.16 | epoch: 1 | total time: 0.00m
+step 00008 (1.10%) | loss: 0.693238 | lrm: 1.00 | dt: 3387.43ms | tok/sec: 154,774 | mfu: 33.09 | epoch: 1 | total time: 0.00m
+step 00009 (1.23%) | loss: 0.672780 | lrm: 1.00 | dt: 3391.44ms | tok/sec: 154,591 | mfu: 33.05 | epoch: 1 | total time: 0.00m
+step 00010 (1.37%) | loss: 0.635650 | lrm: 1.00 | dt: 3398.97ms | tok/sec: 154,249 | mfu: 32.97 | epoch: 1 | total time: 0.00m
+step 00011 (1.51%) | loss: 0.648495 | lrm: 1.00 | dt: 3399.25ms | tok/sec: 154,236 | mfu: 32.97 | epoch: 1 | total time: 0.06m
+step 00012 (1.64%) | loss: 0.644993 | lrm: 1.00 | dt: 3407.62ms | tok/sec: 153,857 | mfu: 32.89 | epoch: 1 | total time: 0.11m
+step 00013 (1.78%) | loss: 0.614788 | lrm: 1.00 | dt: 3411.09ms | tok/sec: 153,700 | mfu: 32.86 | epoch: 1 | total time: 0.17m
+step 00014 (1.91%) | loss: 0.606180 | lrm: 1.00 | dt: 3415.08ms | tok/sec: 153,521 | mfu: 32.82 | epoch: 1 | total time: 0.23m
+step 00015 (2.05%) | loss: 0.582873 | lrm: 1.00 | dt: 3417.25ms | tok/sec: 153,423 | mfu: 32.80 | epoch: 1 | total time: 0.28m
+step 00016 (2.19%) | loss: 0.542175 | lrm: 1.00 | dt: 3429.06ms | tok/sec: 152,895 | mfu: 32.68 | epoch: 1 | total time: 0.34m
+step 00017 (2.33%) | loss: 0.508896 | lrm: 1.00 | dt: 3423.49ms | tok/sec: 153,144 | mfu: 32.74 | epoch: 1 | total time: 0.40m
+step 00018 (2.46%) | loss: 0.493811 | lrm: 1.00 | dt: 3423.48ms | tok/sec: 153,144 | mfu: 32.74 | epoch: 1 | total time: 0.46m
+step 00019 (2.60%) | loss: 0.467444 | lrm: 1.00 | dt: 3426.94ms | tok/sec: 152,990 | mfu: 32.70 | epoch: 1 | total time: 0.51m
+step 00020 (2.74%) | loss: 0.443182 | lrm: 1.00 | dt: 3427.70ms | tok/sec: 152,956 | mfu: 32.70 | epoch: 1 | total time: 0.57m
+step 00021 (2.88%) | loss: 0.442810 | lrm: 1.00 | dt: 3438.00ms | tok/sec: 152,497 | mfu: 32.60 | epoch: 1 | total time: 0.63m
+step 00022 (3.02%) | loss: 0.433612 | lrm: 1.00 | dt: 3438.40ms | tok/sec: 152,480 | mfu: 32.60 | epoch: 1 | total time: 0.68m
+step 00023 (3.15%) | loss: 0.425722 | lrm: 1.00 | dt: 3451.05ms | tok/sec: 151,921 | mfu: 32.48 | epoch: 1 | total time: 0.74m
+step 00024 (3.29%) | loss: 0.408960 | lrm: 1.00 | dt: 3464.68ms | tok/sec: 151,323 | mfu: 32.35 | epoch: 1 | total time: 0.80m
+step 00025 (3.43%) | loss: 0.395078 | lrm: 1.00 | dt: 3469.77ms | tok/sec: 151,101 | mfu: 32.30 | epoch: 1 | total time: 0.86m
+step 00026 (3.57%) | loss: 0.399628 | lrm: 1.00 | dt: 3474.14ms | tok/sec: 150,911 | mfu: 32.26 | epoch: 1 | total time: 0.92m
+step 00027 (3.71%) | loss: 0.399125 | lrm: 1.00 | dt: 3472.04ms | tok/sec: 151,002 | mfu: 32.28 | epoch: 1 | total time: 0.97m
+step 00028 (3.84%) | loss: 0.400141 | lrm: 1.00 | dt: 3473.69ms | tok/sec: 150,930 | mfu: 32.26 | epoch: 1 | total time: 1.03m
+step 00029 (3.98%) | loss: 0.384188 | lrm: 1.00 | dt: 3471.86ms | tok/sec: 151,010 | mfu: 32.28 | epoch: 1 | total time: 1.09m
+step 00030 (4.12%) | loss: 0.372958 | lrm: 1.00 | dt: 3474.89ms | tok/sec: 150,879 | mfu: 32.25 | epoch: 1 | total time: 1.15m
+step 00031 (4.25%) | loss: 0.379462 | lrm: 1.00 | dt: 3458.20ms | tok/sec: 151,607 | mfu: 32.41 | epoch: 1 | total time: 1.20m
+step 00032 (4.39%) | loss: 0.422827 | lrm: 1.00 | dt: 3455.62ms | tok/sec: 151,720 | mfu: 32.43 | epoch: 1 | total time: 1.26m
+step 00033 (4.53%) | loss: 0.427925 | lrm: 1.00 | dt: 3485.28ms | tok/sec: 150,429 | mfu: 32.16 | epoch: 1 | total time: 1.32m
+step 00034 (4.66%) | loss: 0.412125 | lrm: 1.00 | dt: 3486.40ms | tok/sec: 150,380 | mfu: 32.15 | epoch: 1 | total time: 1.38m
+step 00035 (4.80%) | loss: 0.399038 | lrm: 1.00 | dt: 3485.21ms | tok/sec: 150,432 | mfu: 32.16 | epoch: 1 | total time: 1.44m
+step 00036 (4.94%) | loss: 0.383059 | lrm: 1.00 | dt: 3486.69ms | tok/sec: 150,368 | mfu: 32.14 | epoch: 1 | total time: 1.49m
+step 00037 (5.07%) | loss: 0.387908 | lrm: 1.00 | dt: 3488.85ms | tok/sec: 150,275 | mfu: 32.12 | epoch: 1 | total time: 1.55m
+step 00038 (5.21%) | loss: 0.379573 | lrm: 1.00 | dt: 3489.49ms | tok/sec: 150,247 | mfu: 32.12 | epoch: 1 | total time: 1.61m
+step 00039 (5.35%) | loss: 0.359987 | lrm: 1.00 | dt: 3493.27ms | tok/sec: 150,085 | mfu: 32.08 | epoch: 1 | total time: 1.67m
+step 00040 (5.49%) | loss: 0.356843 | lrm: 1.00 | dt: 3481.16ms | tok/sec: 150,607 | mfu: 32.20 | epoch: 1 | total time: 1.73m
+step 00041 (5.62%) | loss: 0.359915 | lrm: 1.00 | dt: 3466.80ms | tok/sec: 151,231 | mfu: 32.33 | epoch: 1 | total time: 1.78m
+step 00042 (5.76%) | loss: 0.344303 | lrm: 1.00 | dt: 3466.51ms | tok/sec: 151,243 | mfu: 32.33 | epoch: 1 | total time: 1.84m
+step 00043 (5.90%) | loss: 0.340206 | lrm: 1.00 | dt: 3469.90ms | tok/sec: 151,096 | mfu: 32.30 | epoch: 1 | total time: 1.90m
+step 00044 (6.03%) | loss: 0.322430 | lrm: 1.00 | dt: 3469.07ms | tok/sec: 151,132 | mfu: 32.31 | epoch: 1 | total time: 1.96m
+step 00045 (6.17%) | loss: 0.320228 | lrm: 1.00 | dt: 3473.55ms | tok/sec: 150,937 | mfu: 32.27 | epoch: 1 | total time: 2.02m
+step 00046 (6.31%) | loss: 0.317403 | lrm: 1.00 | dt: 3477.69ms | tok/sec: 150,757 | mfu: 32.23 | epoch: 1 | total time: 2.07m
+step 00047 (6.44%) | loss: 0.306764 | lrm: 1.00 | dt: 3473.82ms | tok/sec: 150,925 | mfu: 32.26 | epoch: 1 | total time: 2.13m
+step 00048 (6.58%) | loss: 0.307897 | lrm: 1.00 | dt: 3472.92ms | tok/sec: 150,964 | mfu: 32.27 | epoch: 1 | total time: 2.19m
+step 00049 (6.72%) | loss: 0.310655 | lrm: 1.00 | dt: 3475.14ms | tok/sec: 150,868 | mfu: 32.25 | epoch: 1 | total time: 2.25m
+step 00050 (6.86%) | loss: 0.313825 | lrm: 1.00 | dt: 3478.52ms | tok/sec: 150,721 | mfu: 32.22 | epoch: 1 | total time: 2.31m
+step 00051 (6.99%) | loss: 0.310415 | lrm: 1.00 | dt: 3474.49ms | tok/sec: 150,896 | mfu: 32.26 | epoch: 1 | total time: 2.36m
+step 00052 (7.13%) | loss: 0.300617 | lrm: 1.00 | dt: 3450.78ms | tok/sec: 151,933 | mfu: 32.48 | epoch: 1 | total time: 2.42m
+step 00053 (7.26%) | loss: 0.304777 | lrm: 1.00 | dt: 3445.27ms | tok/sec: 152,176 | mfu: 32.53 | epoch: 1 | total time: 2.48m
+step 00054 (7.40%) | loss: 0.300971 | lrm: 1.00 | dt: 3461.11ms | tok/sec: 151,479 | mfu: 32.38 | epoch: 1 | total time: 2.54m
+step 00055 (7.54%) | loss: 0.288374 | lrm: 1.00 | dt: 3472.38ms | tok/sec: 150,987 | mfu: 32.28 | epoch: 1 | total time: 2.59m
+step 00056 (7.67%) | loss: 0.292631 | lrm: 1.00 | dt: 3469.32ms | tok/sec: 151,121 | mfu: 32.31 | epoch: 1 | total time: 2.65m
+step 00057 (7.81%) | loss: 0.288656 | lrm: 1.00 | dt: 3463.25ms | tok/sec: 151,386 | mfu: 32.36 | epoch: 1 | total time: 2.71m
+step 00058 (7.95%) | loss: 0.302635 | lrm: 1.00 | dt: 3450.15ms | tok/sec: 151,961 | mfu: 32.48 | epoch: 1 | total time: 2.77m
+step 00059 (8.08%) | loss: 0.293102 | lrm: 1.00 | dt: 3476.64ms | tok/sec: 150,802 | mfu: 32.24 | epoch: 1 | total time: 2.83m
+step 00060 (8.22%) | loss: 0.281576 | lrm: 1.00 | dt: 3481.02ms | tok/sec: 150,613 | mfu: 32.20 | epoch: 1 | total time: 2.88m
+step 00061 (8.36%) | loss: 0.271737 | lrm: 1.00 | dt: 3479.27ms | tok/sec: 150,688 | mfu: 32.21 | epoch: 1 | total time: 2.94m
+step 00062 (8.49%) | loss: 0.268965 | lrm: 1.00 | dt: 3478.65ms | tok/sec: 150,715 | mfu: 32.22 | epoch: 1 | total time: 3.00m
+step 00063 (8.63%) | loss: 0.265417 | lrm: 1.00 | dt: 3478.24ms | tok/sec: 150,733 | mfu: 32.22 | epoch: 1 | total time: 3.06m
+step 00064 (8.77%) | loss: 0.262087 | lrm: 1.00 | dt: 3479.29ms | tok/sec: 150,688 | mfu: 32.21 | epoch: 1 | total time: 3.12m
+step 00065 (8.90%) | loss: 0.260173 | lrm: 1.00 | dt: 3478.69ms | tok/sec: 150,714 | mfu: 32.22 | epoch: 1 | total time: 3.17m
+step 00066 (9.04%) | loss: 0.270191 | lrm: 1.00 | dt: 3481.87ms | tok/sec: 150,576 | mfu: 32.19 | epoch: 1 | total time: 3.23m
+step 00067 (9.17%) | loss: 0.283683 | lrm: 1.00 | dt: 3483.74ms | tok/sec: 150,495 | mfu: 32.17 | epoch: 1 | total time: 3.29m
+step 00068 (9.31%) | loss: 0.296462 | lrm: 1.00 | dt: 3483.34ms | tok/sec: 150,513 | mfu: 32.18 | epoch: 1 | total time: 3.35m
+step 00069 (9.45%) | loss: 0.314687 | lrm: 1.00 | dt: 3482.50ms | tok/sec: 150,549 | mfu: 32.18 | epoch: 1 | total time: 3.41m
+step 00070 (9.58%) | loss: 0.312011 | lrm: 1.00 | dt: 3485.51ms | tok/sec: 150,419 | mfu: 32.16 | epoch: 1 | total time: 3.46m
+step 00071 (9.72%) | loss: 0.310193 | lrm: 1.00 | dt: 3481.51ms | tok/sec: 150,592 | mfu: 32.19 | epoch: 1 | total time: 3.52m
+step 00072 (9.86%) | loss: 0.294135 | lrm: 1.00 | dt: 3484.46ms | tok/sec: 150,464 | mfu: 32.17 | epoch: 1 | total time: 3.58m
+step 00073 (9.99%) | loss: 0.304257 | lrm: 1.00 | dt: 3481.59ms | tok/sec: 150,588 | mfu: 32.19 | epoch: 1 | total time: 3.64m
+step 00074 (10.13%) | loss: 0.298948 | lrm: 1.00 | dt: 3481.02ms | tok/sec: 150,613 | mfu: 32.20 | epoch: 1 | total time: 3.70m
+step 00075 (10.27%) | loss: 0.322453 | lrm: 1.00 | dt: 3484.14ms | tok/sec: 150,478 | mfu: 32.17 | epoch: 1 | total time: 3.75m
+step 00076 (10.40%) | loss: 0.325302 | lrm: 1.00 | dt: 3485.25ms | tok/sec: 150,430 | mfu: 32.16 | epoch: 1 | total time: 3.81m
+step 00077 (10.54%) | loss: 0.315629 | lrm: 1.00 | dt: 3480.08ms | tok/sec: 150,654 | mfu: 32.21 | epoch: 1 | total time: 3.87m
+step 00078 (10.68%) | loss: 0.301487 | lrm: 1.00 | dt: 3482.36ms | tok/sec: 150,555 | mfu: 32.18 | epoch: 1 | total time: 3.93m
+step 00079 (10.81%) | loss: 0.298506 | lrm: 1.00 | dt: 3483.57ms | tok/sec: 150,503 | mfu: 32.17 | epoch: 1 | total time: 3.99m
+step 00080 (10.95%) | loss: 0.284058 | lrm: 1.00 | dt: 3480.35ms | tok/sec: 150,642 | mfu: 32.20 | epoch: 1 | total time: 4.04m
+step 00081 (11.09%) | loss: 0.290828 | lrm: 1.00 | dt: 3480.12ms | tok/sec: 150,652 | mfu: 32.21 | epoch: 1 | total time: 4.10m
+step 00082 (11.22%) | loss: 0.284288 | lrm: 1.00 | dt: 3479.71ms | tok/sec: 150,670 | mfu: 32.21 | epoch: 1 | total time: 4.16m
+step 00083 (11.36%) | loss: 0.284291 | lrm: 1.00 | dt: 3471.99ms | tok/sec: 151,004 | mfu: 32.28 | epoch: 1 | total time: 4.22m
+step 00084 (11.49%) | loss: 0.289668 | lrm: 1.00 | dt: 3463.04ms | tok/sec: 151,395 | mfu: 32.36 | epoch: 1 | total time: 4.28m
+step 00085 (11.63%) | loss: 0.295116 | lrm: 1.00 | dt: 3481.93ms | tok/sec: 150,574 | mfu: 32.19 | epoch: 1 | total time: 4.33m
+step 00086 (11.77%) | loss: 0.295886 | lrm: 1.00 | dt: 3479.02ms | tok/sec: 150,699 | mfu: 32.22 | epoch: 1 | total time: 4.39m
+step 00087 (11.90%) | loss: 0.299331 | lrm: 1.00 | dt: 3480.43ms | tok/sec: 150,639 | mfu: 32.20 | epoch: 1 | total time: 4.45m
+step 00088 (12.04%) | loss: 0.291708 | lrm: 1.00 | dt: 3462.97ms | tok/sec: 151,398 | mfu: 32.36 | epoch: 1 | total time: 4.51m
+step 00089 (12.17%) | loss: 0.280006 | lrm: 1.00 | dt: 3440.77ms | tok/sec: 152,375 | mfu: 32.57 | epoch: 1 | total time: 4.56m
+step 00090 (12.31%) | loss: 0.274133 | lrm: 1.00 | dt: 3447.03ms | tok/sec: 152,098 | mfu: 32.51 | epoch: 1 | total time: 4.62m
+step 00091 (12.44%) | loss: 0.268062 | lrm: 1.00 | dt: 3449.03ms | tok/sec: 152,010 | mfu: 32.50 | epoch: 1 | total time: 4.68m
+step 00092 (12.58%) | loss: 0.255048 | lrm: 1.00 | dt: 3450.35ms | tok/sec: 151,952 | mfu: 32.48 | epoch: 1 | total time: 4.74m
+step 00093 (12.72%) | loss: 0.255464 | lrm: 1.00 | dt: 3447.27ms | tok/sec: 152,088 | mfu: 32.51 | epoch: 1 | total time: 4.79m
+step 00094 (12.85%) | loss: 0.250172 | lrm: 1.00 | dt: 3449.40ms | tok/sec: 151,993 | mfu: 32.49 | epoch: 1 | total time: 4.85m
+step 00095 (12.99%) | loss: 0.250375 | lrm: 1.00 | dt: 3449.91ms | tok/sec: 151,971 | mfu: 32.49 | epoch: 1 | total time: 4.91m
+step 00096 (13.13%) | loss: 0.240108 | lrm: 1.00 | dt: 3450.80ms | tok/sec: 151,932 | mfu: 32.48 | epoch: 1 | total time: 4.97m
+step 00097 (13.26%) | loss: 0.240507 | lrm: 1.00 | dt: 3448.48ms | tok/sec: 152,034 | mfu: 32.50 | epoch: 1 | total time: 5.02m
+step 00098 (13.40%) | loss: 0.246142 | lrm: 1.00 | dt: 3450.74ms | tok/sec: 151,935 | mfu: 32.48 | epoch: 1 | total time: 5.08m
+step 00099 (13.53%) | loss: 0.239632 | lrm: 1.00 | dt: 3446.98ms | tok/sec: 152,100 | mfu: 32.51 | epoch: 1 | total time: 5.14m
+step 00100 (13.67%) | loss: 0.247875 | lrm: 1.00 | dt: 3449.92ms | tok/sec: 151,971 | mfu: 32.49 | epoch: 1 | total time: 5.20m
+step 00101 (13.81%) | loss: 0.256499 | lrm: 1.00 | dt: 3450.73ms | tok/sec: 151,935 | mfu: 32.48 | epoch: 1 | total time: 5.25m
+step 00102 (13.95%) | loss: 0.256733 | lrm: 1.00 | dt: 3451.26ms | tok/sec: 151,912 | mfu: 32.47 | epoch: 1 | total time: 5.31m
+step 00103 (14.09%) | loss: 0.247123 | lrm: 1.00 | dt: 3452.38ms | tok/sec: 151,862 | mfu: 32.46 | epoch: 1 | total time: 5.37m
+step 00104 (14.22%) | loss: 0.236625 | lrm: 1.00 | dt: 3452.26ms | tok/sec: 151,868 | mfu: 32.47 | epoch: 1 | total time: 5.43m
+step 00105 (14.36%) | loss: 0.230361 | lrm: 1.00 | dt: 3452.83ms | tok/sec: 151,843 | mfu: 32.46 | epoch: 1 | total time: 5.48m
+step 00106 (14.50%) | loss: 0.235990 | lrm: 1.00 | dt: 3450.17ms | tok/sec: 151,960 | mfu: 32.48 | epoch: 1 | total time: 5.54m
+step 00107 (14.64%) | loss: 0.240349 | lrm: 1.00 | dt: 3450.01ms | tok/sec: 151,966 | mfu: 32.49 | epoch: 1 | total time: 5.60m
+step 00108 (14.77%) | loss: 0.256956 | lrm: 1.00 | dt: 3448.69ms | tok/sec: 152,025 | mfu: 32.50 | epoch: 1 | total time: 5.66m
+step 00109 (14.91%) | loss: 0.266942 | lrm: 1.00 | dt: 3449.95ms | tok/sec: 151,969 | mfu: 32.49 | epoch: 1 | total time: 5.71m
+step 00110 (15.05%) | loss: 0.258512 | lrm: 1.00 | dt: 3449.84ms | tok/sec: 151,974 | mfu: 32.49 | epoch: 1 | total time: 5.77m
+step 00111 (15.18%) | loss: 0.268802 | lrm: 1.00 | dt: 3454.75ms | tok/sec: 151,758 | mfu: 32.44 | epoch: 1 | total time: 5.83m
+step 00112 (15.32%) | loss: 0.282310 | lrm: 1.00 | dt: 3456.48ms | tok/sec: 151,682 | mfu: 32.43 | epoch: 1 | total time: 5.89m
+step 00113 (15.46%) | loss: 0.270272 | lrm: 1.00 | dt: 3467.98ms | tok/sec: 151,179 | mfu: 32.32 | epoch: 1 | total time: 5.94m
+step 00114 (15.59%) | loss: 0.256826 | lrm: 1.00 | dt: 3487.01ms | tok/sec: 150,354 | mfu: 32.14 | epoch: 1 | total time: 6.00m
+step 00115 (15.73%) | loss: 0.272494 | lrm: 1.00 | dt: 3482.68ms | tok/sec: 150,541 | mfu: 32.18 | epoch: 1 | total time: 6.06m
+step 00116 (15.87%) | loss: 0.267035 | lrm: 1.00 | dt: 3483.04ms | tok/sec: 150,525 | mfu: 32.18 | epoch: 1 | total time: 6.12m
+step 00117 (16.00%) | loss: 0.266726 | lrm: 1.00 | dt: 3484.87ms | tok/sec: 150,446 | mfu: 32.16 | epoch: 1 | total time: 6.18m
+step 00118 (16.14%) | loss: 0.279739 | lrm: 1.00 | dt: 3484.69ms | tok/sec: 150,454 | mfu: 32.16 | epoch: 1 | total time: 6.24m
+step 00119 (16.28%) | loss: 0.274286 | lrm: 1.00 | dt: 3486.04ms | tok/sec: 150,396 | mfu: 32.15 | epoch: 1 | total time: 6.29m
+step 00120 (16.41%) | loss: 0.293512 | lrm: 1.00 | dt: 3484.10ms | tok/sec: 150,480 | mfu: 32.17 | epoch: 1 | total time: 6.35m
+step 00121 (16.55%) | loss: 0.280833 | lrm: 1.00 | dt: 3485.08ms | tok/sec: 150,437 | mfu: 32.16 | epoch: 1 | total time: 6.41m
+step 00122 (16.69%) | loss: 0.294951 | lrm: 1.00 | dt: 3483.37ms | tok/sec: 150,511 | mfu: 32.18 | epoch: 1 | total time: 6.47m
+step 00123 (16.82%) | loss: 0.284560 | lrm: 1.00 | dt: 3483.81ms | tok/sec: 150,492 | mfu: 32.17 | epoch: 1 | total time: 6.53m
+step 00124 (16.96%) | loss: 0.283308 | lrm: 1.00 | dt: 3489.56ms | tok/sec: 150,244 | mfu: 32.12 | epoch: 1 | total time: 6.58m
+step 00125 (17.10%) | loss: 0.293187 | lrm: 1.00 | dt: 3484.52ms | tok/sec: 150,461 | mfu: 32.16 | epoch: 1 | total time: 6.64m
+step 00126 (17.23%) | loss: 0.288515 | lrm: 1.00 | dt: 3484.57ms | tok/sec: 150,460 | mfu: 32.16 | epoch: 1 | total time: 6.70m
+step 00127 (17.37%) | loss: 0.280740 | lrm: 1.00 | dt: 3486.51ms | tok/sec: 150,376 | mfu: 32.15 | epoch: 1 | total time: 6.76m
+step 00128 (17.51%) | loss: 0.281195 | lrm: 1.00 | dt: 3488.35ms | tok/sec: 150,296 | mfu: 32.13 | epoch: 1 | total time: 6.82m
+step 00129 (17.65%) | loss: 0.281541 | lrm: 1.00 | dt: 3487.30ms | tok/sec: 150,342 | mfu: 32.14 | epoch: 1 | total time: 6.87m
+step 00130 (17.78%) | loss: 0.267381 | lrm: 1.00 | dt: 3486.16ms | tok/sec: 150,391 | mfu: 32.15 | epoch: 1 | total time: 6.93m
+step 00131 (17.92%) | loss: 0.263123 | lrm: 1.00 | dt: 3485.44ms | tok/sec: 150,422 | mfu: 32.16 | epoch: 1 | total time: 6.99m
+step 00132 (18.06%) | loss: 0.257138 | lrm: 1.00 | dt: 3483.26ms | tok/sec: 150,516 | mfu: 32.18 | epoch: 1 | total time: 7.05m
+step 00133 (18.19%) | loss: 0.264437 | lrm: 1.00 | dt: 3482.70ms | tok/sec: 150,540 | mfu: 32.18 | epoch: 1 | total time: 7.11m
+step 00134 (18.33%) | loss: 0.260164 | lrm: 1.00 | dt: 3486.39ms | tok/sec: 150,381 | mfu: 32.15 | epoch: 1 | total time: 7.16m
+step 00135 (18.47%) | loss: 0.268521 | lrm: 1.00 | dt: 3479.74ms | tok/sec: 150,668 | mfu: 32.21 | epoch: 1 | total time: 7.22m
+step 00136 (18.61%) | loss: 0.267619 | lrm: 1.00 | dt: 3486.78ms | tok/sec: 150,364 | mfu: 32.14 | epoch: 1 | total time: 7.28m
+step 00137 (18.74%) | loss: 0.288823 | lrm: 1.00 | dt: 3489.45ms | tok/sec: 150,249 | mfu: 32.12 | epoch: 1 | total time: 7.34m
+step 00138 (18.88%) | loss: 0.337458 | lrm: 1.00 | dt: 3486.66ms | tok/sec: 150,369 | mfu: 32.14 | epoch: 1 | total time: 7.40m
+step 00139 (19.01%) | loss: 0.364943 | lrm: 1.00 | dt: 3486.68ms | tok/sec: 150,368 | mfu: 32.14 | epoch: 1 | total time: 7.46m
+step 00140 (19.15%) | loss: 0.375335 | lrm: 1.00 | dt: 3487.91ms | tok/sec: 150,315 | mfu: 32.13 | epoch: 1 | total time: 7.51m
+step 00141 (19.29%) | loss: 0.352823 | lrm: 1.00 | dt: 3483.42ms | tok/sec: 150,509 | mfu: 32.17 | epoch: 1 | total time: 7.57m
+step 00142 (19.42%) | loss: 0.334533 | lrm: 1.00 | dt: 3459.31ms | tok/sec: 151,558 | mfu: 32.40 | epoch: 1 | total time: 7.63m
+step 00143 (19.56%) | loss: 0.337943 | lrm: 1.00 | dt: 3458.64ms | tok/sec: 151,588 | mfu: 32.41 | epoch: 1 | total time: 7.69m
+step 00144 (19.70%) | loss: 0.329749 | lrm: 1.00 | dt: 3456.98ms | tok/sec: 151,660 | mfu: 32.42 | epoch: 1 | total time: 7.74m
+step 00145 (19.84%) | loss: 0.312456 | lrm: 1.00 | dt: 3457.72ms | tok/sec: 151,628 | mfu: 32.41 | epoch: 1 | total time: 7.80m
+step 00146 (19.97%) | loss: 0.294628 | lrm: 1.00 | dt: 3467.63ms | tok/sec: 151,194 | mfu: 32.32 | epoch: 1 | total time: 7.86m
+step 00147 (20.11%) | loss: 0.280646 | lrm: 1.00 | dt: 3489.01ms | tok/sec: 150,268 | mfu: 32.12 | epoch: 1 | total time: 7.92m
+step 00148 (20.24%) | loss: 0.280920 | lrm: 1.00 | dt: 3488.96ms | tok/sec: 150,270 | mfu: 32.12 | epoch: 1 | total time: 7.98m
+step 00149 (20.38%) | loss: 0.281626 | lrm: 1.00 | dt: 3486.45ms | tok/sec: 150,378 | mfu: 32.15 | epoch: 1 | total time: 8.03m
+step 00150 (20.52%) | loss: 0.266399 | lrm: 1.00 | dt: 3484.51ms | tok/sec: 150,462 | mfu: 32.16 | epoch: 1 | total time: 8.09m
+step 00151 (20.66%) | loss: 0.256572 | lrm: 1.00 | dt: 3488.87ms | tok/sec: 150,274 | mfu: 32.12 | epoch: 1 | total time: 8.15m
+step 00152 (20.79%) | loss: 0.243625 | lrm: 1.00 | dt: 3484.30ms | tok/sec: 150,471 | mfu: 32.17 | epoch: 1 | total time: 8.21m
+step 00153 (20.93%) | loss: 0.242841 | lrm: 1.00 | dt: 3487.61ms | tok/sec: 150,328 | mfu: 32.14 | epoch: 1 | total time: 8.27m
+step 00154 (21.07%) | loss: 0.238483 | lrm: 1.00 | dt: 3483.61ms | tok/sec: 150,501 | mfu: 32.17 | epoch: 1 | total time: 8.32m
+step 00155 (21.20%) | loss: 0.268706 | lrm: 1.00 | dt: 3485.72ms | tok/sec: 150,410 | mfu: 32.15 | epoch: 1 | total time: 8.38m
+step 00156 (21.34%) | loss: 0.283611 | lrm: 1.00 | dt: 3486.54ms | tok/sec: 150,374 | mfu: 32.15 | epoch: 1 | total time: 8.44m
+step 00157 (21.48%) | loss: 0.302292 | lrm: 1.00 | dt: 3484.75ms | tok/sec: 150,452 | mfu: 32.16 | epoch: 1 | total time: 8.50m
+step 00158 (21.62%) | loss: 0.295542 | lrm: 1.00 | dt: 3482.52ms | tok/sec: 150,548 | mfu: 32.18 | epoch: 1 | total time: 8.56m
+step 00159 (21.75%) | loss: 0.292078 | lrm: 1.00 | dt: 3482.32ms | tok/sec: 150,557 | mfu: 32.18 | epoch: 1 | total time: 8.61m
+step 00160 (21.89%) | loss: 0.293336 | lrm: 1.00 | dt: 3479.77ms | tok/sec: 150,667 | mfu: 32.21 | epoch: 1 | total time: 8.67m
+step 00161 (22.03%) | loss: 0.294062 | lrm: 1.00 | dt: 3484.24ms | tok/sec: 150,474 | mfu: 32.17 | epoch: 1 | total time: 8.73m
+step 00162 (22.17%) | loss: 0.278130 | lrm: 1.00 | dt: 3488.62ms | tok/sec: 150,285 | mfu: 32.13 | epoch: 1 | total time: 8.79m
+step 00163 (22.31%) | loss: 0.269069 | lrm: 1.00 | dt: 3483.40ms | tok/sec: 150,510 | mfu: 32.17 | epoch: 1 | total time: 8.85m
+step 00164 (22.44%) | loss: 0.277892 | lrm: 1.00 | dt: 3484.00ms | tok/sec: 150,484 | mfu: 32.17 | epoch: 1 | total time: 8.91m
+step 00165 (22.58%) | loss: 0.290351 | lrm: 1.00 | dt: 3480.67ms | tok/sec: 150,628 | mfu: 32.20 | epoch: 1 | total time: 8.96m
+step 00166 (22.71%) | loss: 0.299716 | lrm: 1.00 | dt: 3480.22ms | tok/sec: 150,647 | mfu: 32.20 | epoch: 1 | total time: 9.02m
+step 00167 (22.85%) | loss: 0.300083 | lrm: 1.00 | dt: 3480.81ms | tok/sec: 150,622 | mfu: 32.20 | epoch: 1 | total time: 9.08m
+step 00168 (22.99%) | loss: 0.299435 | lrm: 1.00 | dt: 3485.03ms | tok/sec: 150,440 | mfu: 32.16 | epoch: 1 | total time: 9.14m
+step 00169 (23.12%) | loss: 0.286790 | lrm: 1.00 | dt: 3483.77ms | tok/sec: 150,494 | mfu: 32.17 | epoch: 1 | total time: 9.20m
+step 00170 (23.26%) | loss: 0.271575 | lrm: 1.00 | dt: 3485.19ms | tok/sec: 150,432 | mfu: 32.16 | epoch: 1 | total time: 9.25m
+step 00171 (23.39%) | loss: 0.262118 | lrm: 1.00 | dt: 3482.12ms | tok/sec: 150,565 | mfu: 32.19 | epoch: 1 | total time: 9.31m
+step 00172 (23.53%) | loss: 0.264426 | lrm: 1.00 | dt: 3483.03ms | tok/sec: 150,526 | mfu: 32.18 | epoch: 1 | total time: 9.37m
+step 00173 (23.67%) | loss: 0.275352 | lrm: 1.00 | dt: 3486.80ms | tok/sec: 150,363 | mfu: 32.14 | epoch: 1 | total time: 9.43m
+step 00174 (23.81%) | loss: 0.260434 | lrm: 1.00 | dt: 3484.96ms | tok/sec: 150,443 | mfu: 32.16 | epoch: 1 | total time: 9.49m
+step 00175 (23.94%) | loss: 0.248660 | lrm: 1.00 | dt: 3485.45ms | tok/sec: 150,421 | mfu: 32.16 | epoch: 1 | total time: 9.54m
+step 00176 (24.08%) | loss: 0.248683 | lrm: 1.00 | dt: 3485.88ms | tok/sec: 150,403 | mfu: 32.15 | epoch: 1 | total time: 9.60m
+step 00177 (24.22%) | loss: 0.260425 | lrm: 1.00 | dt: 3486.84ms | tok/sec: 150,361 | mfu: 32.14 | epoch: 1 | total time: 9.66m
+step 00178 (24.35%) | loss: 0.265555 | lrm: 1.00 | dt: 3488.28ms | tok/sec: 150,299 | mfu: 32.13 | epoch: 1 | total time: 9.72m
+step 00179 (24.49%) | loss: 0.256154 | lrm: 1.00 | dt: 3486.44ms | tok/sec: 150,378 | mfu: 32.15 | epoch: 1 | total time: 9.78m
+step 00180 (24.63%) | loss: 0.262911 | lrm: 1.00 | dt: 3485.42ms | tok/sec: 150,423 | mfu: 32.16 | epoch: 1 | total time: 9.83m
+step 00181 (24.77%) | loss: 0.253359 | lrm: 1.00 | dt: 3457.10ms | tok/sec: 151,655 | mfu: 32.42 | epoch: 1 | total time: 9.89m
+step 00182 (24.90%) | loss: 0.241486 | lrm: 1.00 | dt: 3453.45ms | tok/sec: 151,815 | mfu: 32.45 | epoch: 1 | total time: 9.95m
+step 00183 (25.04%) | loss: 0.256212 | lrm: 1.00 | dt: 3455.18ms | tok/sec: 151,739 | mfu: 32.44 | epoch: 1 | total time: 10.01m
+step 00184 (25.18%) | loss: 0.243614 | lrm: 1.00 | dt: 3453.89ms | tok/sec: 151,796 | mfu: 32.45 | epoch: 1 | total time: 10.06m
+step 00185 (25.32%) | loss: 0.250292 | lrm: 1.00 | dt: 3452.38ms | tok/sec: 151,862 | mfu: 32.46 | epoch: 1 | total time: 10.12m
+step 00186 (25.45%) | loss: 0.263148 | lrm: 1.00 | dt: 3452.25ms | tok/sec: 151,868 | mfu: 32.47 | epoch: 1 | total time: 10.18m
+step 00187 (25.59%) | loss: 0.273230 | lrm: 1.00 | dt: 3458.17ms | tok/sec: 151,608 | mfu: 32.41 | epoch: 1 | total time: 10.24m
+step 00188 (25.72%) | loss: 0.299215 | lrm: 1.00 | dt: 3456.01ms | tok/sec: 151,703 | mfu: 32.43 | epoch: 1 | total time: 10.30m
+step 00189 (25.86%) | loss: 0.308889 | lrm: 1.00 | dt: 3459.37ms | tok/sec: 151,556 | mfu: 32.40 | epoch: 1 | total time: 10.35m
+step 00190 (26.00%) | loss: 0.295231 | lrm: 1.00 | dt: 3456.47ms | tok/sec: 151,682 | mfu: 32.43 | epoch: 1 | total time: 10.41m
+step 00191 (26.14%) | loss: 0.287594 | lrm: 1.00 | dt: 3458.62ms | tok/sec: 151,588 | mfu: 32.41 | epoch: 1 | total time: 10.47m
+step 00192 (26.27%) | loss: 0.323754 | lrm: 1.00 | dt: 3458.43ms | tok/sec: 151,597 | mfu: 32.41 | epoch: 1 | total time: 10.53m
+step 00193 (26.41%) | loss: 0.317902 | lrm: 1.00 | dt: 3458.12ms | tok/sec: 151,610 | mfu: 32.41 | epoch: 1 | total time: 10.58m
+step 00194 (26.54%) | loss: 0.325426 | lrm: 1.00 | dt: 3467.94ms | tok/sec: 151,181 | mfu: 32.32 | epoch: 1 | total time: 10.64m
+step 00195 (26.68%) | loss: 0.309035 | lrm: 1.00 | dt: 3458.72ms | tok/sec: 151,584 | mfu: 32.40 | epoch: 1 | total time: 10.70m
+step 00196 (26.82%) | loss: 0.303122 | lrm: 1.00 | dt: 3457.10ms | tok/sec: 151,655 | mfu: 32.42 | epoch: 1 | total time: 10.76m
+step 00197 (26.96%) | loss: 0.329812 | lrm: 1.00 | dt: 3455.47ms | tok/sec: 151,726 | mfu: 32.43 | epoch: 1 | total time: 10.81m
+step 00198 (27.09%) | loss: 0.311334 | lrm: 1.00 | dt: 3484.52ms | tok/sec: 150,461 | mfu: 32.16 | epoch: 1 | total time: 10.87m
+step 00199 (27.23%) | loss: 0.301275 | lrm: 1.00 | dt: 3487.02ms | tok/sec: 150,354 | mfu: 32.14 | epoch: 1 | total time: 10.93m
+step 00200 (27.36%) | loss: 0.294655 | lrm: 1.00 | dt: 3487.10ms | tok/sec: 150,350 | mfu: 32.14 | epoch: 1 | total time: 10.99m
+Step 00200 | Validation bpb: 0.4666
+step 00201 (27.50%) | loss: 0.323907 | lrm: 1.00 | dt: 3486.00ms | tok/sec: 150,398 | mfu: 32.15 | epoch: 1 | total time: 11.05m
+step 00202 (27.64%) | loss: 0.315647 | lrm: 1.00 | dt: 3487.41ms | tok/sec: 150,337 | mfu: 32.14 | epoch: 1 | total time: 11.10m
+step 00203 (27.77%) | loss: 0.332219 | lrm: 1.00 | dt: 3484.99ms | tok/sec: 150,441 | mfu: 32.16 | epoch: 1 | total time: 11.16m
+step 00204 (27.91%) | loss: 0.340252 | lrm: 1.00 | dt: 3484.36ms | tok/sec: 150,468 | mfu: 32.17 | epoch: 1 | total time: 11.22m
+step 00205 (28.05%) | loss: 0.324373 | lrm: 1.00 | dt: 3480.24ms | tok/sec: 150,647 | mfu: 32.20 | epoch: 1 | total time: 11.28m
+step 00206 (28.18%) | loss: 0.319655 | lrm: 1.00 | dt: 3482.64ms | tok/sec: 150,543 | mfu: 32.18 | epoch: 1 | total time: 11.34m
+step 00207 (28.32%) | loss: 0.314706 | lrm: 1.00 | dt: 3484.02ms | tok/sec: 150,483 | mfu: 32.17 | epoch: 1 | total time: 11.39m
+step 00208 (28.46%) | loss: 0.313161 | lrm: 1.00 | dt: 3475.47ms | tok/sec: 150,854 | mfu: 32.25 | epoch: 1 | total time: 11.45m
+step 00209 (28.59%) | loss: 0.312424 | lrm: 1.00 | dt: 3486.18ms | tok/sec: 150,390 | mfu: 32.15 | epoch: 1 | total time: 11.51m
+step 00210 (28.73%) | loss: 0.301519 | lrm: 1.00 | dt: 3484.57ms | tok/sec: 150,459 | mfu: 32.16 | epoch: 1 | total time: 11.57m
+step 00211 (28.87%) | loss: 0.303469 | lrm: 1.00 | dt: 3483.32ms | tok/sec: 150,513 | mfu: 32.18 | epoch: 1 | total time: 11.63m
+step 00212 (29.01%) | loss: 0.307678 | lrm: 1.00 | dt: 3484.70ms | tok/sec: 150,454 | mfu: 32.16 | epoch: 1 | total time: 11.68m
+step 00213 (29.14%) | loss: 0.337019 | lrm: 1.00 | dt: 3487.20ms | tok/sec: 150,346 | mfu: 32.14 | epoch: 1 | total time: 11.74m
+step 00214 (29.28%) | loss: 0.352283 | lrm: 1.00 | dt: 3488.91ms | tok/sec: 150,272 | mfu: 32.12 | epoch: 1 | total time: 11.80m
+step 00215 (29.42%) | loss: 0.329011 | lrm: 1.00 | dt: 3483.46ms | tok/sec: 150,507 | mfu: 32.17 | epoch: 1 | total time: 11.86m
+step 00216 (29.55%) | loss: 0.329024 | lrm: 1.00 | dt: 3485.82ms | tok/sec: 150,406 | mfu: 32.15 | epoch: 1 | total time: 11.92m
+step 00217 (29.69%) | loss: 0.318135 | lrm: 1.00 | dt: 3488.91ms | tok/sec: 150,272 | mfu: 32.12 | epoch: 1 | total time: 11.98m
+step 00218 (29.82%) | loss: 0.318850 | lrm: 1.00 | dt: 3485.07ms | tok/sec: 150,438 | mfu: 32.16 | epoch: 1 | total time: 12.03m
+step 00219 (29.96%) | loss: 0.326973 | lrm: 1.00 | dt: 3483.05ms | tok/sec: 150,525 | mfu: 32.18 | epoch: 1 | total time: 12.09m
+step 00220 (30.09%) | loss: 0.314083 | lrm: 1.00 | dt: 3482.46ms | tok/sec: 150,551 | mfu: 32.18 | epoch: 1 | total time: 12.15m
+step 00221 (30.23%) | loss: 0.339805 | lrm: 1.00 | dt: 3483.03ms | tok/sec: 150,526 | mfu: 32.18 | epoch: 1 | total time: 12.21m
+step 00222 (30.37%) | loss: 0.347071 | lrm: 1.00 | dt: 3480.89ms | tok/sec: 150,619 | mfu: 32.20 | epoch: 1 | total time: 12.27m
+step 00223 (30.50%) | loss: 0.329928 | lrm: 1.00 | dt: 3456.73ms | tok/sec: 151,671 | mfu: 32.42 | epoch: 1 | total time: 12.32m
+step 00224 (30.64%) | loss: 0.327061 | lrm: 1.00 | dt: 3464.38ms | tok/sec: 151,336 | mfu: 32.35 | epoch: 1 | total time: 12.38m
+step 00225 (30.78%) | loss: 0.338851 | lrm: 1.00 | dt: 3484.30ms | tok/sec: 150,471 | mfu: 32.17 | epoch: 1 | total time: 12.44m
+step 00226 (30.92%) | loss: 0.318979 | lrm: 1.00 | dt: 3487.85ms | tok/sec: 150,318 | mfu: 32.13 | epoch: 1 | total time: 12.50m
+step 00227 (31.05%) | loss: 0.319684 | lrm: 1.00 | dt: 3482.65ms | tok/sec: 150,543 | mfu: 32.18 | epoch: 1 | total time: 12.56m
+step 00228 (31.19%) | loss: 0.313917 | lrm: 1.00 | dt: 3483.61ms | tok/sec: 150,501 | mfu: 32.17 | epoch: 1 | total time: 12.61m
+step 00229 (31.32%) | loss: 0.308566 | lrm: 1.00 | dt: 3480.73ms | tok/sec: 150,625 | mfu: 32.20 | epoch: 1 | total time: 12.67m
+step 00230 (31.46%) | loss: 0.291647 | lrm: 1.00 | dt: 3481.99ms | tok/sec: 150,571 | mfu: 32.19 | epoch: 1 | total time: 12.73m
+step 00231 (31.60%) | loss: 0.282058 | lrm: 1.00 | dt: 3479.52ms | tok/sec: 150,678 | mfu: 32.21 | epoch: 1 | total time: 12.79m
+step 00232 (31.74%) | loss: 0.312469 | lrm: 1.00 | dt: 3480.36ms | tok/sec: 150,642 | mfu: 32.20 | epoch: 1 | total time: 12.85m
+step 00233 (31.87%) | loss: 0.299179 | lrm: 1.00 | dt: 3478.84ms | tok/sec: 150,707 | mfu: 32.22 | epoch: 1 | total time: 12.90m
+step 00234 (32.01%) | loss: 0.302219 | lrm: 1.00 | dt: 3478.99ms | tok/sec: 150,701 | mfu: 32.22 | epoch: 1 | total time: 12.96m
+step 00235 (32.15%) | loss: 0.284721 | lrm: 1.00 | dt: 3486.16ms | tok/sec: 150,391 | mfu: 32.15 | epoch: 1 | total time: 13.02m
+step 00236 (32.28%) | loss: 0.284065 | lrm: 1.00 | dt: 3486.86ms | tok/sec: 150,360 | mfu: 32.14 | epoch: 1 | total time: 13.08m
+step 00237 (32.42%) | loss: 0.283411 | lrm: 1.00 | dt: 3485.67ms | tok/sec: 150,412 | mfu: 32.15 | epoch: 1 | total time: 13.14m
+step 00238 (32.55%) | loss: 0.267806 | lrm: 1.00 | dt: 3483.12ms | tok/sec: 150,522 | mfu: 32.18 | epoch: 1 | total time: 13.19m
+step 00239 (32.69%) | loss: 0.254583 | lrm: 1.00 | dt: 3484.19ms | tok/sec: 150,476 | mfu: 32.17 | epoch: 1 | total time: 13.25m
+step 00240 (32.82%) | loss: 0.276566 | lrm: 1.00 | dt: 3490.03ms | tok/sec: 150,224 | mfu: 32.11 | epoch: 1 | total time: 13.31m
+step 00241 (32.96%) | loss: 0.287997 | lrm: 1.00 | dt: 3482.17ms | tok/sec: 150,563 | mfu: 32.19 | epoch: 1 | total time: 13.37m
+step 00242 (33.10%) | loss: 0.273041 | lrm: 1.00 | dt: 3483.70ms | tok/sec: 150,497 | mfu: 32.17 | epoch: 1 | total time: 13.43m
+step 00243 (33.24%) | loss: 0.262225 | lrm: 1.00 | dt: 3488.26ms | tok/sec: 150,300 | mfu: 32.13 | epoch: 1 | total time: 13.48m
+step 00244 (33.38%) | loss: 0.277931 | lrm: 1.00 | dt: 3486.57ms | tok/sec: 150,373 | mfu: 32.15 | epoch: 1 | total time: 13.54m
+step 00245 (33.51%) | loss: 0.297247 | lrm: 1.00 | dt: 3486.30ms | tok/sec: 150,385 | mfu: 32.15 | epoch: 1 | total time: 13.60m
+step 00246 (33.65%) | loss: 0.300688 | lrm: 1.00 | dt: 3486.15ms | tok/sec: 150,391 | mfu: 32.15 | epoch: 1 | total time: 13.66m
+step 00247 (33.78%) | loss: 0.302545 | lrm: 1.00 | dt: 3488.84ms | tok/sec: 150,275 | mfu: 32.12 | epoch: 1 | total time: 13.72m
+step 00248 (33.92%) | loss: 0.310827 | lrm: 1.00 | dt: 3485.98ms | tok/sec: 150,399 | mfu: 32.15 | epoch: 1 | total time: 13.77m
+step 00249 (34.06%) | loss: 0.292460 | lrm: 1.00 | dt: 3487.59ms | tok/sec: 150,329 | mfu: 32.14 | epoch: 1 | total time: 13.83m
+step 00250 (34.20%) | loss: 0.292770 | lrm: 1.00 | dt: 3487.11ms | tok/sec: 150,350 | mfu: 32.14 | epoch: 1 | total time: 13.89m
+step 00251 (34.34%) | loss: 0.305890 | lrm: 1.00 | dt: 3488.01ms | tok/sec: 150,311 | mfu: 32.13 | epoch: 1 | total time: 13.95m
+step 00252 (34.47%) | loss: 0.300387 | lrm: 1.00 | dt: 3490.30ms | tok/sec: 150,212 | mfu: 32.11 | epoch: 1 | total time: 14.01m
+step 00253 (34.61%) | loss: 0.299215 | lrm: 1.00 | dt: 3488.20ms | tok/sec: 150,303 | mfu: 32.13 | epoch: 1 | total time: 14.07m
+step 00254 (34.75%) | loss: 0.297355 | lrm: 1.00 | dt: 3491.41ms | tok/sec: 150,164 | mfu: 32.10 | epoch: 1 | total time: 14.12m
+step 00255 (34.88%) | loss: 0.297786 | lrm: 1.00 | dt: 3486.52ms | tok/sec: 150,375 | mfu: 32.15 | epoch: 1 | total time: 14.18m
+step 00256 (35.02%) | loss: 0.287222 | lrm: 1.00 | dt: 3486.17ms | tok/sec: 150,390 | mfu: 32.15 | epoch: 1 | total time: 14.24m
+step 00257 (35.16%) | loss: 0.305133 | lrm: 1.00 | dt: 3486.09ms | tok/sec: 150,394 | mfu: 32.15 | epoch: 1 | total time: 14.30m
+step 00258 (35.29%) | loss: 0.306973 | lrm: 1.00 | dt: 3469.73ms | tok/sec: 151,103 | mfu: 32.30 | epoch: 1 | total time: 14.36m
+step 00259 (35.43%) | loss: 0.288322 | lrm: 1.00 | dt: 3446.92ms | tok/sec: 152,103 | mfu: 32.52 | epoch: 1 | total time: 14.41m
+step 00260 (35.57%) | loss: 0.281005 | lrm: 1.00 | dt: 3456.43ms | tok/sec: 151,684 | mfu: 32.43 | epoch: 1 | total time: 14.47m
+step 00261 (35.71%) | loss: 0.266239 | lrm: 1.00 | dt: 3455.73ms | tok/sec: 151,715 | mfu: 32.43 | epoch: 1 | total time: 14.53m
+step 00262 (35.84%) | loss: 0.272331 | lrm: 1.00 | dt: 3457.20ms | tok/sec: 151,651 | mfu: 32.42 | epoch: 1 | total time: 14.59m
+step 00263 (35.98%) | loss: 0.272456 | lrm: 1.00 | dt: 3456.01ms | tok/sec: 151,703 | mfu: 32.43 | epoch: 1 | total time: 14.64m
+step 00264 (36.12%) | loss: 0.273429 | lrm: 1.00 | dt: 3459.79ms | tok/sec: 151,537 | mfu: 32.39 | epoch: 1 | total time: 14.70m
+step 00265 (36.25%) | loss: 0.293559 | lrm: 1.00 | dt: 3456.36ms | tok/sec: 151,687 | mfu: 32.43 | epoch: 1 | total time: 14.76m
+step 00266 (36.39%) | loss: 0.293253 | lrm: 1.00 | dt: 3459.32ms | tok/sec: 151,557 | mfu: 32.40 | epoch: 1 | total time: 14.82m
+step 00267 (36.52%) | loss: 0.287461 | lrm: 1.00 | dt: 3458.94ms | tok/sec: 151,574 | mfu: 32.40 | epoch: 1 | total time: 14.87m
+step 00268 (36.66%) | loss: 0.275065 | lrm: 1.00 | dt: 3457.56ms | tok/sec: 151,635 | mfu: 32.42 | epoch: 1 | total time: 14.93m
+step 00269 (36.80%) | loss: 0.298500 | lrm: 1.00 | dt: 3458.67ms | tok/sec: 151,586 | mfu: 32.40 | epoch: 1 | total time: 14.99m
+step 00270 (36.94%) | loss: 0.312892 | lrm: 1.00 | dt: 3458.04ms | tok/sec: 151,614 | mfu: 32.41 | epoch: 1 | total time: 15.05m
+step 00271 (37.07%) | loss: 0.315004 | lrm: 1.00 | dt: 3460.20ms | tok/sec: 151,519 | mfu: 32.39 | epoch: 1 | total time: 15.10m
+step 00272 (37.21%) | loss: 0.315153 | lrm: 1.00 | dt: 3472.13ms | tok/sec: 150,998 | mfu: 32.28 | epoch: 1 | total time: 15.16m
+step 00273 (37.35%) | loss: 0.307494 | lrm: 1.00 | dt: 3455.90ms | tok/sec: 151,708 | mfu: 32.43 | epoch: 1 | total time: 15.22m
+step 00274 (37.49%) | loss: 0.311139 | lrm: 1.00 | dt: 3461.78ms | tok/sec: 151,450 | mfu: 32.38 | epoch: 1 | total time: 15.28m
+step 00275 (37.63%) | loss: 0.295080 | lrm: 1.00 | dt: 3485.13ms | tok/sec: 150,435 | mfu: 32.16 | epoch: 1 | total time: 15.34m
+step 00276 (37.76%) | loss: 0.297675 | lrm: 1.00 | dt: 3485.04ms | tok/sec: 150,439 | mfu: 32.16 | epoch: 1 | total time: 15.39m
+step 00277 (37.90%) | loss: 0.298528 | lrm: 1.00 | dt: 3485.04ms | tok/sec: 150,439 | mfu: 32.16 | epoch: 1 | total time: 15.45m
+step 00278 (38.03%) | loss: 0.305500 | lrm: 1.00 | dt: 3481.98ms | tok/sec: 150,571 | mfu: 32.19 | epoch: 1 | total time: 15.51m
+step 00279 (38.17%) | loss: 0.306482 | lrm: 1.00 | dt: 3484.62ms | tok/sec: 150,457 | mfu: 32.16 | epoch: 1 | total time: 15.57m
+step 00280 (38.30%) | loss: 0.328423 | lrm: 1.00 | dt: 3487.70ms | tok/sec: 150,324 | mfu: 32.14 | epoch: 1 | total time: 15.63m
+step 00281 (38.44%) | loss: 0.310590 | lrm: 1.00 | dt: 3483.01ms | tok/sec: 150,527 | mfu: 32.18 | epoch: 1 | total time: 15.68m
+step 00282 (38.58%) | loss: 0.297651 | lrm: 1.00 | dt: 3473.47ms | tok/sec: 150,940 | mfu: 32.27 | epoch: 1 | total time: 15.74m
+step 00283 (38.71%) | loss: 0.298357 | lrm: 1.00 | dt: 3483.82ms | tok/sec: 150,492 | mfu: 32.17 | epoch: 1 | total time: 15.80m
+step 00284 (38.85%) | loss: 0.296280 | lrm: 1.00 | dt: 3480.15ms | tok/sec: 150,650 | mfu: 32.20 | epoch: 1 | total time: 15.86m
+step 00285 (38.98%) | loss: 0.291124 | lrm: 1.00 | dt: 3464.52ms | tok/sec: 151,330 | mfu: 32.35 | epoch: 1 | total time: 15.92m
+step 00286 (39.12%) | loss: 0.297863 | lrm: 1.00 | dt: 3486.65ms | tok/sec: 150,370 | mfu: 32.14 | epoch: 1 | total time: 15.97m
+step 00287 (39.25%) | loss: 0.298801 | lrm: 1.00 | dt: 3483.80ms | tok/sec: 150,493 | mfu: 32.17 | epoch: 1 | total time: 16.03m
+step 00288 (39.39%) | loss: 0.306963 | lrm: 1.00 | dt: 3488.46ms | tok/sec: 150,291 | mfu: 32.13 | epoch: 1 | total time: 16.09m
+step 00289 (39.53%) | loss: 0.294201 | lrm: 1.00 | dt: 3488.50ms | tok/sec: 150,290 | mfu: 32.13 | epoch: 1 | total time: 16.15m
+step 00290 (39.67%) | loss: 0.277235 | lrm: 1.00 | dt: 3489.02ms | tok/sec: 150,268 | mfu: 32.12 | epoch: 1 | total time: 16.21m
+step 00291 (39.80%) | loss: 0.278461 | lrm: 1.00 | dt: 3488.37ms | tok/sec: 150,295 | mfu: 32.13 | epoch: 1 | total time: 16.27m
+step 00292 (39.94%) | loss: 0.264961 | lrm: 1.00 | dt: 3489.20ms | tok/sec: 150,260 | mfu: 32.12 | epoch: 1 | total time: 16.32m
+step 00293 (40.08%) | loss: 0.250607 | lrm: 1.00 | dt: 3485.40ms | tok/sec: 150,423 | mfu: 32.16 | epoch: 1 | total time: 16.38m
+step 00294 (40.21%) | loss: 0.249995 | lrm: 1.00 | dt: 3490.17ms | tok/sec: 150,218 | mfu: 32.11 | epoch: 1 | total time: 16.44m
+step 00295 (40.35%) | loss: 0.237244 | lrm: 1.00 | dt: 3488.40ms | tok/sec: 150,294 | mfu: 32.13 | epoch: 1 | total time: 16.50m
+step 00296 (40.48%) | loss: 0.227611 | lrm: 1.00 | dt: 3488.63ms | tok/sec: 150,284 | mfu: 32.13 | epoch: 1 | total time: 16.56m
+step 00297 (40.62%) | loss: 0.226677 | lrm: 1.00 | dt: 3490.61ms | tok/sec: 150,199 | mfu: 32.11 | epoch: 1 | total time: 16.61m
+step 00298 (40.75%) | loss: 0.237288 | lrm: 1.00 | dt: 3489.10ms | tok/sec: 150,264 | mfu: 32.12 | epoch: 1 | total time: 16.67m
+step 00299 (40.89%) | loss: 0.245120 | lrm: 1.00 | dt: 3488.54ms | tok/sec: 150,288 | mfu: 32.13 | epoch: 1 | total time: 16.73m
+step 00300 (41.03%) | loss: 0.253687 | lrm: 1.00 | dt: 3488.29ms | tok/sec: 150,299 | mfu: 32.13 | epoch: 1 | total time: 16.79m
+step 00301 (41.17%) | loss: 0.241895 | lrm: 1.00 | dt: 3487.16ms | tok/sec: 150,348 | mfu: 32.14 | epoch: 1 | total time: 16.85m
+step 00302 (41.30%) | loss: 0.252653 | lrm: 1.00 | dt: 3486.80ms | tok/sec: 150,363 | mfu: 32.14 | epoch: 1 | total time: 16.90m
+step 00303 (41.44%) | loss: 0.262833 | lrm: 1.00 | dt: 3468.22ms | tok/sec: 151,169 | mfu: 32.32 | epoch: 1 | total time: 16.96m
+step 00304 (41.58%) | loss: 0.266131 | lrm: 1.00 | dt: 3460.21ms | tok/sec: 151,519 | mfu: 32.39 | epoch: 1 | total time: 17.02m
+step 00305 (41.72%) | loss: 0.258947 | lrm: 1.00 | dt: 3483.31ms | tok/sec: 150,514 | mfu: 32.18 | epoch: 1 | total time: 17.08m
+step 00306 (41.85%) | loss: 0.253931 | lrm: 1.00 | dt: 3487.53ms | tok/sec: 150,332 | mfu: 32.14 | epoch: 1 | total time: 17.14m
+step 00307 (41.99%) | loss: 0.261059 | lrm: 1.00 | dt: 3484.70ms | tok/sec: 150,454 | mfu: 32.16 | epoch: 1 | total time: 17.19m
+step 00308 (42.13%) | loss: 0.287612 | lrm: 1.00 | dt: 3481.24ms | tok/sec: 150,603 | mfu: 32.19 | epoch: 1 | total time: 17.25m
+step 00309 (42.26%) | loss: 0.291717 | lrm: 1.00 | dt: 3478.00ms | tok/sec: 150,744 | mfu: 32.22 | epoch: 1 | total time: 17.31m
+step 00310 (42.40%) | loss: 0.279163 | lrm: 1.00 | dt: 3471.02ms | tok/sec: 151,047 | mfu: 32.29 | epoch: 1 | total time: 17.37m
+step 00311 (42.54%) | loss: 0.262271 | lrm: 1.00 | dt: 3479.17ms | tok/sec: 150,693 | mfu: 32.21 | epoch: 1 | total time: 17.43m
+step 00312 (42.67%) | loss: 0.255035 | lrm: 1.00 | dt: 3479.99ms | tok/sec: 150,657 | mfu: 32.21 | epoch: 1 | total time: 17.48m
+step 00313 (42.81%) | loss: 0.265522 | lrm: 1.00 | dt: 3480.36ms | tok/sec: 150,642 | mfu: 32.20 | epoch: 1 | total time: 17.54m
+step 00314 (42.94%) | loss: 0.291367 | lrm: 1.00 | dt: 3480.24ms | tok/sec: 150,647 | mfu: 32.20 | epoch: 1 | total time: 17.60m
+step 00315 (43.08%) | loss: 0.303898 | lrm: 1.00 | dt: 3481.16ms | tok/sec: 150,607 | mfu: 32.20 | epoch: 1 | total time: 17.66m
+step 00316 (43.21%) | loss: 0.289225 | lrm: 1.00 | dt: 3480.64ms | tok/sec: 150,629 | mfu: 32.20 | epoch: 1 | total time: 17.72m
+step 00317 (43.35%) | loss: 0.287741 | lrm: 1.00 | dt: 3484.36ms | tok/sec: 150,468 | mfu: 32.17 | epoch: 1 | total time: 17.77m
+step 00318 (43.49%) | loss: 0.280467 | lrm: 1.00 | dt: 3485.48ms | tok/sec: 150,420 | mfu: 32.16 | epoch: 1 | total time: 17.83m
+step 00319 (43.63%) | loss: 0.273363 | lrm: 1.00 | dt: 3482.61ms | tok/sec: 150,544 | mfu: 32.18 | epoch: 1 | total time: 17.89m
+step 00320 (43.77%) | loss: 0.257127 | lrm: 1.00 | dt: 3482.34ms | tok/sec: 150,556 | mfu: 32.18 | epoch: 1 | total time: 17.95m
+step 00321 (43.90%) | loss: 0.244705 | lrm: 1.00 | dt: 3481.05ms | tok/sec: 150,611 | mfu: 32.20 | epoch: 1 | total time: 18.01m
+step 00322 (44.04%) | loss: 0.236604 | lrm: 1.00 | dt: 3482.79ms | tok/sec: 150,536 | mfu: 32.18 | epoch: 1 | total time: 18.06m
+step 00323 (44.18%) | loss: 0.247598 | lrm: 1.00 | dt: 3482.01ms | tok/sec: 150,570 | mfu: 32.19 | epoch: 1 | total time: 18.12m
+step 00324 (44.31%) | loss: 0.245625 | lrm: 1.00 | dt: 3482.71ms | tok/sec: 150,540 | mfu: 32.18 | epoch: 1 | total time: 18.18m
+step 00325 (44.45%) | loss: 0.266954 | lrm: 1.00 | dt: 3482.18ms | tok/sec: 150,563 | mfu: 32.19 | epoch: 1 | total time: 18.24m
+step 00326 (44.59%) | loss: 0.269075 | lrm: 1.00 | dt: 3484.87ms | tok/sec: 150,446 | mfu: 32.16 | epoch: 1 | total time: 18.30m
+step 00327 (44.73%) | loss: 0.293622 | lrm: 1.00 | dt: 3484.89ms | tok/sec: 150,445 | mfu: 32.16 | epoch: 1 | total time: 18.35m
+step 00328 (44.86%) | loss: 0.292370 | lrm: 1.00 | dt: 3483.08ms | tok/sec: 150,524 | mfu: 32.18 | epoch: 1 | total time: 18.41m
+step 00329 (45.00%) | loss: 0.302224 | lrm: 1.00 | dt: 3483.67ms | tok/sec: 150,498 | mfu: 32.17 | epoch: 1 | total time: 18.47m
+step 00330 (45.14%) | loss: 0.301160 | lrm: 1.00 | dt: 3486.18ms | tok/sec: 150,390 | mfu: 32.15 | epoch: 1 | total time: 18.53m
+step 00331 (45.28%) | loss: 0.284366 | lrm: 1.00 | dt: 3486.07ms | tok/sec: 150,395 | mfu: 32.15 | epoch: 1 | total time: 18.59m
+step 00332 (45.41%) | loss: 0.285758 | lrm: 1.00 | dt: 3483.50ms | tok/sec: 150,506 | mfu: 32.17 | epoch: 1 | total time: 18.65m
+step 00333 (45.55%) | loss: 0.285064 | lrm: 1.00 | dt: 3482.60ms | tok/sec: 150,544 | mfu: 32.18 | epoch: 1 | total time: 18.70m
+step 00334 (45.68%) | loss: 0.269800 | lrm: 1.00 | dt: 3482.30ms | tok/sec: 150,557 | mfu: 32.18 | epoch: 1 | total time: 18.76m
+step 00335 (45.82%) | loss: 0.257132 | lrm: 1.00 | dt: 3481.94ms | tok/sec: 150,573 | mfu: 32.19 | epoch: 1 | total time: 18.82m
+step 00336 (45.96%) | loss: 0.255719 | lrm: 1.00 | dt: 3481.01ms | tok/sec: 150,613 | mfu: 32.20 | epoch: 1 | total time: 18.88m
+step 00337 (46.09%) | loss: 0.243092 | lrm: 1.00 | dt: 3484.96ms | tok/sec: 150,443 | mfu: 32.16 | epoch: 1 | total time: 18.94m
+step 00338 (46.23%) | loss: 0.240228 | lrm: 1.00 | dt: 3484.82ms | tok/sec: 150,449 | mfu: 32.16 | epoch: 1 | total time: 18.99m
+step 00339 (46.37%) | loss: 0.227833 | lrm: 1.00 | dt: 3455.93ms | tok/sec: 151,706 | mfu: 32.43 | epoch: 1 | total time: 19.05m
+step 00340 (46.51%) | loss: 0.245214 | lrm: 1.00 | dt: 3456.69ms | tok/sec: 151,673 | mfu: 32.42 | epoch: 1 | total time: 19.11m
+step 00341 (46.64%) | loss: 0.264360 | lrm: 1.00 | dt: 3452.91ms | tok/sec: 151,839 | mfu: 32.46 | epoch: 1 | total time: 19.17m
+step 00342 (46.78%) | loss: 0.260540 | lrm: 1.00 | dt: 3454.07ms | tok/sec: 151,788 | mfu: 32.45 | epoch: 1 | total time: 19.22m
+step 00343 (46.92%) | loss: 0.252786 | lrm: 1.00 | dt: 3454.25ms | tok/sec: 151,780 | mfu: 32.45 | epoch: 1 | total time: 19.28m
+step 00344 (47.05%) | loss: 0.267652 | lrm: 1.00 | dt: 3454.36ms | tok/sec: 151,775 | mfu: 32.45 | epoch: 1 | total time: 19.34m
+step 00345 (47.19%) | loss: 0.264426 | lrm: 1.00 | dt: 3457.60ms | tok/sec: 151,633 | mfu: 32.41 | epoch: 1 | total time: 19.40m
+step 00346 (47.33%) | loss: 0.258622 | lrm: 1.00 | dt: 3454.29ms | tok/sec: 151,778 | mfu: 32.45 | epoch: 1 | total time: 19.45m
+step 00347 (47.47%) | loss: 0.278011 | lrm: 1.00 | dt: 3452.93ms | tok/sec: 151,838 | mfu: 32.46 | epoch: 1 | total time: 19.51m
+step 00348 (47.61%) | loss: 0.281467 | lrm: 1.00 | dt: 3453.68ms | tok/sec: 151,805 | mfu: 32.45 | epoch: 1 | total time: 19.57m
+step 00349 (47.74%) | loss: 0.306133 | lrm: 1.00 | dt: 3452.82ms | tok/sec: 151,843 | mfu: 32.46 | epoch: 1 | total time: 19.63m
+step 00350 (47.88%) | loss: 0.303797 | lrm: 1.00 | dt: 3458.33ms | tok/sec: 151,601 | mfu: 32.41 | epoch: 1 | total time: 19.68m
+step 00351 (48.02%) | loss: 0.331581 | lrm: 1.00 | dt: 3454.72ms | tok/sec: 151,759 | mfu: 32.44 | epoch: 1 | total time: 19.74m
+step 00352 (48.15%) | loss: 0.343268 | lrm: 1.00 | dt: 3454.35ms | tok/sec: 151,776 | mfu: 32.45 | epoch: 1 | total time: 19.80m
+step 00353 (48.29%) | loss: 0.336006 | lrm: 1.00 | dt: 3466.18ms | tok/sec: 151,258 | mfu: 32.33 | epoch: 1 | total time: 19.86m
+step 00354 (48.43%) | loss: 0.316178 | lrm: 1.00 | dt: 3453.17ms | tok/sec: 151,827 | mfu: 32.46 | epoch: 1 | total time: 19.91m
+step 00355 (48.56%) | loss: 0.309086 | lrm: 1.00 | dt: 3463.64ms | tok/sec: 151,368 | mfu: 32.36 | epoch: 1 | total time: 19.97m
+step 00356 (48.70%) | loss: 0.295284 | lrm: 1.00 | dt: 3484.44ms | tok/sec: 150,465 | mfu: 32.17 | epoch: 1 | total time: 20.03m
+step 00357 (48.84%) | loss: 0.310768 | lrm: 1.00 | dt: 3481.22ms | tok/sec: 150,604 | mfu: 32.19 | epoch: 1 | total time: 20.09m
+step 00358 (48.97%) | loss: 0.292120 | lrm: 1.00 | dt: 3477.76ms | tok/sec: 150,754 | mfu: 32.23 | epoch: 1 | total time: 20.15m
+step 00359 (49.11%) | loss: 0.302717 | lrm: 1.00 | dt: 3477.74ms | tok/sec: 150,755 | mfu: 32.23 | epoch: 1 | total time: 20.20m
+step 00360 (49.25%) | loss: 0.287364 | lrm: 1.00 | dt: 3475.92ms | tok/sec: 150,834 | mfu: 32.24 | epoch: 1 | total time: 20.26m
+step 00361 (49.38%) | loss: 0.278417 | lrm: 1.00 | dt: 3473.84ms | tok/sec: 150,924 | mfu: 32.26 | epoch: 1 | total time: 20.32m
+step 00362 (49.52%) | loss: 0.272310 | lrm: 1.00 | dt: 3481.72ms | tok/sec: 150,582 | mfu: 32.19 | epoch: 1 | total time: 20.38m
+step 00363 (49.66%) | loss: 0.254796 | lrm: 1.00 | dt: 3478.18ms | tok/sec: 150,736 | mfu: 32.22 | epoch: 1 | total time: 20.44m
+step 00364 (49.80%) | loss: 0.257642 | lrm: 1.00 | dt: 3487.26ms | tok/sec: 150,343 | mfu: 32.14 | epoch: 1 | total time: 20.49m
+step 00365 (49.93%) | loss: 0.262615 | lrm: 1.00 | dt: 3482.14ms | tok/sec: 150,565 | mfu: 32.19 | epoch: 1 | total time: 20.55m
+step 00366 (50.07%) | loss: 0.271119 | lrm: 1.00 | dt: 3483.72ms | tok/sec: 150,496 | mfu: 32.17 | epoch: 1 | total time: 20.61m
+step 00367 (50.20%) | loss: 0.257520 | lrm: 1.00 | dt: 3482.06ms | tok/sec: 150,568 | mfu: 32.19 | epoch: 1 | total time: 20.67m
+step 00368 (50.34%) | loss: 0.259386 | lrm: 0.99 | dt: 3480.05ms | tok/sec: 150,655 | mfu: 32.21 | epoch: 1 | total time: 20.73m
+step 00369 (50.48%) | loss: 0.246740 | lrm: 0.99 | dt: 3485.54ms | tok/sec: 150,417 | mfu: 32.16 | epoch: 1 | total time: 20.78m
+step 00370 (50.61%) | loss: 0.256913 | lrm: 0.99 | dt: 3484.78ms | tok/sec: 150,450 | mfu: 32.16 | epoch: 1 | total time: 20.84m
+step 00371 (50.75%) | loss: 0.264759 | lrm: 0.98 | dt: 3483.54ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 20.90m
+step 00372 (50.89%) | loss: 0.252840 | lrm: 0.98 | dt: 3482.80ms | tok/sec: 150,536 | mfu: 32.18 | epoch: 1 | total time: 20.96m
+step 00373 (51.02%) | loss: 0.273100 | lrm: 0.98 | dt: 3487.13ms | tok/sec: 150,349 | mfu: 32.14 | epoch: 1 | total time: 21.02m
+step 00374 (51.16%) | loss: 0.258219 | lrm: 0.98 | dt: 3483.54ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 21.08m
+step 00375 (51.30%) | loss: 0.258885 | lrm: 0.97 | dt: 3483.82ms | tok/sec: 150,492 | mfu: 32.17 | epoch: 1 | total time: 21.13m
+step 00376 (51.43%) | loss: 0.260162 | lrm: 0.97 | dt: 3487.83ms | tok/sec: 150,319 | mfu: 32.13 | epoch: 1 | total time: 21.19m
+step 00377 (51.57%) | loss: 0.279069 | lrm: 0.97 | dt: 3482.13ms | tok/sec: 150,565 | mfu: 32.19 | epoch: 1 | total time: 21.25m
+step 00378 (51.70%) | loss: 0.282433 | lrm: 0.97 | dt: 3482.43ms | tok/sec: 150,552 | mfu: 32.18 | epoch: 1 | total time: 21.31m
+step 00379 (51.84%) | loss: 0.266848 | lrm: 0.96 | dt: 3481.39ms | tok/sec: 150,597 | mfu: 32.19 | epoch: 1 | total time: 21.37m
+step 00380 (51.98%) | loss: 0.269861 | lrm: 0.96 | dt: 3484.66ms | tok/sec: 150,456 | mfu: 32.16 | epoch: 1 | total time: 21.42m
+step 00381 (52.11%) | loss: 0.298650 | lrm: 0.96 | dt: 3486.95ms | tok/sec: 150,357 | mfu: 32.14 | epoch: 1 | total time: 21.48m
+step 00382 (52.25%) | loss: 0.280564 | lrm: 0.96 | dt: 3487.51ms | tok/sec: 150,332 | mfu: 32.14 | epoch: 1 | total time: 21.54m
+step 00383 (52.38%) | loss: 0.285089 | lrm: 0.95 | dt: 3474.63ms | tok/sec: 150,890 | mfu: 32.26 | epoch: 1 | total time: 21.60m
+step 00384 (52.52%) | loss: 0.316194 | lrm: 0.95 | dt: 3455.23ms | tok/sec: 151,737 | mfu: 32.44 | epoch: 1 | total time: 21.66m
+step 00385 (52.65%) | loss: 0.321692 | lrm: 0.95 | dt: 3455.94ms | tok/sec: 151,706 | mfu: 32.43 | epoch: 1 | total time: 21.71m
+step 00386 (52.79%) | loss: 0.325393 | lrm: 0.94 | dt: 3481.34ms | tok/sec: 150,599 | mfu: 32.19 | epoch: 1 | total time: 21.77m
+step 00387 (52.93%) | loss: 0.308763 | lrm: 0.94 | dt: 3477.27ms | tok/sec: 150,775 | mfu: 32.23 | epoch: 1 | total time: 21.83m
+step 00388 (53.07%) | loss: 0.302643 | lrm: 0.94 | dt: 3485.48ms | tok/sec: 150,420 | mfu: 32.16 | epoch: 1 | total time: 21.89m
+step 00389 (53.20%) | loss: 0.312820 | lrm: 0.94 | dt: 3483.54ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 21.94m
+step 00390 (53.34%) | loss: 0.295553 | lrm: 0.93 | dt: 3479.83ms | tok/sec: 150,664 | mfu: 32.21 | epoch: 1 | total time: 22.00m
+step 00391 (53.48%) | loss: 0.305969 | lrm: 0.93 | dt: 3476.74ms | tok/sec: 150,798 | mfu: 32.24 | epoch: 1 | total time: 22.06m
+step 00392 (53.61%) | loss: 0.289799 | lrm: 0.93 | dt: 3475.30ms | tok/sec: 150,861 | mfu: 32.25 | epoch: 1 | total time: 22.12m
+step 00393 (53.75%) | loss: 0.310061 | lrm: 0.93 | dt: 3473.95ms | tok/sec: 150,919 | mfu: 32.26 | epoch: 1 | total time: 22.18m
+step 00394 (53.89%) | loss: 0.295163 | lrm: 0.92 | dt: 3474.91ms | tok/sec: 150,878 | mfu: 32.25 | epoch: 1 | total time: 22.23m
+step 00395 (54.02%) | loss: 0.276030 | lrm: 0.92 | dt: 3472.27ms | tok/sec: 150,992 | mfu: 32.28 | epoch: 1 | total time: 22.29m
+step 00396 (54.16%) | loss: 0.285287 | lrm: 0.92 | dt: 3471.49ms | tok/sec: 151,026 | mfu: 32.29 | epoch: 1 | total time: 22.35m
+step 00397 (54.30%) | loss: 0.281971 | lrm: 0.91 | dt: 3473.18ms | tok/sec: 150,953 | mfu: 32.27 | epoch: 1 | total time: 22.41m
+step 00398 (54.43%) | loss: 0.274800 | lrm: 0.91 | dt: 3477.76ms | tok/sec: 150,754 | mfu: 32.23 | epoch: 1 | total time: 22.47m
+step 00399 (54.57%) | loss: 0.269411 | lrm: 0.91 | dt: 3478.98ms | tok/sec: 150,701 | mfu: 32.22 | epoch: 1 | total time: 22.52m
+step 00400 (54.71%) | loss: 0.274332 | lrm: 0.91 | dt: 3479.21ms | tok/sec: 150,691 | mfu: 32.21 | epoch: 1 | total time: 22.58m
+Step 00400 | Validation bpb: 0.4700
+step 00401 (54.85%) | loss: 0.284485 | lrm: 0.90 | dt: 3477.25ms | tok/sec: 150,776 | mfu: 32.23 | epoch: 1 | total time: 22.64m
+step 00402 (54.98%) | loss: 0.279805 | lrm: 0.90 | dt: 3475.43ms | tok/sec: 150,855 | mfu: 32.25 | epoch: 1 | total time: 22.70m
+step 00403 (55.12%) | loss: 0.263019 | lrm: 0.90 | dt: 3476.75ms | tok/sec: 150,798 | mfu: 32.24 | epoch: 1 | total time: 22.76m
+step 00404 (55.26%) | loss: 0.268442 | lrm: 0.89 | dt: 3476.14ms | tok/sec: 150,824 | mfu: 32.24 | epoch: 1 | total time: 22.81m
+step 00405 (55.39%) | loss: 0.252219 | lrm: 0.89 | dt: 3474.52ms | tok/sec: 150,895 | mfu: 32.26 | epoch: 1 | total time: 22.87m
+step 00406 (55.53%) | loss: 0.273409 | lrm: 0.89 | dt: 3474.22ms | tok/sec: 150,908 | mfu: 32.26 | epoch: 1 | total time: 22.93m
+step 00407 (55.67%) | loss: 0.263077 | lrm: 0.89 | dt: 3477.19ms | tok/sec: 150,779 | mfu: 32.23 | epoch: 1 | total time: 22.99m
+step 00408 (55.80%) | loss: 0.250568 | lrm: 0.88 | dt: 3473.44ms | tok/sec: 150,941 | mfu: 32.27 | epoch: 1 | total time: 23.05m
+step 00409 (55.94%) | loss: 0.269798 | lrm: 0.88 | dt: 3468.24ms | tok/sec: 151,168 | mfu: 32.32 | epoch: 1 | total time: 23.10m
+step 00410 (56.08%) | loss: 0.254261 | lrm: 0.88 | dt: 3477.31ms | tok/sec: 150,773 | mfu: 32.23 | epoch: 1 | total time: 23.16m
+step 00411 (56.22%) | loss: 0.246086 | lrm: 0.88 | dt: 3479.54ms | tok/sec: 150,677 | mfu: 32.21 | epoch: 1 | total time: 23.22m
+step 00412 (56.36%) | loss: 0.250539 | lrm: 0.87 | dt: 3477.11ms | tok/sec: 150,782 | mfu: 32.23 | epoch: 1 | total time: 23.28m
+step 00413 (56.49%) | loss: 0.242565 | lrm: 0.87 | dt: 3482.60ms | tok/sec: 150,545 | mfu: 32.18 | epoch: 1 | total time: 23.34m
+step 00414 (56.63%) | loss: 0.266592 | lrm: 0.87 | dt: 3480.40ms | tok/sec: 150,640 | mfu: 32.20 | epoch: 1 | total time: 23.39m
+step 00415 (56.77%) | loss: 0.265341 | lrm: 0.86 | dt: 3479.78ms | tok/sec: 150,666 | mfu: 32.21 | epoch: 1 | total time: 23.45m
+step 00416 (56.90%) | loss: 0.266471 | lrm: 0.86 | dt: 3465.63ms | tok/sec: 151,282 | mfu: 32.34 | epoch: 1 | total time: 23.51m
+step 00417 (57.04%) | loss: 0.270281 | lrm: 0.86 | dt: 3449.62ms | tok/sec: 151,984 | mfu: 32.49 | epoch: 1 | total time: 23.57m
+step 00418 (57.18%) | loss: 0.281458 | lrm: 0.86 | dt: 3451.87ms | tok/sec: 151,885 | mfu: 32.47 | epoch: 1 | total time: 23.62m
+step 00419 (57.31%) | loss: 0.283256 | lrm: 0.85 | dt: 3450.77ms | tok/sec: 151,933 | mfu: 32.48 | epoch: 1 | total time: 23.68m
+step 00420 (57.44%) | loss: 0.278313 | lrm: 0.85 | dt: 3450.36ms | tok/sec: 151,951 | mfu: 32.48 | epoch: 1 | total time: 23.74m
+step 00421 (57.58%) | loss: 0.269463 | lrm: 0.85 | dt: 3453.71ms | tok/sec: 151,804 | mfu: 32.45 | epoch: 1 | total time: 23.80m
+step 00422 (57.71%) | loss: 0.308032 | lrm: 0.85 | dt: 3452.15ms | tok/sec: 151,873 | mfu: 32.47 | epoch: 1 | total time: 23.85m
+step 00423 (57.85%) | loss: 0.294335 | lrm: 0.84 | dt: 3453.77ms | tok/sec: 151,801 | mfu: 32.45 | epoch: 1 | total time: 23.91m
+step 00424 (57.99%) | loss: 0.299978 | lrm: 0.84 | dt: 3453.57ms | tok/sec: 151,810 | mfu: 32.45 | epoch: 1 | total time: 23.97m
+step 00425 (58.13%) | loss: 0.301337 | lrm: 0.84 | dt: 3453.17ms | tok/sec: 151,827 | mfu: 32.46 | epoch: 1 | total time: 24.03m
+step 00426 (58.26%) | loss: 0.300627 | lrm: 0.83 | dt: 3449.58ms | tok/sec: 151,985 | mfu: 32.49 | epoch: 1 | total time: 24.08m
+step 00427 (58.40%) | loss: 0.283561 | lrm: 0.83 | dt: 3455.62ms | tok/sec: 151,720 | mfu: 32.43 | epoch: 1 | total time: 24.14m
+step 00428 (58.54%) | loss: 0.290603 | lrm: 0.83 | dt: 3466.37ms | tok/sec: 151,249 | mfu: 32.33 | epoch: 1 | total time: 24.20m
+step 00429 (58.67%) | loss: 0.313615 | lrm: 0.83 | dt: 3456.00ms | tok/sec: 151,703 | mfu: 32.43 | epoch: 1 | total time: 24.26m
+step 00430 (58.81%) | loss: 0.302572 | lrm: 0.82 | dt: 3472.38ms | tok/sec: 150,987 | mfu: 32.28 | epoch: 1 | total time: 24.32m
+step 00431 (58.95%) | loss: 0.288127 | lrm: 0.82 | dt: 3479.65ms | tok/sec: 150,672 | mfu: 32.21 | epoch: 1 | total time: 24.37m
+step 00432 (59.09%) | loss: 0.288895 | lrm: 0.82 | dt: 3478.86ms | tok/sec: 150,706 | mfu: 32.22 | epoch: 1 | total time: 24.43m
+step 00433 (59.22%) | loss: 0.283611 | lrm: 0.82 | dt: 3477.29ms | tok/sec: 150,774 | mfu: 32.23 | epoch: 1 | total time: 24.49m
+step 00434 (59.36%) | loss: 0.264971 | lrm: 0.81 | dt: 3457.22ms | tok/sec: 151,650 | mfu: 32.42 | epoch: 1 | total time: 24.55m
+step 00435 (59.50%) | loss: 0.269863 | lrm: 0.81 | dt: 3483.32ms | tok/sec: 150,513 | mfu: 32.18 | epoch: 1 | total time: 24.60m
+step 00436 (59.63%) | loss: 0.268388 | lrm: 0.81 | dt: 3479.66ms | tok/sec: 150,672 | mfu: 32.21 | epoch: 1 | total time: 24.66m
+step 00437 (59.77%) | loss: 0.253149 | lrm: 0.80 | dt: 3481.74ms | tok/sec: 150,582 | mfu: 32.19 | epoch: 1 | total time: 24.72m
+step 00438 (59.91%) | loss: 0.245479 | lrm: 0.80 | dt: 3480.19ms | tok/sec: 150,649 | mfu: 32.20 | epoch: 1 | total time: 24.78m
+step 00439 (60.05%) | loss: 0.245770 | lrm: 0.80 | dt: 3485.92ms | tok/sec: 150,401 | mfu: 32.15 | epoch: 1 | total time: 24.84m
+step 00440 (60.18%) | loss: 0.241285 | lrm: 0.80 | dt: 3483.10ms | tok/sec: 150,523 | mfu: 32.18 | epoch: 1 | total time: 24.90m
+step 00441 (60.32%) | loss: 0.229828 | lrm: 0.79 | dt: 3483.73ms | tok/sec: 150,496 | mfu: 32.17 | epoch: 1 | total time: 24.95m
+step 00442 (60.46%) | loss: 0.223084 | lrm: 0.79 | dt: 3483.55ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 25.01m
+step 00443 (60.59%) | loss: 0.211479 | lrm: 0.79 | dt: 3481.15ms | tok/sec: 150,607 | mfu: 32.20 | epoch: 1 | total time: 25.07m
+step 00444 (60.73%) | loss: 0.227831 | lrm: 0.79 | dt: 3486.09ms | tok/sec: 150,394 | mfu: 32.15 | epoch: 1 | total time: 25.13m
+step 00445 (60.87%) | loss: 0.219566 | lrm: 0.78 | dt: 3484.55ms | tok/sec: 150,460 | mfu: 32.16 | epoch: 1 | total time: 25.19m
+step 00446 (61.00%) | loss: 0.251357 | lrm: 0.78 | dt: 3486.79ms | tok/sec: 150,364 | mfu: 32.14 | epoch: 1 | total time: 25.24m
+step 00447 (61.14%) | loss: 0.239210 | lrm: 0.78 | dt: 3483.15ms | tok/sec: 150,521 | mfu: 32.18 | epoch: 1 | total time: 25.30m
+step 00448 (61.28%) | loss: 0.228077 | lrm: 0.77 | dt: 3487.46ms | tok/sec: 150,335 | mfu: 32.14 | epoch: 1 | total time: 25.36m
+step 00449 (61.42%) | loss: 0.239213 | lrm: 0.77 | dt: 3486.02ms | tok/sec: 150,397 | mfu: 32.15 | epoch: 1 | total time: 25.42m
+step 00450 (61.55%) | loss: 0.262401 | lrm: 0.77 | dt: 3485.35ms | tok/sec: 150,426 | mfu: 32.16 | epoch: 1 | total time: 25.48m
+step 00451 (61.69%) | loss: 0.257058 | lrm: 0.77 | dt: 3484.74ms | tok/sec: 150,452 | mfu: 32.16 | epoch: 1 | total time: 25.53m
+step 00452 (61.83%) | loss: 0.251806 | lrm: 0.76 | dt: 3485.76ms | tok/sec: 150,408 | mfu: 32.15 | epoch: 1 | total time: 25.59m
+step 00453 (61.96%) | loss: 0.246992 | lrm: 0.76 | dt: 3486.45ms | tok/sec: 150,378 | mfu: 32.15 | epoch: 1 | total time: 25.65m
+step 00454 (62.10%) | loss: 0.248710 | lrm: 0.76 | dt: 3484.22ms | tok/sec: 150,474 | mfu: 32.17 | epoch: 1 | total time: 25.71m
+step 00455 (62.23%) | loss: 0.269699 | lrm: 0.76 | dt: 3488.21ms | tok/sec: 150,302 | mfu: 32.13 | epoch: 1 | total time: 25.77m
+step 00456 (62.37%) | loss: 0.262434 | lrm: 0.75 | dt: 3484.33ms | tok/sec: 150,470 | mfu: 32.17 | epoch: 1 | total time: 25.82m
+step 00457 (62.51%) | loss: 0.258950 | lrm: 0.75 | dt: 3482.15ms | tok/sec: 150,564 | mfu: 32.19 | epoch: 1 | total time: 25.88m
+step 00458 (62.65%) | loss: 0.272675 | lrm: 0.75 | dt: 3472.71ms | tok/sec: 150,973 | mfu: 32.27 | epoch: 1 | total time: 25.94m
+step 00459 (62.79%) | loss: 0.270210 | lrm: 0.74 | dt: 3452.51ms | tok/sec: 151,856 | mfu: 32.46 | epoch: 1 | total time: 26.00m
+step 00460 (62.92%) | loss: 0.267326 | lrm: 0.74 | dt: 3460.90ms | tok/sec: 151,489 | mfu: 32.38 | epoch: 1 | total time: 26.06m
+step 00461 (63.06%) | loss: 0.280700 | lrm: 0.74 | dt: 3481.77ms | tok/sec: 150,580 | mfu: 32.19 | epoch: 1 | total time: 26.11m
+step 00462 (63.19%) | loss: 0.278385 | lrm: 0.74 | dt: 3477.27ms | tok/sec: 150,775 | mfu: 32.23 | epoch: 1 | total time: 26.17m
+step 00463 (63.33%) | loss: 0.271726 | lrm: 0.73 | dt: 3478.87ms | tok/sec: 150,706 | mfu: 32.22 | epoch: 1 | total time: 26.23m
+step 00464 (63.47%) | loss: 0.262121 | lrm: 0.73 | dt: 3478.46ms | tok/sec: 150,724 | mfu: 32.22 | epoch: 1 | total time: 26.29m
+step 00465 (63.60%) | loss: 0.259798 | lrm: 0.73 | dt: 3479.25ms | tok/sec: 150,689 | mfu: 32.21 | epoch: 1 | total time: 26.35m
+step 00466 (63.74%) | loss: 0.268904 | lrm: 0.73 | dt: 3482.50ms | tok/sec: 150,549 | mfu: 32.18 | epoch: 1 | total time: 26.40m
+step 00467 (63.88%) | loss: 0.253723 | lrm: 0.72 | dt: 3484.52ms | tok/sec: 150,461 | mfu: 32.16 | epoch: 1 | total time: 26.46m
+step 00468 (64.01%) | loss: 0.254760 | lrm: 0.72 | dt: 3479.10ms | tok/sec: 150,696 | mfu: 32.21 | epoch: 1 | total time: 26.52m
+step 00469 (64.15%) | loss: 0.240848 | lrm: 0.72 | dt: 3480.92ms | tok/sec: 150,617 | mfu: 32.20 | epoch: 1 | total time: 26.58m
+step 00470 (64.29%) | loss: 0.245201 | lrm: 0.71 | dt: 3483.45ms | tok/sec: 150,508 | mfu: 32.17 | epoch: 1 | total time: 26.64m
+step 00471 (64.43%) | loss: 0.241216 | lrm: 0.71 | dt: 3482.96ms | tok/sec: 150,529 | mfu: 32.18 | epoch: 1 | total time: 26.69m
+step 00472 (64.56%) | loss: 0.226010 | lrm: 0.71 | dt: 3483.02ms | tok/sec: 150,526 | mfu: 32.18 | epoch: 1 | total time: 26.75m
+step 00473 (64.70%) | loss: 0.215931 | lrm: 0.71 | dt: 3484.88ms | tok/sec: 150,446 | mfu: 32.16 | epoch: 1 | total time: 26.81m
+step 00474 (64.84%) | loss: 0.218047 | lrm: 0.70 | dt: 3483.96ms | tok/sec: 150,486 | mfu: 32.17 | epoch: 1 | total time: 26.87m
+step 00475 (64.98%) | loss: 0.212929 | lrm: 0.70 | dt: 3482.83ms | tok/sec: 150,535 | mfu: 32.18 | epoch: 1 | total time: 26.93m
+step 00476 (65.12%) | loss: 0.208025 | lrm: 0.70 | dt: 3483.26ms | tok/sec: 150,516 | mfu: 32.18 | epoch: 1 | total time: 26.98m
+step 00477 (65.26%) | loss: 0.214183 | lrm: 0.69 | dt: 3484.81ms | tok/sec: 150,449 | mfu: 32.16 | epoch: 1 | total time: 27.04m
+step 00478 (65.40%) | loss: 0.205527 | lrm: 0.69 | dt: 3485.31ms | tok/sec: 150,427 | mfu: 32.16 | epoch: 1 | total time: 27.10m
+step 00479 (65.53%) | loss: 0.208108 | lrm: 0.69 | dt: 3482.67ms | tok/sec: 150,542 | mfu: 32.18 | epoch: 1 | total time: 27.16m
+step 00480 (65.67%) | loss: 0.213920 | lrm: 0.69 | dt: 3482.65ms | tok/sec: 150,543 | mfu: 32.18 | epoch: 1 | total time: 27.22m
+step 00481 (65.81%) | loss: 0.212142 | lrm: 0.68 | dt: 3456.39ms | tok/sec: 151,686 | mfu: 32.43 | epoch: 1 | total time: 27.27m
+step 00482 (65.94%) | loss: 0.237453 | lrm: 0.68 | dt: 3451.88ms | tok/sec: 151,884 | mfu: 32.47 | epoch: 1 | total time: 27.33m
+step 00483 (66.08%) | loss: 0.225947 | lrm: 0.68 | dt: 3474.82ms | tok/sec: 150,881 | mfu: 32.25 | epoch: 1 | total time: 27.39m
+step 00484 (66.22%) | loss: 0.215281 | lrm: 0.68 | dt: 3482.13ms | tok/sec: 150,565 | mfu: 32.19 | epoch: 1 | total time: 27.45m
+step 00485 (66.35%) | loss: 0.219270 | lrm: 0.67 | dt: 3470.83ms | tok/sec: 151,055 | mfu: 32.29 | epoch: 1 | total time: 27.51m
+step 00486 (66.49%) | loss: 0.208177 | lrm: 0.67 | dt: 3477.73ms | tok/sec: 150,755 | mfu: 32.23 | epoch: 1 | total time: 27.56m
+step 00487 (66.63%) | loss: 0.208920 | lrm: 0.67 | dt: 3474.60ms | tok/sec: 150,891 | mfu: 32.26 | epoch: 1 | total time: 27.62m
+step 00488 (66.76%) | loss: 0.226765 | lrm: 0.66 | dt: 3473.89ms | tok/sec: 150,922 | mfu: 32.26 | epoch: 1 | total time: 27.68m
+step 00489 (66.90%) | loss: 0.245453 | lrm: 0.66 | dt: 3474.16ms | tok/sec: 150,910 | mfu: 32.26 | epoch: 1 | total time: 27.74m
+step 00490 (67.04%) | loss: 0.261995 | lrm: 0.66 | dt: 3475.56ms | tok/sec: 150,849 | mfu: 32.25 | epoch: 1 | total time: 27.79m
+step 00491 (67.18%) | loss: 0.257178 | lrm: 0.66 | dt: 3474.44ms | tok/sec: 150,898 | mfu: 32.26 | epoch: 1 | total time: 27.85m
+step 00492 (67.31%) | loss: 0.241704 | lrm: 0.65 | dt: 3475.29ms | tok/sec: 150,861 | mfu: 32.25 | epoch: 1 | total time: 27.91m
+step 00493 (67.45%) | loss: 0.228949 | lrm: 0.65 | dt: 3478.11ms | tok/sec: 150,739 | mfu: 32.22 | epoch: 1 | total time: 27.97m
+step 00494 (67.58%) | loss: 0.234691 | lrm: 0.65 | dt: 3482.11ms | tok/sec: 150,566 | mfu: 32.19 | epoch: 1 | total time: 28.03m
+step 00495 (67.72%) | loss: 0.222527 | lrm: 0.65 | dt: 3477.58ms | tok/sec: 150,762 | mfu: 32.23 | epoch: 1 | total time: 28.08m
+step 00496 (67.85%) | loss: 0.250219 | lrm: 0.64 | dt: 3479.26ms | tok/sec: 150,689 | mfu: 32.21 | epoch: 1 | total time: 28.14m
+step 00497 (67.99%) | loss: 0.264135 | lrm: 0.64 | dt: 3483.43ms | tok/sec: 150,509 | mfu: 32.17 | epoch: 1 | total time: 28.20m
+step 00498 (68.12%) | loss: 0.265480 | lrm: 0.64 | dt: 3483.08ms | tok/sec: 150,524 | mfu: 32.18 | epoch: 1 | total time: 28.26m
+step 00499 (68.26%) | loss: 0.252451 | lrm: 0.63 | dt: 3483.73ms | tok/sec: 150,495 | mfu: 32.17 | epoch: 1 | total time: 28.32m
+step 00500 (68.40%) | loss: 0.254436 | lrm: 0.63 | dt: 3480.28ms | tok/sec: 150,645 | mfu: 32.20 | epoch: 1 | total time: 28.37m
+step 00501 (68.53%) | loss: 0.256242 | lrm: 0.63 | dt: 3480.21ms | tok/sec: 150,648 | mfu: 32.20 | epoch: 1 | total time: 28.43m
+step 00502 (68.67%) | loss: 0.240722 | lrm: 0.63 | dt: 3481.52ms | tok/sec: 150,591 | mfu: 32.19 | epoch: 1 | total time: 28.49m
+step 00503 (68.81%) | loss: 0.240982 | lrm: 0.62 | dt: 3479.78ms | tok/sec: 150,666 | mfu: 32.21 | epoch: 1 | total time: 28.55m
+step 00504 (68.95%) | loss: 0.240393 | lrm: 0.62 | dt: 3483.70ms | tok/sec: 150,497 | mfu: 32.17 | epoch: 1 | total time: 28.61m
+step 00505 (69.09%) | loss: 0.228009 | lrm: 0.62 | dt: 3485.30ms | tok/sec: 150,428 | mfu: 32.16 | epoch: 1 | total time: 28.66m
+step 00506 (69.22%) | loss: 0.219096 | lrm: 0.62 | dt: 3482.93ms | tok/sec: 150,530 | mfu: 32.18 | epoch: 1 | total time: 28.72m
+step 00507 (69.36%) | loss: 0.222670 | lrm: 0.61 | dt: 3474.42ms | tok/sec: 150,899 | mfu: 32.26 | epoch: 1 | total time: 28.78m
+step 00508 (69.50%) | loss: 0.253750 | lrm: 0.61 | dt: 3476.77ms | tok/sec: 150,797 | mfu: 32.24 | epoch: 1 | total time: 28.84m
+step 00509 (69.63%) | loss: 0.268515 | lrm: 0.61 | dt: 3477.84ms | tok/sec: 150,750 | mfu: 32.23 | epoch: 1 | total time: 28.90m
+step 00510 (69.77%) | loss: 0.258116 | lrm: 0.60 | dt: 3474.13ms | tok/sec: 150,912 | mfu: 32.26 | epoch: 1 | total time: 28.95m
+step 00511 (69.91%) | loss: 0.251796 | lrm: 0.60 | dt: 3475.77ms | tok/sec: 150,840 | mfu: 32.25 | epoch: 1 | total time: 29.01m
+step 00512 (70.04%) | loss: 0.256148 | lrm: 0.60 | dt: 3482.65ms | tok/sec: 150,543 | mfu: 32.18 | epoch: 1 | total time: 29.07m
+step 00513 (70.17%) | loss: 0.272427 | lrm: 0.60 | dt: 3477.42ms | tok/sec: 150,769 | mfu: 32.23 | epoch: 1 | total time: 29.13m
+step 00514 (70.31%) | loss: 0.270854 | lrm: 0.59 | dt: 3487.15ms | tok/sec: 150,348 | mfu: 32.14 | epoch: 1 | total time: 29.19m
+step 00515 (70.45%) | loss: 0.293948 | lrm: 0.59 | dt: 3479.12ms | tok/sec: 150,695 | mfu: 32.21 | epoch: 1 | total time: 29.24m
+step 00516 (70.59%) | loss: 0.285973 | lrm: 0.59 | dt: 3479.59ms | tok/sec: 150,675 | mfu: 32.21 | epoch: 1 | total time: 29.30m
+step 00517 (70.73%) | loss: 0.282679 | lrm: 0.59 | dt: 3452.66ms | tok/sec: 151,850 | mfu: 32.46 | epoch: 1 | total time: 29.36m
+step 00518 (70.86%) | loss: 0.306505 | lrm: 0.58 | dt: 3451.14ms | tok/sec: 151,917 | mfu: 32.48 | epoch: 1 | total time: 29.42m
+step 00519 (71.00%) | loss: 0.290824 | lrm: 0.58 | dt: 3452.09ms | tok/sec: 151,875 | mfu: 32.47 | epoch: 1 | total time: 29.48m
+step 00520 (71.14%) | loss: 0.286959 | lrm: 0.58 | dt: 3452.03ms | tok/sec: 151,878 | mfu: 32.47 | epoch: 1 | total time: 29.53m
+step 00521 (71.27%) | loss: 0.302510 | lrm: 0.57 | dt: 3451.62ms | tok/sec: 151,895 | mfu: 32.47 | epoch: 1 | total time: 29.59m
+step 00522 (71.41%) | loss: 0.303610 | lrm: 0.57 | dt: 3451.03ms | tok/sec: 151,922 | mfu: 32.48 | epoch: 1 | total time: 29.65m
+step 00523 (71.54%) | loss: 0.327097 | lrm: 0.57 | dt: 3451.44ms | tok/sec: 151,904 | mfu: 32.47 | epoch: 1 | total time: 29.71m
+step 00524 (71.68%) | loss: 0.316959 | lrm: 0.57 | dt: 3454.44ms | tok/sec: 151,772 | mfu: 32.44 | epoch: 1 | total time: 29.76m
+step 00525 (71.81%) | loss: 0.316941 | lrm: 0.56 | dt: 3451.20ms | tok/sec: 151,914 | mfu: 32.47 | epoch: 1 | total time: 29.82m
+step 00526 (71.95%) | loss: 0.293387 | lrm: 0.56 | dt: 3454.89ms | tok/sec: 151,752 | mfu: 32.44 | epoch: 1 | total time: 29.88m
+step 00527 (72.08%) | loss: 0.278881 | lrm: 0.56 | dt: 3454.14ms | tok/sec: 151,785 | mfu: 32.45 | epoch: 1 | total time: 29.94m
+step 00528 (72.22%) | loss: 0.289277 | lrm: 0.56 | dt: 3453.64ms | tok/sec: 151,807 | mfu: 32.45 | epoch: 1 | total time: 29.99m
+step 00529 (72.36%) | loss: 0.284180 | lrm: 0.55 | dt: 3466.85ms | tok/sec: 151,228 | mfu: 32.33 | epoch: 1 | total time: 30.05m
+step 00530 (72.49%) | loss: 0.266350 | lrm: 0.55 | dt: 3457.27ms | tok/sec: 151,648 | mfu: 32.42 | epoch: 1 | total time: 30.11m
+step 00531 (72.63%) | loss: 0.291062 | lrm: 0.55 | dt: 3470.24ms | tok/sec: 151,081 | mfu: 32.30 | epoch: 1 | total time: 30.17m
+step 00532 (72.77%) | loss: 0.314037 | lrm: 0.54 | dt: 3478.23ms | tok/sec: 150,733 | mfu: 32.22 | epoch: 1 | total time: 30.22m
+step 00533 (72.90%) | loss: 0.295428 | lrm: 0.54 | dt: 3479.09ms | tok/sec: 150,696 | mfu: 32.21 | epoch: 1 | total time: 30.28m
+step 00534 (73.04%) | loss: 0.278665 | lrm: 0.54 | dt: 3473.59ms | tok/sec: 150,935 | mfu: 32.27 | epoch: 1 | total time: 30.34m
+step 00535 (73.18%) | loss: 0.279341 | lrm: 0.54 | dt: 3474.64ms | tok/sec: 150,889 | mfu: 32.26 | epoch: 1 | total time: 30.40m
+step 00536 (73.32%) | loss: 0.310254 | lrm: 0.53 | dt: 3462.06ms | tok/sec: 151,438 | mfu: 32.37 | epoch: 1 | total time: 30.46m
+step 00537 (73.46%) | loss: 0.292741 | lrm: 0.53 | dt: 3476.92ms | tok/sec: 150,790 | mfu: 32.23 | epoch: 1 | total time: 30.51m
+step 00538 (73.60%) | loss: 0.275173 | lrm: 0.53 | dt: 3478.16ms | tok/sec: 150,737 | mfu: 32.22 | epoch: 1 | total time: 30.57m
+step 00539 (73.73%) | loss: 0.281530 | lrm: 0.53 | dt: 3479.52ms | tok/sec: 150,678 | mfu: 32.21 | epoch: 1 | total time: 30.63m
+step 00540 (73.87%) | loss: 0.293665 | lrm: 0.52 | dt: 3480.25ms | tok/sec: 150,646 | mfu: 32.20 | epoch: 1 | total time: 30.69m
+step 00541 (74.01%) | loss: 0.289184 | lrm: 0.52 | dt: 3480.71ms | tok/sec: 150,626 | mfu: 32.20 | epoch: 1 | total time: 30.75m
+step 00542 (74.14%) | loss: 0.307605 | lrm: 0.52 | dt: 3483.54ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 30.80m
+step 00543 (74.28%) | loss: 0.316053 | lrm: 0.51 | dt: 3476.67ms | tok/sec: 150,801 | mfu: 32.24 | epoch: 1 | total time: 30.86m
+step 00544 (74.42%) | loss: 0.325683 | lrm: 0.51 | dt: 3482.40ms | tok/sec: 150,553 | mfu: 32.18 | epoch: 1 | total time: 30.92m
+step 00545 (74.56%) | loss: 0.324983 | lrm: 0.51 | dt: 3484.22ms | tok/sec: 150,475 | mfu: 32.17 | epoch: 1 | total time: 30.98m
+step 00546 (74.69%) | loss: 0.317255 | lrm: 0.51 | dt: 3483.53ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 31.04m
+step 00547 (74.83%) | loss: 0.304997 | lrm: 0.50 | dt: 3483.41ms | tok/sec: 150,510 | mfu: 32.17 | epoch: 1 | total time: 31.09m
+step 00548 (74.97%) | loss: 0.300887 | lrm: 0.50 | dt: 3483.31ms | tok/sec: 150,514 | mfu: 32.18 | epoch: 1 | total time: 31.15m
+step 00549 (75.10%) | loss: 0.294108 | lrm: 0.50 | dt: 3484.26ms | tok/sec: 150,473 | mfu: 32.17 | epoch: 1 | total time: 31.21m
+step 00550 (75.24%) | loss: 0.290207 | lrm: 0.50 | dt: 3484.18ms | tok/sec: 150,476 | mfu: 32.17 | epoch: 1 | total time: 31.27m
+step 00551 (75.38%) | loss: 0.285779 | lrm: 0.49 | dt: 3485.26ms | tok/sec: 150,430 | mfu: 32.16 | epoch: 1 | total time: 31.33m
+step 00552 (75.51%) | loss: 0.272319 | lrm: 0.49 | dt: 3484.93ms | tok/sec: 150,444 | mfu: 32.16 | epoch: 1 | total time: 31.38m
+step 00553 (75.64%) | loss: 0.291972 | lrm: 0.49 | dt: 3481.91ms | tok/sec: 150,574 | mfu: 32.19 | epoch: 1 | total time: 31.44m
+step 00554 (75.78%) | loss: 0.274425 | lrm: 0.48 | dt: 3486.83ms | tok/sec: 150,362 | mfu: 32.14 | epoch: 1 | total time: 31.50m
+step 00555 (75.92%) | loss: 0.278397 | lrm: 0.48 | dt: 3487.27ms | tok/sec: 150,343 | mfu: 32.14 | epoch: 1 | total time: 31.56m
+step 00556 (76.05%) | loss: 0.261634 | lrm: 0.48 | dt: 3484.87ms | tok/sec: 150,446 | mfu: 32.16 | epoch: 1 | total time: 31.62m
+step 00557 (76.19%) | loss: 0.263271 | lrm: 0.48 | dt: 3486.63ms | tok/sec: 150,371 | mfu: 32.15 | epoch: 1 | total time: 31.67m
+step 00558 (76.33%) | loss: 0.246706 | lrm: 0.47 | dt: 3480.02ms | tok/sec: 150,656 | mfu: 32.21 | epoch: 1 | total time: 31.73m
+step 00559 (76.47%) | loss: 0.257010 | lrm: 0.47 | dt: 3470.84ms | tok/sec: 151,054 | mfu: 32.29 | epoch: 1 | total time: 31.79m
+step 00560 (76.60%) | loss: 0.265269 | lrm: 0.47 | dt: 3455.68ms | tok/sec: 151,717 | mfu: 32.43 | epoch: 1 | total time: 31.85m
+step 00561 (76.74%) | loss: 0.251917 | lrm: 0.47 | dt: 3462.41ms | tok/sec: 151,422 | mfu: 32.37 | epoch: 1 | total time: 31.91m
+step 00562 (76.88%) | loss: 0.241306 | lrm: 0.46 | dt: 3470.08ms | tok/sec: 151,088 | mfu: 32.30 | epoch: 1 | total time: 31.96m
+step 00563 (77.01%) | loss: 0.226705 | lrm: 0.46 | dt: 3483.74ms | tok/sec: 150,495 | mfu: 32.17 | epoch: 1 | total time: 32.02m
+step 00564 (77.15%) | loss: 0.220314 | lrm: 0.46 | dt: 3481.70ms | tok/sec: 150,583 | mfu: 32.19 | epoch: 1 | total time: 32.08m
+step 00565 (77.29%) | loss: 0.208032 | lrm: 0.45 | dt: 3481.36ms | tok/sec: 150,598 | mfu: 32.19 | epoch: 1 | total time: 32.14m
+step 00566 (77.42%) | loss: 0.213782 | lrm: 0.45 | dt: 3479.10ms | tok/sec: 150,696 | mfu: 32.21 | epoch: 1 | total time: 32.20m
+step 00567 (77.56%) | loss: 0.235873 | lrm: 0.45 | dt: 3478.56ms | tok/sec: 150,719 | mfu: 32.22 | epoch: 1 | total time: 32.25m
+step 00568 (77.70%) | loss: 0.230734 | lrm: 0.45 | dt: 3479.71ms | tok/sec: 150,670 | mfu: 32.21 | epoch: 1 | total time: 32.31m
+step 00569 (77.84%) | loss: 0.232737 | lrm: 0.44 | dt: 3483.56ms | tok/sec: 150,503 | mfu: 32.17 | epoch: 1 | total time: 32.37m
+step 00570 (77.97%) | loss: 0.232076 | lrm: 0.44 | dt: 3479.79ms | tok/sec: 150,666 | mfu: 32.21 | epoch: 1 | total time: 32.43m
+step 00571 (78.11%) | loss: 0.239744 | lrm: 0.44 | dt: 3480.89ms | tok/sec: 150,618 | mfu: 32.20 | epoch: 1 | total time: 32.49m
+step 00572 (78.24%) | loss: 0.227037 | lrm: 0.44 | dt: 3483.32ms | tok/sec: 150,513 | mfu: 32.18 | epoch: 1 | total time: 32.54m
+step 00573 (78.38%) | loss: 0.229512 | lrm: 0.43 | dt: 3483.40ms | tok/sec: 150,510 | mfu: 32.17 | epoch: 1 | total time: 32.60m
+step 00574 (78.52%) | loss: 0.248484 | lrm: 0.43 | dt: 3487.10ms | tok/sec: 150,350 | mfu: 32.14 | epoch: 1 | total time: 32.66m
+step 00575 (78.65%) | loss: 0.235675 | lrm: 0.43 | dt: 3486.08ms | tok/sec: 150,394 | mfu: 32.15 | epoch: 1 | total time: 32.72m
+step 00576 (78.79%) | loss: 0.228733 | lrm: 0.42 | dt: 3487.41ms | tok/sec: 150,337 | mfu: 32.14 | epoch: 1 | total time: 32.78m
+step 00577 (78.93%) | loss: 0.231711 | lrm: 0.42 | dt: 3483.86ms | tok/sec: 150,490 | mfu: 32.17 | epoch: 1 | total time: 32.83m
+step 00578 (79.07%) | loss: 0.226080 | lrm: 0.42 | dt: 3484.32ms | tok/sec: 150,470 | mfu: 32.17 | epoch: 1 | total time: 32.89m
+step 00579 (79.20%) | loss: 0.235394 | lrm: 0.42 | dt: 3483.09ms | tok/sec: 150,523 | mfu: 32.18 | epoch: 1 | total time: 32.95m
+step 00580 (79.34%) | loss: 0.231280 | lrm: 0.41 | dt: 3488.37ms | tok/sec: 150,296 | mfu: 32.13 | epoch: 1 | total time: 33.01m
+step 00581 (79.47%) | loss: 0.237211 | lrm: 0.41 | dt: 3487.38ms | tok/sec: 150,338 | mfu: 32.14 | epoch: 1 | total time: 33.07m
+step 00582 (79.61%) | loss: 0.231836 | lrm: 0.41 | dt: 3486.52ms | tok/sec: 150,375 | mfu: 32.15 | epoch: 1 | total time: 33.13m
+step 00583 (79.75%) | loss: 0.235713 | lrm: 0.41 | dt: 3484.78ms | tok/sec: 150,450 | mfu: 32.16 | epoch: 1 | total time: 33.18m
+step 00584 (79.88%) | loss: 0.224706 | lrm: 0.40 | dt: 3479.09ms | tok/sec: 150,696 | mfu: 32.21 | epoch: 1 | total time: 33.24m
+step 00585 (80.02%) | loss: 0.211733 | lrm: 0.40 | dt: 3480.33ms | tok/sec: 150,643 | mfu: 32.20 | epoch: 1 | total time: 33.30m
+step 00586 (80.16%) | loss: 0.208557 | lrm: 0.40 | dt: 3480.26ms | tok/sec: 150,646 | mfu: 32.20 | epoch: 1 | total time: 33.36m
+step 00587 (80.30%) | loss: 0.210631 | lrm: 0.39 | dt: 3477.62ms | tok/sec: 150,760 | mfu: 32.23 | epoch: 1 | total time: 33.42m
+step 00588 (80.43%) | loss: 0.200121 | lrm: 0.39 | dt: 3477.57ms | tok/sec: 150,762 | mfu: 32.23 | epoch: 1 | total time: 33.47m
+step 00589 (80.57%) | loss: 0.198446 | lrm: 0.39 | dt: 3480.79ms | tok/sec: 150,623 | mfu: 32.20 | epoch: 1 | total time: 33.53m
+step 00590 (80.71%) | loss: 0.234686 | lrm: 0.39 | dt: 3482.51ms | tok/sec: 150,549 | mfu: 32.18 | epoch: 1 | total time: 33.59m
+step 00591 (80.85%) | loss: 0.230167 | lrm: 0.38 | dt: 3478.93ms | tok/sec: 150,704 | mfu: 32.22 | epoch: 1 | total time: 33.65m
+step 00592 (80.99%) | loss: 0.233496 | lrm: 0.38 | dt: 3479.76ms | tok/sec: 150,667 | mfu: 32.21 | epoch: 1 | total time: 33.71m
+step 00593 (81.13%) | loss: 0.244620 | lrm: 0.38 | dt: 3480.06ms | tok/sec: 150,654 | mfu: 32.21 | epoch: 1 | total time: 33.76m
+step 00594 (81.26%) | loss: 0.231693 | lrm: 0.37 | dt: 3480.62ms | tok/sec: 150,630 | mfu: 32.20 | epoch: 1 | total time: 33.82m
+step 00595 (81.40%) | loss: 0.239287 | lrm: 0.37 | dt: 3471.32ms | tok/sec: 151,034 | mfu: 32.29 | epoch: 1 | total time: 33.88m
+step 00596 (81.53%) | loss: 0.224964 | lrm: 0.37 | dt: 3453.14ms | tok/sec: 151,829 | mfu: 32.46 | epoch: 1 | total time: 33.94m
+step 00597 (81.67%) | loss: 0.237393 | lrm: 0.37 | dt: 3454.74ms | tok/sec: 151,759 | mfu: 32.44 | epoch: 1 | total time: 33.99m
+step 00598 (81.81%) | loss: 0.227867 | lrm: 0.36 | dt: 3454.52ms | tok/sec: 151,768 | mfu: 32.44 | epoch: 1 | total time: 34.05m
+step 00599 (81.95%) | loss: 0.213883 | lrm: 0.36 | dt: 3454.72ms | tok/sec: 151,759 | mfu: 32.44 | epoch: 1 | total time: 34.11m
+step 00600 (82.08%) | loss: 0.202975 | lrm: 0.36 | dt: 3451.41ms | tok/sec: 151,905 | mfu: 32.47 | epoch: 1 | total time: 34.17m
+Step 00600 | Validation bpb: 0.4296
+step 00601 (82.22%) | loss: 0.203524 | lrm: 0.36 | dt: 3454.28ms | tok/sec: 151,779 | mfu: 32.45 | epoch: 1 | total time: 34.22m
+step 00602 (82.35%) | loss: 0.210196 | lrm: 0.35 | dt: 3453.70ms | tok/sec: 151,804 | mfu: 32.45 | epoch: 1 | total time: 34.28m
+step 00603 (82.49%) | loss: 0.232639 | lrm: 0.35 | dt: 3456.65ms | tok/sec: 151,674 | mfu: 32.42 | epoch: 1 | total time: 34.34m
+step 00604 (82.63%) | loss: 0.256518 | lrm: 0.35 | dt: 3461.93ms | tok/sec: 151,443 | mfu: 32.37 | epoch: 1 | total time: 34.40m
+step 00605 (82.77%) | loss: 0.240770 | lrm: 0.34 | dt: 3451.23ms | tok/sec: 151,913 | mfu: 32.47 | epoch: 1 | total time: 34.45m
+step 00606 (82.90%) | loss: 0.239768 | lrm: 0.34 | dt: 3469.33ms | tok/sec: 151,120 | mfu: 32.31 | epoch: 1 | total time: 34.51m
+step 00607 (83.04%) | loss: 0.226335 | lrm: 0.34 | dt: 3476.84ms | tok/sec: 150,794 | mfu: 32.24 | epoch: 1 | total time: 34.57m
+step 00608 (83.17%) | loss: 0.249252 | lrm: 0.34 | dt: 3475.39ms | tok/sec: 150,857 | mfu: 32.25 | epoch: 1 | total time: 34.63m
+step 00609 (83.31%) | loss: 0.255632 | lrm: 0.33 | dt: 3465.29ms | tok/sec: 151,296 | mfu: 32.34 | epoch: 1 | total time: 34.69m
+step 00610 (83.45%) | loss: 0.252847 | lrm: 0.33 | dt: 3451.25ms | tok/sec: 151,912 | mfu: 32.47 | epoch: 1 | total time: 34.74m
+step 00611 (83.58%) | loss: 0.249826 | lrm: 0.33 | dt: 3486.31ms | tok/sec: 150,384 | mfu: 32.15 | epoch: 1 | total time: 34.80m
+step 00612 (83.72%) | loss: 0.249872 | lrm: 0.33 | dt: 3483.23ms | tok/sec: 150,517 | mfu: 32.18 | epoch: 1 | total time: 34.86m
+step 00613 (83.86%) | loss: 0.240182 | lrm: 0.32 | dt: 3481.31ms | tok/sec: 150,600 | mfu: 32.19 | epoch: 1 | total time: 34.92m
+step 00614 (84.00%) | loss: 0.224936 | lrm: 0.32 | dt: 3479.04ms | tok/sec: 150,699 | mfu: 32.22 | epoch: 1 | total time: 34.98m
+step 00615 (84.14%) | loss: 0.241045 | lrm: 0.32 | dt: 3484.58ms | tok/sec: 150,459 | mfu: 32.16 | epoch: 1 | total time: 35.03m
+step 00616 (84.27%) | loss: 0.260097 | lrm: 0.31 | dt: 3484.33ms | tok/sec: 150,470 | mfu: 32.17 | epoch: 1 | total time: 35.09m
+step 00617 (84.41%) | loss: 0.265940 | lrm: 0.31 | dt: 3480.05ms | tok/sec: 150,655 | mfu: 32.21 | epoch: 1 | total time: 35.15m
+step 00618 (84.55%) | loss: 0.284443 | lrm: 0.31 | dt: 3479.61ms | tok/sec: 150,674 | mfu: 32.21 | epoch: 1 | total time: 35.21m
+step 00619 (84.68%) | loss: 0.273944 | lrm: 0.31 | dt: 3481.77ms | tok/sec: 150,580 | mfu: 32.19 | epoch: 1 | total time: 35.27m
+step 00620 (84.82%) | loss: 0.265493 | lrm: 0.30 | dt: 3483.51ms | tok/sec: 150,505 | mfu: 32.17 | epoch: 1 | total time: 35.32m
+step 00621 (84.96%) | loss: 0.255209 | lrm: 0.30 | dt: 3483.85ms | tok/sec: 150,491 | mfu: 32.17 | epoch: 1 | total time: 35.38m
+step 00622 (85.09%) | loss: 0.240571 | lrm: 0.30 | dt: 3481.59ms | tok/sec: 150,588 | mfu: 32.19 | epoch: 1 | total time: 35.44m
+step 00623 (85.23%) | loss: 0.233070 | lrm: 0.30 | dt: 3483.51ms | tok/sec: 150,505 | mfu: 32.17 | epoch: 1 | total time: 35.50m
+step 00624 (85.37%) | loss: 0.231174 | lrm: 0.29 | dt: 3484.27ms | tok/sec: 150,472 | mfu: 32.17 | epoch: 1 | total time: 35.56m
+step 00625 (85.50%) | loss: 0.220345 | lrm: 0.29 | dt: 3486.85ms | tok/sec: 150,361 | mfu: 32.14 | epoch: 1 | total time: 35.61m
+step 00626 (85.64%) | loss: 0.232825 | lrm: 0.29 | dt: 3484.15ms | tok/sec: 150,478 | mfu: 32.17 | epoch: 1 | total time: 35.67m
+step 00627 (85.78%) | loss: 0.229337 | lrm: 0.28 | dt: 3482.80ms | tok/sec: 150,536 | mfu: 32.18 | epoch: 1 | total time: 35.73m
+step 00628 (85.92%) | loss: 0.230269 | lrm: 0.28 | dt: 3482.05ms | tok/sec: 150,568 | mfu: 32.19 | epoch: 1 | total time: 35.79m
+step 00629 (86.05%) | loss: 0.217432 | lrm: 0.28 | dt: 3483.59ms | tok/sec: 150,502 | mfu: 32.17 | epoch: 1 | total time: 35.85m
+step 00630 (86.19%) | loss: 0.215699 | lrm: 0.28 | dt: 3485.45ms | tok/sec: 150,422 | mfu: 32.16 | epoch: 1 | total time: 35.90m
+step 00631 (86.33%) | loss: 0.202510 | lrm: 0.27 | dt: 3482.94ms | tok/sec: 150,530 | mfu: 32.18 | epoch: 1 | total time: 35.96m
+step 00632 (86.47%) | loss: 0.204673 | lrm: 0.27 | dt: 3479.54ms | tok/sec: 150,677 | mfu: 32.21 | epoch: 1 | total time: 36.02m
+step 00633 (86.61%) | loss: 0.194606 | lrm: 0.27 | dt: 3482.18ms | tok/sec: 150,563 | mfu: 32.19 | epoch: 1 | total time: 36.08m
+step 00634 (86.74%) | loss: 0.184072 | lrm: 0.27 | dt: 3469.90ms | tok/sec: 151,095 | mfu: 32.30 | epoch: 1 | total time: 36.14m
+step 00635 (86.88%) | loss: 0.188571 | lrm: 0.26 | dt: 3451.50ms | tok/sec: 151,901 | mfu: 32.47 | epoch: 1 | total time: 36.19m
+step 00636 (87.02%) | loss: 0.179716 | lrm: 0.26 | dt: 3463.71ms | tok/sec: 151,365 | mfu: 32.36 | epoch: 1 | total time: 36.25m
+step 00637 (87.16%) | loss: 0.178177 | lrm: 0.26 | dt: 3490.07ms | tok/sec: 150,222 | mfu: 32.11 | epoch: 1 | total time: 36.31m
+step 00638 (87.30%) | loss: 0.182870 | lrm: 0.25 | dt: 3486.49ms | tok/sec: 150,377 | mfu: 32.15 | epoch: 1 | total time: 36.37m
+step 00639 (87.43%) | loss: 0.172974 | lrm: 0.25 | dt: 3487.51ms | tok/sec: 150,333 | mfu: 32.14 | epoch: 1 | total time: 36.43m
+step 00640 (87.57%) | loss: 0.185831 | lrm: 0.25 | dt: 3478.27ms | tok/sec: 150,732 | mfu: 32.22 | epoch: 1 | total time: 36.48m
+step 00641 (87.71%) | loss: 0.192782 | lrm: 0.25 | dt: 3481.22ms | tok/sec: 150,604 | mfu: 32.19 | epoch: 1 | total time: 36.54m
+step 00642 (87.85%) | loss: 0.182126 | lrm: 0.24 | dt: 3480.87ms | tok/sec: 150,619 | mfu: 32.20 | epoch: 1 | total time: 36.60m
+step 00643 (87.98%) | loss: 0.180435 | lrm: 0.24 | dt: 3483.01ms | tok/sec: 150,527 | mfu: 32.18 | epoch: 1 | total time: 36.66m
+step 00644 (88.12%) | loss: 0.186189 | lrm: 0.24 | dt: 3483.01ms | tok/sec: 150,527 | mfu: 32.18 | epoch: 1 | total time: 36.72m
+step 00645 (88.26%) | loss: 0.231283 | lrm: 0.23 | dt: 3481.72ms | tok/sec: 150,583 | mfu: 32.19 | epoch: 1 | total time: 36.77m
+step 00646 (88.40%) | loss: 0.232690 | lrm: 0.23 | dt: 3485.56ms | tok/sec: 150,417 | mfu: 32.15 | epoch: 1 | total time: 36.83m
+step 00647 (88.54%) | loss: 0.217419 | lrm: 0.23 | dt: 3486.80ms | tok/sec: 150,363 | mfu: 32.14 | epoch: 1 | total time: 36.89m
+step 00648 (88.67%) | loss: 0.229207 | lrm: 0.23 | dt: 3487.33ms | tok/sec: 150,340 | mfu: 32.14 | epoch: 1 | total time: 36.95m
+step 00649 (88.81%) | loss: 0.216472 | lrm: 0.22 | dt: 3490.54ms | tok/sec: 150,202 | mfu: 32.11 | epoch: 1 | total time: 37.01m
+step 00650 (88.95%) | loss: 0.223239 | lrm: 0.22 | dt: 3489.09ms | tok/sec: 150,264 | mfu: 32.12 | epoch: 1 | total time: 37.07m
+step 00651 (89.08%) | loss: 0.242498 | lrm: 0.22 | dt: 3488.70ms | tok/sec: 150,281 | mfu: 32.13 | epoch: 1 | total time: 37.12m
+step 00652 (89.22%) | loss: 0.236094 | lrm: 0.22 | dt: 3489.15ms | tok/sec: 150,262 | mfu: 32.12 | epoch: 1 | total time: 37.18m
+step 00653 (89.36%) | loss: 0.239451 | lrm: 0.21 | dt: 3487.50ms | tok/sec: 150,333 | mfu: 32.14 | epoch: 1 | total time: 37.24m
+step 00654 (89.50%) | loss: 0.225571 | lrm: 0.21 | dt: 3487.36ms | tok/sec: 150,339 | mfu: 32.14 | epoch: 1 | total time: 37.30m
+step 00655 (89.63%) | loss: 0.213355 | lrm: 0.21 | dt: 3489.27ms | tok/sec: 150,257 | mfu: 32.12 | epoch: 1 | total time: 37.36m
+step 00656 (89.77%) | loss: 0.201549 | lrm: 0.20 | dt: 3487.67ms | tok/sec: 150,326 | mfu: 32.14 | epoch: 1 | total time: 37.41m
+step 00657 (89.91%) | loss: 0.221226 | lrm: 0.20 | dt: 3488.00ms | tok/sec: 150,311 | mfu: 32.13 | epoch: 1 | total time: 37.47m
+step 00658 (90.04%) | loss: 0.221998 | lrm: 0.20 | dt: 3479.71ms | tok/sec: 150,669 | mfu: 32.21 | epoch: 1 | total time: 37.53m
+step 00659 (90.18%) | loss: 0.210357 | lrm: 0.20 | dt: 3481.73ms | tok/sec: 150,582 | mfu: 32.19 | epoch: 1 | total time: 37.59m
+step 00660 (90.31%) | loss: 0.199113 | lrm: 0.19 | dt: 3480.94ms | tok/sec: 150,616 | mfu: 32.20 | epoch: 1 | total time: 37.65m
+step 00661 (90.45%) | loss: 0.199796 | lrm: 0.19 | dt: 3477.78ms | tok/sec: 150,753 | mfu: 32.23 | epoch: 1 | total time: 37.70m
+step 00662 (90.59%) | loss: 0.195934 | lrm: 0.19 | dt: 3476.79ms | tok/sec: 150,796 | mfu: 32.24 | epoch: 1 | total time: 37.76m
+step 00663 (90.73%) | loss: 0.222889 | lrm: 0.19 | dt: 3483.28ms | tok/sec: 150,515 | mfu: 32.18 | epoch: 1 | total time: 37.82m
+step 00664 (90.86%) | loss: 0.262367 | lrm: 0.18 | dt: 3478.97ms | tok/sec: 150,702 | mfu: 32.22 | epoch: 1 | total time: 37.88m
+step 00665 (91.00%) | loss: 0.245938 | lrm: 0.18 | dt: 3475.06ms | tok/sec: 150,871 | mfu: 32.25 | epoch: 1 | total time: 37.94m
+step 00666 (91.14%) | loss: 0.257892 | lrm: 0.18 | dt: 3477.94ms | tok/sec: 150,746 | mfu: 32.23 | epoch: 1 | total time: 37.99m
+step 00667 (91.27%) | loss: 0.260524 | lrm: 0.17 | dt: 3479.78ms | tok/sec: 150,667 | mfu: 32.21 | epoch: 1 | total time: 38.05m
+step 00668 (91.41%) | loss: 0.252713 | lrm: 0.17 | dt: 3476.05ms | tok/sec: 150,828 | mfu: 32.24 | epoch: 1 | total time: 38.11m
+step 00669 (91.55%) | loss: 0.273944 | lrm: 0.17 | dt: 3476.29ms | tok/sec: 150,818 | mfu: 32.24 | epoch: 1 | total time: 38.17m
+step 00670 (91.68%) | loss: 0.272649 | lrm: 0.17 | dt: 3477.81ms | tok/sec: 150,752 | mfu: 32.23 | epoch: 1 | total time: 38.23m
+step 00671 (91.82%) | loss: 0.256479 | lrm: 0.16 | dt: 3476.54ms | tok/sec: 150,807 | mfu: 32.24 | epoch: 1 | total time: 38.28m
+step 00672 (91.95%) | loss: 0.261599 | lrm: 0.16 | dt: 3476.65ms | tok/sec: 150,802 | mfu: 32.24 | epoch: 1 | total time: 38.34m
+step 00673 (92.09%) | loss: 0.256405 | lrm: 0.16 | dt: 3478.17ms | tok/sec: 150,736 | mfu: 32.22 | epoch: 1 | total time: 38.40m
+step 00674 (92.23%) | loss: 0.256626 | lrm: 0.16 | dt: 3482.02ms | tok/sec: 150,570 | mfu: 32.19 | epoch: 1 | total time: 38.46m
+step 00675 (92.36%) | loss: 0.271649 | lrm: 0.15 | dt: 3483.94ms | tok/sec: 150,487 | mfu: 32.17 | epoch: 1 | total time: 38.52m
+step 00676 (92.50%) | loss: 0.271364 | lrm: 0.15 | dt: 3479.93ms | tok/sec: 150,660 | mfu: 32.21 | epoch: 1 | total time: 38.57m
+step 00677 (92.64%) | loss: 0.271068 | lrm: 0.15 | dt: 3482.93ms | tok/sec: 150,530 | mfu: 32.18 | epoch: 1 | total time: 38.63m
+step 00678 (92.77%) | loss: 0.275738 | lrm: 0.14 | dt: 3479.29ms | tok/sec: 150,688 | mfu: 32.21 | epoch: 1 | total time: 38.69m
+step 00679 (92.91%) | loss: 0.273134 | lrm: 0.14 | dt: 3482.57ms | tok/sec: 150,546 | mfu: 32.18 | epoch: 1 | total time: 38.75m
+step 00680 (93.05%) | loss: 0.257431 | lrm: 0.14 | dt: 3482.77ms | tok/sec: 150,537 | mfu: 32.18 | epoch: 1 | total time: 38.81m
+step 00681 (93.19%) | loss: 0.242308 | lrm: 0.14 | dt: 3483.33ms | tok/sec: 150,513 | mfu: 32.18 | epoch: 1 | total time: 38.86m
+step 00682 (93.32%) | loss: 0.227644 | lrm: 0.13 | dt: 3481.76ms | tok/sec: 150,581 | mfu: 32.19 | epoch: 1 | total time: 38.92m
+step 00683 (93.46%) | loss: 0.213393 | lrm: 0.13 | dt: 3478.37ms | tok/sec: 150,728 | mfu: 32.22 | epoch: 1 | total time: 38.98m
+step 00684 (93.59%) | loss: 0.201109 | lrm: 0.13 | dt: 3474.01ms | tok/sec: 150,917 | mfu: 32.26 | epoch: 1 | total time: 39.04m
+step 00685 (93.73%) | loss: 0.196985 | lrm: 0.13 | dt: 3468.54ms | tok/sec: 151,155 | mfu: 32.31 | epoch: 1 | total time: 39.10m
+step 00686 (93.87%) | loss: 0.186889 | lrm: 0.12 | dt: 3465.57ms | tok/sec: 151,284 | mfu: 32.34 | epoch: 1 | total time: 39.15m
+step 00687 (94.00%) | loss: 0.216779 | lrm: 0.12 | dt: 3463.25ms | tok/sec: 151,386 | mfu: 32.36 | epoch: 1 | total time: 39.21m
+step 00688 (94.14%) | loss: 0.223073 | lrm: 0.12 | dt: 3471.14ms | tok/sec: 151,041 | mfu: 32.29 | epoch: 1 | total time: 39.27m
+step 00689 (94.28%) | loss: 0.212533 | lrm: 0.11 | dt: 3472.62ms | tok/sec: 150,977 | mfu: 32.27 | epoch: 1 | total time: 39.33m
+step 00690 (94.41%) | loss: 0.211715 | lrm: 0.11 | dt: 3473.36ms | tok/sec: 150,945 | mfu: 32.27 | epoch: 1 | total time: 39.38m
+step 00691 (94.55%) | loss: 0.208973 | lrm: 0.11 | dt: 3470.28ms | tok/sec: 151,079 | mfu: 32.30 | epoch: 1 | total time: 39.44m
+step 00692 (94.69%) | loss: 0.199365 | lrm: 0.11 | dt: 3467.33ms | tok/sec: 151,208 | mfu: 32.32 | epoch: 1 | total time: 39.50m
+step 00693 (94.83%) | loss: 0.187744 | lrm: 0.10 | dt: 3469.34ms | tok/sec: 151,120 | mfu: 32.31 | epoch: 1 | total time: 39.56m
+step 00694 (94.96%) | loss: 0.177723 | lrm: 0.10 | dt: 3471.70ms | tok/sec: 151,017 | mfu: 32.28 | epoch: 1 | total time: 39.62m
+step 00695 (95.10%) | loss: 0.190356 | lrm: 0.10 | dt: 3471.34ms | tok/sec: 151,033 | mfu: 32.29 | epoch: 1 | total time: 39.67m
+step 00696 (95.24%) | loss: 0.191520 | lrm: 0.10 | dt: 3469.18ms | tok/sec: 151,127 | mfu: 32.31 | epoch: 1 | total time: 39.73m
+step 00697 (95.37%) | loss: 0.204198 | lrm: 0.09 | dt: 3478.72ms | tok/sec: 150,712 | mfu: 32.22 | epoch: 1 | total time: 39.79m
+step 00698 (95.51%) | loss: 0.209997 | lrm: 0.09 | dt: 3478.82ms | tok/sec: 150,708 | mfu: 32.22 | epoch: 1 | total time: 39.85m
+step 00699 (95.65%) | loss: 0.201440 | lrm: 0.09 | dt: 3481.76ms | tok/sec: 150,581 | mfu: 32.19 | epoch: 1 | total time: 39.91m
+step 00700 (95.78%) | loss: 0.193152 | lrm: 0.08 | dt: 3479.23ms | tok/sec: 150,690 | mfu: 32.21 | epoch: 1 | total time: 39.96m
+step 00701 (95.92%) | loss: 0.202894 | lrm: 0.08 | dt: 3480.17ms | tok/sec: 150,650 | mfu: 32.20 | epoch: 1 | total time: 40.02m
+step 00702 (96.05%) | loss: 0.202852 | lrm: 0.08 | dt: 3479.08ms | tok/sec: 150,697 | mfu: 32.21 | epoch: 1 | total time: 40.08m
+step 00703 (96.19%) | loss: 0.191489 | lrm: 0.08 | dt: 3481.64ms | tok/sec: 150,586 | mfu: 32.19 | epoch: 1 | total time: 40.14m
+step 00704 (96.33%) | loss: 0.193596 | lrm: 0.07 | dt: 3483.58ms | tok/sec: 150,502 | mfu: 32.17 | epoch: 1 | total time: 40.20m
+step 00705 (96.47%) | loss: 0.206888 | lrm: 0.07 | dt: 3482.72ms | tok/sec: 150,539 | mfu: 32.18 | epoch: 1 | total time: 40.25m
+step 00706 (96.60%) | loss: 0.197147 | lrm: 0.07 | dt: 3483.30ms | tok/sec: 150,514 | mfu: 32.18 | epoch: 1 | total time: 40.31m
+step 00707 (96.74%) | loss: 0.188632 | lrm: 0.07 | dt: 3481.75ms | tok/sec: 150,581 | mfu: 32.19 | epoch: 1 | total time: 40.37m
+step 00708 (96.88%) | loss: 0.188607 | lrm: 0.06 | dt: 3478.64ms | tok/sec: 150,716 | mfu: 32.22 | epoch: 1 | total time: 40.43m
+step 00709 (97.02%) | loss: 0.192315 | lrm: 0.06 | dt: 3474.07ms | tok/sec: 150,914 | mfu: 32.26 | epoch: 1 | total time: 40.49m
+step 00710 (97.15%) | loss: 0.189252 | lrm: 0.06 | dt: 3472.15ms | tok/sec: 150,998 | mfu: 32.28 | epoch: 1 | total time: 40.54m
+step 00711 (97.29%) | loss: 0.197032 | lrm: 0.05 | dt: 3473.94ms | tok/sec: 150,920 | mfu: 32.26 | epoch: 1 | total time: 40.60m
+step 00712 (97.43%) | loss: 0.205020 | lrm: 0.05 | dt: 3467.06ms | tok/sec: 151,219 | mfu: 32.33 | epoch: 1 | total time: 40.66m
+step 00713 (97.56%) | loss: 0.210342 | lrm: 0.05 | dt: 3468.87ms | tok/sec: 151,140 | mfu: 32.31 | epoch: 1 | total time: 40.72m
+step 00714 (97.70%) | loss: 0.214361 | lrm: 0.05 | dt: 3471.89ms | tok/sec: 151,009 | mfu: 32.28 | epoch: 1 | total time: 40.77m
+step 00715 (97.84%) | loss: 0.223057 | lrm: 0.04 | dt: 3472.30ms | tok/sec: 150,991 | mfu: 32.28 | epoch: 1 | total time: 40.83m
+step 00716 (97.98%) | loss: 0.210438 | lrm: 0.04 | dt: 3472.67ms | tok/sec: 150,975 | mfu: 32.27 | epoch: 1 | total time: 40.89m
+step 00717 (98.11%) | loss: 0.208863 | lrm: 0.04 | dt: 3474.10ms | tok/sec: 150,913 | mfu: 32.26 | epoch: 1 | total time: 40.95m
+step 00718 (98.25%) | loss: 0.197109 | lrm: 0.03 | dt: 3475.94ms | tok/sec: 150,833 | mfu: 32.24 | epoch: 1 | total time: 41.01m
+step 00719 (98.39%) | loss: 0.187730 | lrm: 0.03 | dt: 3476.48ms | tok/sec: 150,810 | mfu: 32.24 | epoch: 1 | total time: 41.06m
+step 00720 (98.52%) | loss: 0.188054 | lrm: 0.03 | dt: 3477.54ms | tok/sec: 150,763 | mfu: 32.23 | epoch: 1 | total time: 41.12m
+step 00721 (98.66%) | loss: 0.195101 | lrm: 0.03 | dt: 3478.73ms | tok/sec: 150,712 | mfu: 32.22 | epoch: 1 | total time: 41.18m
+step 00722 (98.80%) | loss: 0.197123 | lrm: 0.02 | dt: 3482.81ms | tok/sec: 150,535 | mfu: 32.18 | epoch: 1 | total time: 41.24m
+step 00723 (98.93%) | loss: 0.193062 | lrm: 0.02 | dt: 3480.62ms | tok/sec: 150,630 | mfu: 32.20 | epoch: 1 | total time: 41.30m
+step 00724 (99.07%) | loss: 0.207638 | lrm: 0.02 | dt: 3482.69ms | tok/sec: 150,541 | mfu: 32.18 | epoch: 1 | total time: 41.35m
+step 00725 (99.21%) | loss: 0.196629 | lrm: 0.02 | dt: 3480.65ms | tok/sec: 150,629 | mfu: 32.20 | epoch: 1 | total time: 41.41m
+step 00726 (99.34%) | loss: 0.189549 | lrm: 0.01 | dt: 3484.15ms | tok/sec: 150,477 | mfu: 32.17 | epoch: 1 | total time: 41.47m
+step 00727 (99.48%) | loss: 0.183657 | lrm: 0.01 | dt: 3480.84ms | tok/sec: 150,620 | mfu: 32.20 | epoch: 1 | total time: 41.53m
+step 00728 (99.62%) | loss: 0.186320 | lrm: 0.01 | dt: 3480.48ms | tok/sec: 150,636 | mfu: 32.20 | epoch: 1 | total time: 41.59m
+step 00729 (99.75%) | loss: 0.194914 | lrm: 0.00 | dt: 3484.11ms | tok/sec: 150,479 | mfu: 32.17 | epoch: 1 | total time: 41.64m
+step 00730 (99.89%) | loss: 0.216091 | lrm: 0.00 | dt: 3483.55ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 41.70m
+step 00731 (100.00%) | loss: 0.216623 | lrm: 0.00 | dt: 3483.03ms | tok/sec: 150,526 | mfu: 32.18 | epoch: 2 | total time: 41.76m
+Step 00731 | Validation bpb: 0.4147
+  [256/400] running accuracy 28.91% | 19s
+  [400/400] running accuracy 28.25% | 28s
+Step 00731 | validation suite:
+              code/mbpp_easy:   8.06%  (n=62)
+            code/python_math:  68.80%  (n=125)
+             math/arithmetic:   2.42%  (n=124)
+             math/gsm8k_easy:  21.35%  (n=89)
+                 family code:  38.43%
+                 family math:  11.88%
+                 FINAL SCORE:  25.16
+Peak memory usage: 9453.27MiB
+Total training time: 41.76m
+Minimum validation bpb: 0.4147
+Training FLOPs of this run: 2.966e+17 | cumulative incl. parents: 2.731e+18
+2026-12-12 20:57:03,967 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 20:57:03,968 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_x2 with step 731
+2026-12-12 20:57:04,364 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:d12_fs_fw70_fm30__F_x2 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 7.42% | 15s
+  [512/638] running accuracy 28.71% | 29s
+  [638/638] running accuracy 28.53% | 38s
+================================================================================
+              code/mbpp_easy:   8.79%  (n=91)
+            code/python_math:  69.50%  (n=200)
+             math/arithmetic:   3.00%  (n=200)
+             math/gsm8k_easy:  19.73%  (n=147)
+                 family code:  39.15%
+                 family math:  11.36%
+                 FINAL SCORE:  25.25
+--------------------------------------------------------------------------------
+      inference tokens: mean 206 / max 648 per problem (allowance 16,384; inference FLOPs, not charged: 4.66e+10 per problem)
+            C_pretrain: 2.434e+18 FLOPs ( 81.14% of budget)
+                 C_SFT: 2.966e+17 FLOPs (  9.89% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 2.731e+18 FLOPs ( 91.03% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 38s
+Wrote results/sft/d12_fs_fw70_fm30__F_x2.json
+Wrote results/sft/d12_fs_fw70_fm30__F_x2_outputs.jsonl
+{
+ "arithmetic": {
+  "acc": 0.03,
+  "copied_number_from_question": 87,
+  "right_magnitude": 76,
+  "far_off": 26,
+  "correct": 6,
+  "close_<10%": 3,
+  "sign_error": 2
+ },
+ "gsm8k_easy": {
+  "acc": 0.197,
+  "right_magnitude": 73,
+  "correct": 29,
+  "far_off": 25,
+  "copied_number_from_question": 15,
+  "close_<10%": 3,
+  "degenerate_number": 2
+ },
+ "python_math": {
+  "acc": 0.695,
+  "correct": 139,
+  "wrong:wrong_computation": 41,
+  "wrong:returns_a_number_from_question": 18,
+  "syntax:other": 2
+ },
+ "mbpp_easy": {
+  "acc": 0.088,
+  "wrong:fails_visible_test": 32,
+  "runtime:TypeError": 26,
+  "syntax:other": 9,
+  "correct": 8,
+  "runtime:IndexError": 6,
+  "passes_visible_fails_hidden": 2,
+  "syntax:degenerate_repetition": 2,
+  "runtime:AttributeError": 2,
+  "runtime:NameError": 2,
+  "runtime:UnboundLocalError": 1,
+  "runtime:KeyError": 1
+ }
+}
+{"1d composite (a op b) op c": {"correct": 1, "n": 13}, "2d minus": {"correct": 1, "n": 37}, "2d plus": {"correct": 1, "n": 39}, "2d times": {"correct": 2, "n": 43}, "3d minus": {"correct": 1, "n": 33}, "3d plus": {"correct": 0, "n": 35}}
+Wrote results/analysis/d12_fs_fw70_fm30__F_x2/summary.json and results/analysis/d12_fs_fw70_fm30__F_x2/report.md
+2026-12-12 20:57:48,853 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 20:57:48,854 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_x2 with step 731
+2026-12-12 20:57:49,238 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Wrote 160 raw generations to results/raw/d12_fs_fw70_fm30__F_x2_raw.jsonl
+      subset | n | correct | uses calculator | has #### | hit max tokens | mean gen. tokens
+  arithmetic | 40 | 3 | 0 | 0 | 20 | 307
+  gsm8k_easy | 40 | 6 | 36 | 36 | 0 | 113
+   mbpp_easy | 40 | 1 | 0 | 0 | 3 | 126
+ python_math | 40 | 31 | 0 | 0 | 0 | 132
+================ d12_fs_fw70_fm30__F_COMBO | mixture: gsm8k:4,mbpp:8,tinygsm_700k:2,gsm8k_short:8 | sam 12 déc 2026 20:58:07 CET
+2026-12-12 20:58:19,393 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 20:58:19,394 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/vdimitro/nanochat/base_checkpoints/d12_fs_fw70_fm30 with step 6000
+2026-12-12 20:58:19,828 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+2026-12-12 20:58:21,468 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading optimizer state from /scratch/vdimitro/nanochat/base_checkpoints/d12_fs_fw70_fm30/optim_006000_rank0.pt
+2026-12-12 21:39:02,417 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_COMBO/model_000671.pt
+2026-12-12 21:39:02,429 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_COMBO/meta_000671.json
+2026-12-12 21:39:03,070 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_COMBO/optim_000671_rank0.pt
+Autodetected device type: cuda
+COMPUTE_DTYPE: torch.bfloat16 (auto-detected: CUDA SM 89 (bf16 supported))
+GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+WARNING: Flash Attention 3 not available, using PyTorch SDPA fallback. Training will be less efficient.
+Parent checkpoint training compute: 2.434e+18 FLOPs (81.1% of budget)
+Inherited max_seq_len=1024 from pretrained checkpoint
+NOTE: --device-batch-size=16 overrides pretrained value of 32
+Inherited batch_size=512 from pretrained checkpoint
+Inherited embedding_lr=0.3 from pretrained checkpoint
+Inherited unembedding_lr=0.008 from pretrained checkpoint
+Inherited matrix_lr=0.02 from pretrained checkpoint
+Tokens / micro-batch / rank: 16 x 1024 = 16,384
+Tokens / micro-batch: 16,384
+Total batch size 524,288 => gradient accumulation steps: 32
+Scaling the LR for the AdamW parameters ∝1/√(768/768) = 1.000000
+Loaded optimizer state from pretrained checkpoint (momentum buffers only, LRs reset)
+Training mixture: 1,409,840 rows: gsm8k x4 (7,100 rows), mbpp x8 (446 rows), tinygsm_700k x2 (679,132 rows), gsm8k_short x8 (2,451 rows)
+Held-out val mixture (for val bpb): 1,024 rows
+Validation suite: 400 problems from data/val
+Step 00000 | Validation bpb: 0.7008
+step 00001 (0.15%) | loss: 0.581903 | lrm: 1.00 | dt: 5857.67ms | tok/sec: 89,504 | mfu: 19.13 | epoch: 1 | total time: 0.00m
+step 00002 (0.30%) | loss: 0.727787 | lrm: 1.00 | dt: 3403.11ms | tok/sec: 154,061 | mfu: 32.93 | epoch: 1 | total time: 0.00m
+step 00003 (0.45%) | loss: 0.739815 | lrm: 1.00 | dt: 3416.81ms | tok/sec: 153,443 | mfu: 32.80 | epoch: 1 | total time: 0.00m
+step 00004 (0.60%) | loss: 0.702467 | lrm: 1.00 | dt: 3418.37ms | tok/sec: 153,373 | mfu: 32.79 | epoch: 1 | total time: 0.00m
+step 00005 (0.75%) | loss: 0.654818 | lrm: 1.00 | dt: 3424.88ms | tok/sec: 153,082 | mfu: 32.72 | epoch: 1 | total time: 0.00m
+step 00006 (0.90%) | loss: 0.615255 | lrm: 1.00 | dt: 3428.25ms | tok/sec: 152,931 | mfu: 32.69 | epoch: 1 | total time: 0.00m
+step 00007 (1.05%) | loss: 0.570835 | lrm: 1.00 | dt: 3431.50ms | tok/sec: 152,786 | mfu: 32.66 | epoch: 1 | total time: 0.00m
+step 00008 (1.20%) | loss: 0.528237 | lrm: 1.00 | dt: 3435.80ms | tok/sec: 152,595 | mfu: 32.62 | epoch: 1 | total time: 0.00m
+step 00009 (1.34%) | loss: 0.498015 | lrm: 1.00 | dt: 3442.09ms | tok/sec: 152,316 | mfu: 32.56 | epoch: 1 | total time: 0.00m
+step 00010 (1.49%) | loss: 0.471418 | lrm: 1.00 | dt: 3445.80ms | tok/sec: 152,152 | mfu: 32.53 | epoch: 1 | total time: 0.00m
+step 00011 (1.64%) | loss: 0.447306 | lrm: 1.00 | dt: 3454.81ms | tok/sec: 151,755 | mfu: 32.44 | epoch: 1 | total time: 0.06m
+step 00012 (1.79%) | loss: 0.421327 | lrm: 1.00 | dt: 3458.39ms | tok/sec: 151,598 | mfu: 32.41 | epoch: 1 | total time: 0.12m
+step 00013 (1.94%) | loss: 0.402881 | lrm: 1.00 | dt: 3458.44ms | tok/sec: 151,596 | mfu: 32.41 | epoch: 1 | total time: 0.17m
+step 00014 (2.09%) | loss: 0.384717 | lrm: 1.00 | dt: 3454.74ms | tok/sec: 151,758 | mfu: 32.44 | epoch: 1 | total time: 0.23m
+step 00015 (2.24%) | loss: 0.368169 | lrm: 1.00 | dt: 3455.64ms | tok/sec: 151,719 | mfu: 32.43 | epoch: 1 | total time: 0.29m
+step 00016 (2.39%) | loss: 0.359127 | lrm: 1.00 | dt: 3457.53ms | tok/sec: 151,636 | mfu: 32.42 | epoch: 1 | total time: 0.35m
+step 00017 (2.54%) | loss: 0.347145 | lrm: 1.00 | dt: 3459.41ms | tok/sec: 151,554 | mfu: 32.40 | epoch: 1 | total time: 0.40m
+step 00018 (2.68%) | loss: 0.339297 | lrm: 1.00 | dt: 3458.42ms | tok/sec: 151,597 | mfu: 32.41 | epoch: 1 | total time: 0.46m
+step 00019 (2.83%) | loss: 0.325716 | lrm: 1.00 | dt: 3463.43ms | tok/sec: 151,378 | mfu: 32.36 | epoch: 1 | total time: 0.52m
+step 00020 (2.98%) | loss: 0.312837 | lrm: 1.00 | dt: 3459.76ms | tok/sec: 151,539 | mfu: 32.39 | epoch: 1 | total time: 0.58m
+step 00021 (3.13%) | loss: 0.303459 | lrm: 1.00 | dt: 3470.25ms | tok/sec: 151,080 | mfu: 32.30 | epoch: 1 | total time: 0.63m
+step 00022 (3.28%) | loss: 0.300599 | lrm: 1.00 | dt: 3472.77ms | tok/sec: 150,971 | mfu: 32.27 | epoch: 1 | total time: 0.69m
+step 00023 (3.43%) | loss: 0.296640 | lrm: 1.00 | dt: 3472.25ms | tok/sec: 150,993 | mfu: 32.28 | epoch: 1 | total time: 0.75m
+step 00024 (3.58%) | loss: 0.288498 | lrm: 1.00 | dt: 3476.42ms | tok/sec: 150,812 | mfu: 32.24 | epoch: 1 | total time: 0.81m
+step 00025 (3.73%) | loss: 0.300307 | lrm: 1.00 | dt: 3483.04ms | tok/sec: 150,526 | mfu: 32.18 | epoch: 1 | total time: 0.87m
+step 00026 (3.88%) | loss: 0.295778 | lrm: 1.00 | dt: 3482.43ms | tok/sec: 150,552 | mfu: 32.18 | epoch: 1 | total time: 0.92m
+step 00027 (4.03%) | loss: 0.309088 | lrm: 1.00 | dt: 3486.44ms | tok/sec: 150,379 | mfu: 32.15 | epoch: 1 | total time: 0.98m
+step 00028 (4.18%) | loss: 0.316820 | lrm: 1.00 | dt: 3485.43ms | tok/sec: 150,422 | mfu: 32.16 | epoch: 1 | total time: 1.04m
+step 00029 (4.33%) | loss: 0.312271 | lrm: 1.00 | dt: 3487.76ms | tok/sec: 150,322 | mfu: 32.13 | epoch: 1 | total time: 1.10m
+step 00030 (4.47%) | loss: 0.304185 | lrm: 1.00 | dt: 3488.77ms | tok/sec: 150,278 | mfu: 32.13 | epoch: 1 | total time: 1.16m
+step 00031 (4.62%) | loss: 0.293208 | lrm: 1.00 | dt: 3492.41ms | tok/sec: 150,121 | mfu: 32.09 | epoch: 1 | total time: 1.21m
+step 00032 (4.77%) | loss: 0.293820 | lrm: 1.00 | dt: 3490.68ms | tok/sec: 150,196 | mfu: 32.11 | epoch: 1 | total time: 1.27m
+step 00033 (4.92%) | loss: 0.289495 | lrm: 1.00 | dt: 3494.26ms | tok/sec: 150,042 | mfu: 32.07 | epoch: 1 | total time: 1.33m
+step 00034 (5.07%) | loss: 0.284730 | lrm: 1.00 | dt: 3494.34ms | tok/sec: 150,039 | mfu: 32.07 | epoch: 1 | total time: 1.39m
+step 00035 (5.22%) | loss: 0.278769 | lrm: 1.00 | dt: 3491.76ms | tok/sec: 150,150 | mfu: 32.10 | epoch: 1 | total time: 1.45m
+step 00036 (5.37%) | loss: 0.275151 | lrm: 1.00 | dt: 3490.73ms | tok/sec: 150,194 | mfu: 32.11 | epoch: 1 | total time: 1.51m
+step 00037 (5.51%) | loss: 0.269463 | lrm: 1.00 | dt: 3501.50ms | tok/sec: 149,732 | mfu: 32.01 | epoch: 1 | total time: 1.56m
+step 00038 (5.66%) | loss: 0.267718 | lrm: 1.00 | dt: 3504.86ms | tok/sec: 149,588 | mfu: 31.98 | epoch: 1 | total time: 1.62m
+step 00039 (5.81%) | loss: 0.266517 | lrm: 1.00 | dt: 3506.09ms | tok/sec: 149,536 | mfu: 31.97 | epoch: 1 | total time: 1.68m
+step 00040 (5.96%) | loss: 0.261985 | lrm: 1.00 | dt: 3496.43ms | tok/sec: 149,949 | mfu: 32.05 | epoch: 1 | total time: 1.74m
+step 00041 (6.11%) | loss: 0.260526 | lrm: 1.00 | dt: 3481.24ms | tok/sec: 150,603 | mfu: 32.19 | epoch: 1 | total time: 1.80m
+step 00042 (6.26%) | loss: 0.255413 | lrm: 1.00 | dt: 3484.19ms | tok/sec: 150,476 | mfu: 32.17 | epoch: 1 | total time: 1.86m
+step 00043 (6.41%) | loss: 0.248706 | lrm: 1.00 | dt: 3486.94ms | tok/sec: 150,357 | mfu: 32.14 | epoch: 1 | total time: 1.91m
+step 00044 (6.56%) | loss: 0.244739 | lrm: 1.00 | dt: 3485.01ms | tok/sec: 150,440 | mfu: 32.16 | epoch: 1 | total time: 1.97m
+step 00045 (6.71%) | loss: 0.242179 | lrm: 1.00 | dt: 3484.16ms | tok/sec: 150,477 | mfu: 32.17 | epoch: 1 | total time: 2.03m
+step 00046 (6.86%) | loss: 0.237234 | lrm: 1.00 | dt: 3486.16ms | tok/sec: 150,391 | mfu: 32.15 | epoch: 1 | total time: 2.09m
+step 00047 (7.01%) | loss: 0.231828 | lrm: 1.00 | dt: 3487.08ms | tok/sec: 150,351 | mfu: 32.14 | epoch: 1 | total time: 2.15m
+step 00048 (7.16%) | loss: 0.227470 | lrm: 1.00 | dt: 3486.19ms | tok/sec: 150,390 | mfu: 32.15 | epoch: 1 | total time: 2.20m
+step 00049 (7.30%) | loss: 0.223716 | lrm: 1.00 | dt: 3491.08ms | tok/sec: 150,179 | mfu: 32.10 | epoch: 1 | total time: 2.26m
+step 00050 (7.45%) | loss: 0.220460 | lrm: 1.00 | dt: 3484.75ms | tok/sec: 150,452 | mfu: 32.16 | epoch: 1 | total time: 2.32m
+step 00051 (7.60%) | loss: 0.218306 | lrm: 1.00 | dt: 3484.15ms | tok/sec: 150,477 | mfu: 32.17 | epoch: 1 | total time: 2.38m
+step 00052 (7.75%) | loss: 0.217754 | lrm: 1.00 | dt: 3483.17ms | tok/sec: 150,520 | mfu: 32.18 | epoch: 1 | total time: 2.44m
+step 00053 (7.90%) | loss: 0.215794 | lrm: 1.00 | dt: 3484.60ms | tok/sec: 150,458 | mfu: 32.16 | epoch: 1 | total time: 2.49m
+step 00054 (8.04%) | loss: 0.213810 | lrm: 1.00 | dt: 3484.37ms | tok/sec: 150,468 | mfu: 32.17 | epoch: 1 | total time: 2.55m
+step 00055 (8.20%) | loss: 0.212610 | lrm: 1.00 | dt: 3486.86ms | tok/sec: 150,361 | mfu: 32.14 | epoch: 1 | total time: 2.61m
+step 00056 (8.35%) | loss: 0.211292 | lrm: 1.00 | dt: 3486.09ms | tok/sec: 150,394 | mfu: 32.15 | epoch: 1 | total time: 2.67m
+step 00057 (8.50%) | loss: 0.206175 | lrm: 1.00 | dt: 3483.41ms | tok/sec: 150,509 | mfu: 32.17 | epoch: 1 | total time: 2.73m
+step 00058 (8.65%) | loss: 0.204104 | lrm: 1.00 | dt: 3486.02ms | tok/sec: 150,397 | mfu: 32.15 | epoch: 1 | total time: 2.78m
+step 00059 (8.79%) | loss: 0.203084 | lrm: 1.00 | dt: 3484.41ms | tok/sec: 150,466 | mfu: 32.17 | epoch: 1 | total time: 2.84m
+step 00060 (8.94%) | loss: 0.202782 | lrm: 1.00 | dt: 3487.44ms | tok/sec: 150,336 | mfu: 32.14 | epoch: 1 | total time: 2.90m
+step 00061 (9.09%) | loss: 0.198369 | lrm: 1.00 | dt: 3480.40ms | tok/sec: 150,640 | mfu: 32.20 | epoch: 1 | total time: 2.96m
+step 00062 (9.24%) | loss: 0.198028 | lrm: 1.00 | dt: 3485.79ms | tok/sec: 150,407 | mfu: 32.15 | epoch: 1 | total time: 3.02m
+step 00063 (9.39%) | loss: 0.196136 | lrm: 1.00 | dt: 3488.19ms | tok/sec: 150,303 | mfu: 32.13 | epoch: 1 | total time: 3.08m
+step 00064 (9.54%) | loss: 0.193583 | lrm: 1.00 | dt: 3489.94ms | tok/sec: 150,228 | mfu: 32.11 | epoch: 1 | total time: 3.13m
+step 00065 (9.69%) | loss: 0.190488 | lrm: 1.00 | dt: 3486.54ms | tok/sec: 150,375 | mfu: 32.15 | epoch: 1 | total time: 3.19m
+step 00066 (9.84%) | loss: 0.189623 | lrm: 1.00 | dt: 3488.76ms | tok/sec: 150,279 | mfu: 32.13 | epoch: 1 | total time: 3.25m
+step 00067 (9.99%) | loss: 0.188046 | lrm: 1.00 | dt: 3483.14ms | tok/sec: 150,521 | mfu: 32.18 | epoch: 1 | total time: 3.31m
+step 00068 (10.14%) | loss: 0.186589 | lrm: 1.00 | dt: 3484.53ms | tok/sec: 150,461 | mfu: 32.16 | epoch: 1 | total time: 3.37m
+step 00069 (10.29%) | loss: 0.184210 | lrm: 1.00 | dt: 3483.19ms | tok/sec: 150,519 | mfu: 32.18 | epoch: 1 | total time: 3.42m
+step 00070 (10.44%) | loss: 0.183550 | lrm: 1.00 | dt: 3483.03ms | tok/sec: 150,526 | mfu: 32.18 | epoch: 1 | total time: 3.48m
+step 00071 (10.59%) | loss: 0.183433 | lrm: 1.00 | dt: 3485.86ms | tok/sec: 150,404 | mfu: 32.15 | epoch: 1 | total time: 3.54m
+step 00072 (10.74%) | loss: 0.181041 | lrm: 1.00 | dt: 3486.99ms | tok/sec: 150,355 | mfu: 32.14 | epoch: 1 | total time: 3.60m
+step 00073 (10.89%) | loss: 0.179442 | lrm: 1.00 | dt: 3488.55ms | tok/sec: 150,288 | mfu: 32.13 | epoch: 1 | total time: 3.66m
+step 00074 (11.04%) | loss: 0.176428 | lrm: 1.00 | dt: 3488.14ms | tok/sec: 150,305 | mfu: 32.13 | epoch: 1 | total time: 3.71m
+step 00075 (11.19%) | loss: 0.176628 | lrm: 1.00 | dt: 3489.00ms | tok/sec: 150,268 | mfu: 32.12 | epoch: 1 | total time: 3.77m
+step 00076 (11.34%) | loss: 0.174594 | lrm: 1.00 | dt: 3489.04ms | tok/sec: 150,267 | mfu: 32.12 | epoch: 1 | total time: 3.83m
+step 00077 (11.49%) | loss: 0.177111 | lrm: 1.00 | dt: 3490.91ms | tok/sec: 150,186 | mfu: 32.11 | epoch: 1 | total time: 3.89m
+step 00078 (11.63%) | loss: 0.179146 | lrm: 1.00 | dt: 3490.09ms | tok/sec: 150,221 | mfu: 32.11 | epoch: 1 | total time: 3.95m
+step 00079 (11.78%) | loss: 0.180005 | lrm: 1.00 | dt: 3493.01ms | tok/sec: 150,096 | mfu: 32.09 | epoch: 1 | total time: 4.01m
+step 00080 (11.93%) | loss: 0.178193 | lrm: 1.00 | dt: 3498.65ms | tok/sec: 149,854 | mfu: 32.03 | epoch: 1 | total time: 4.06m
+step 00081 (12.09%) | loss: 0.175504 | lrm: 1.00 | dt: 3497.85ms | tok/sec: 149,888 | mfu: 32.04 | epoch: 1 | total time: 4.12m
+step 00082 (12.23%) | loss: 0.175911 | lrm: 1.00 | dt: 3497.04ms | tok/sec: 149,923 | mfu: 32.05 | epoch: 1 | total time: 4.18m
+step 00083 (12.38%) | loss: 0.175680 | lrm: 1.00 | dt: 3490.87ms | tok/sec: 150,188 | mfu: 32.11 | epoch: 1 | total time: 4.24m
+step 00084 (12.53%) | loss: 0.175470 | lrm: 1.00 | dt: 3483.57ms | tok/sec: 150,503 | mfu: 32.17 | epoch: 1 | total time: 4.30m
+step 00085 (12.68%) | loss: 0.172531 | lrm: 1.00 | dt: 3481.52ms | tok/sec: 150,591 | mfu: 32.19 | epoch: 1 | total time: 4.35m
+step 00086 (12.83%) | loss: 0.172970 | lrm: 1.00 | dt: 3472.03ms | tok/sec: 151,003 | mfu: 32.28 | epoch: 1 | total time: 4.41m
+step 00087 (12.98%) | loss: 0.171611 | lrm: 1.00 | dt: 3476.49ms | tok/sec: 150,809 | mfu: 32.24 | epoch: 1 | total time: 4.47m
+step 00088 (13.13%) | loss: 0.170308 | lrm: 1.00 | dt: 3476.83ms | tok/sec: 150,794 | mfu: 32.24 | epoch: 1 | total time: 4.53m
+step 00089 (13.28%) | loss: 0.167518 | lrm: 1.00 | dt: 3471.19ms | tok/sec: 151,039 | mfu: 32.29 | epoch: 1 | total time: 4.59m
+step 00090 (13.43%) | loss: 0.167660 | lrm: 1.00 | dt: 3473.34ms | tok/sec: 150,946 | mfu: 32.27 | epoch: 1 | total time: 4.64m
+step 00091 (13.58%) | loss: 0.169960 | lrm: 1.00 | dt: 3472.67ms | tok/sec: 150,975 | mfu: 32.27 | epoch: 1 | total time: 4.70m
+step 00092 (13.73%) | loss: 0.166331 | lrm: 1.00 | dt: 3476.20ms | tok/sec: 150,822 | mfu: 32.24 | epoch: 1 | total time: 4.76m
+step 00093 (13.88%) | loss: 0.166563 | lrm: 1.00 | dt: 3481.10ms | tok/sec: 150,609 | mfu: 32.20 | epoch: 1 | total time: 4.82m
+step 00094 (14.03%) | loss: 0.164431 | lrm: 1.00 | dt: 3478.78ms | tok/sec: 150,710 | mfu: 32.22 | epoch: 1 | total time: 4.88m
+step 00095 (14.18%) | loss: 0.165962 | lrm: 1.00 | dt: 3481.72ms | tok/sec: 150,583 | mfu: 32.19 | epoch: 1 | total time: 4.93m
+step 00096 (14.33%) | loss: 0.165093 | lrm: 1.00 | dt: 3483.62ms | tok/sec: 150,500 | mfu: 32.17 | epoch: 1 | total time: 4.99m
+step 00097 (14.48%) | loss: 0.163720 | lrm: 1.00 | dt: 3483.21ms | tok/sec: 150,518 | mfu: 32.18 | epoch: 1 | total time: 5.05m
+step 00098 (14.63%) | loss: 0.163127 | lrm: 1.00 | dt: 3485.87ms | tok/sec: 150,403 | mfu: 32.15 | epoch: 1 | total time: 5.11m
+step 00099 (14.78%) | loss: 0.161724 | lrm: 1.00 | dt: 3485.37ms | tok/sec: 150,425 | mfu: 32.16 | epoch: 1 | total time: 5.17m
+step 00100 (14.93%) | loss: 0.161079 | lrm: 1.00 | dt: 3485.05ms | tok/sec: 150,439 | mfu: 32.16 | epoch: 1 | total time: 5.22m
+step 00101 (15.08%) | loss: 0.163362 | lrm: 1.00 | dt: 3491.95ms | tok/sec: 150,142 | mfu: 32.10 | epoch: 1 | total time: 5.28m
+step 00102 (15.22%) | loss: 0.161643 | lrm: 1.00 | dt: 3490.90ms | tok/sec: 150,187 | mfu: 32.11 | epoch: 1 | total time: 5.34m
+step 00103 (15.37%) | loss: 0.161860 | lrm: 1.00 | dt: 3491.05ms | tok/sec: 150,180 | mfu: 32.10 | epoch: 1 | total time: 5.40m
+step 00104 (15.52%) | loss: 0.160731 | lrm: 1.00 | dt: 3490.63ms | tok/sec: 150,198 | mfu: 32.11 | epoch: 1 | total time: 5.46m
+step 00105 (15.67%) | loss: 0.159648 | lrm: 1.00 | dt: 3490.56ms | tok/sec: 150,201 | mfu: 32.11 | epoch: 1 | total time: 5.51m
+step 00106 (15.82%) | loss: 0.159698 | lrm: 1.00 | dt: 3489.54ms | tok/sec: 150,245 | mfu: 32.12 | epoch: 1 | total time: 5.57m
+step 00107 (15.97%) | loss: 0.158115 | lrm: 1.00 | dt: 3490.55ms | tok/sec: 150,202 | mfu: 32.11 | epoch: 1 | total time: 5.63m
+step 00108 (16.12%) | loss: 0.158899 | lrm: 1.00 | dt: 3482.95ms | tok/sec: 150,529 | mfu: 32.18 | epoch: 1 | total time: 5.69m
+step 00109 (16.27%) | loss: 0.157705 | lrm: 1.00 | dt: 3483.51ms | tok/sec: 150,505 | mfu: 32.17 | epoch: 1 | total time: 5.75m
+step 00110 (16.42%) | loss: 0.158094 | lrm: 1.00 | dt: 3483.46ms | tok/sec: 150,507 | mfu: 32.17 | epoch: 1 | total time: 5.81m
+step 00111 (16.57%) | loss: 0.156747 | lrm: 1.00 | dt: 3486.46ms | tok/sec: 150,378 | mfu: 32.15 | epoch: 1 | total time: 5.86m
+step 00112 (16.72%) | loss: 0.156614 | lrm: 1.00 | dt: 3480.99ms | tok/sec: 150,614 | mfu: 32.20 | epoch: 1 | total time: 5.92m
+step 00113 (16.87%) | loss: 0.156635 | lrm: 1.00 | dt: 3485.39ms | tok/sec: 150,424 | mfu: 32.16 | epoch: 1 | total time: 5.98m
+step 00114 (17.02%) | loss: 0.154353 | lrm: 1.00 | dt: 3486.31ms | tok/sec: 150,384 | mfu: 32.15 | epoch: 1 | total time: 6.04m
+step 00115 (17.17%) | loss: 0.153489 | lrm: 1.00 | dt: 3485.48ms | tok/sec: 150,420 | mfu: 32.16 | epoch: 1 | total time: 6.10m
+step 00116 (17.31%) | loss: 0.152557 | lrm: 1.00 | dt: 3490.05ms | tok/sec: 150,223 | mfu: 32.11 | epoch: 1 | total time: 6.15m
+step 00117 (17.46%) | loss: 0.150624 | lrm: 1.00 | dt: 3485.99ms | tok/sec: 150,398 | mfu: 32.15 | epoch: 1 | total time: 6.21m
+step 00118 (17.61%) | loss: 0.148909 | lrm: 1.00 | dt: 3482.89ms | tok/sec: 150,532 | mfu: 32.18 | epoch: 1 | total time: 6.27m
+step 00119 (17.76%) | loss: 0.148881 | lrm: 1.00 | dt: 3481.29ms | tok/sec: 150,601 | mfu: 32.19 | epoch: 1 | total time: 6.33m
+step 00120 (17.91%) | loss: 0.147922 | lrm: 1.00 | dt: 3484.92ms | tok/sec: 150,444 | mfu: 32.16 | epoch: 1 | total time: 6.39m
+step 00121 (18.06%) | loss: 0.146839 | lrm: 1.00 | dt: 3484.37ms | tok/sec: 150,468 | mfu: 32.17 | epoch: 1 | total time: 6.44m
+step 00122 (18.21%) | loss: 0.145385 | lrm: 1.00 | dt: 3485.86ms | tok/sec: 150,404 | mfu: 32.15 | epoch: 1 | total time: 6.50m
+step 00123 (18.36%) | loss: 0.143982 | lrm: 1.00 | dt: 3486.11ms | tok/sec: 150,393 | mfu: 32.15 | epoch: 1 | total time: 6.56m
+step 00124 (18.50%) | loss: 0.145261 | lrm: 1.00 | dt: 3488.84ms | tok/sec: 150,275 | mfu: 32.12 | epoch: 1 | total time: 6.62m
+step 00125 (18.65%) | loss: 0.148181 | lrm: 1.00 | dt: 3489.65ms | tok/sec: 150,240 | mfu: 32.12 | epoch: 1 | total time: 6.68m
+step 00126 (18.80%) | loss: 0.148893 | lrm: 1.00 | dt: 3488.47ms | tok/sec: 150,291 | mfu: 32.13 | epoch: 1 | total time: 6.74m
+step 00127 (18.95%) | loss: 0.148859 | lrm: 1.00 | dt: 3490.10ms | tok/sec: 150,221 | mfu: 32.11 | epoch: 1 | total time: 6.79m
+step 00128 (19.10%) | loss: 0.149811 | lrm: 1.00 | dt: 3491.78ms | tok/sec: 150,149 | mfu: 32.10 | epoch: 1 | total time: 6.85m
+step 00129 (19.25%) | loss: 0.148498 | lrm: 1.00 | dt: 3489.70ms | tok/sec: 150,238 | mfu: 32.12 | epoch: 1 | total time: 6.91m
+step 00130 (19.40%) | loss: 0.147229 | lrm: 1.00 | dt: 3492.78ms | tok/sec: 150,106 | mfu: 32.09 | epoch: 1 | total time: 6.97m
+step 00131 (19.55%) | loss: 0.146842 | lrm: 1.00 | dt: 3494.24ms | tok/sec: 150,043 | mfu: 32.07 | epoch: 1 | total time: 7.03m
+step 00132 (19.69%) | loss: 0.144138 | lrm: 1.00 | dt: 3487.91ms | tok/sec: 150,315 | mfu: 32.13 | epoch: 1 | total time: 7.08m
+step 00133 (19.84%) | loss: 0.145034 | lrm: 1.00 | dt: 3485.38ms | tok/sec: 150,424 | mfu: 32.16 | epoch: 1 | total time: 7.14m
+step 00134 (19.99%) | loss: 0.144995 | lrm: 1.00 | dt: 3487.38ms | tok/sec: 150,338 | mfu: 32.14 | epoch: 1 | total time: 7.20m
+step 00135 (20.14%) | loss: 0.144646 | lrm: 1.00 | dt: 3481.22ms | tok/sec: 150,604 | mfu: 32.19 | epoch: 1 | total time: 7.26m
+step 00136 (20.29%) | loss: 0.144976 | lrm: 1.00 | dt: 3482.09ms | tok/sec: 150,567 | mfu: 32.19 | epoch: 1 | total time: 7.32m
+step 00137 (20.44%) | loss: 0.143144 | lrm: 1.00 | dt: 3468.55ms | tok/sec: 151,154 | mfu: 32.31 | epoch: 1 | total time: 7.37m
+step 00138 (20.59%) | loss: 0.143824 | lrm: 1.00 | dt: 3477.13ms | tok/sec: 150,782 | mfu: 32.23 | epoch: 1 | total time: 7.43m
+step 00139 (20.74%) | loss: 0.143872 | lrm: 1.00 | dt: 3484.94ms | tok/sec: 150,443 | mfu: 32.16 | epoch: 1 | total time: 7.49m
+step 00140 (20.89%) | loss: 0.143583 | lrm: 1.00 | dt: 3484.56ms | tok/sec: 150,460 | mfu: 32.16 | epoch: 1 | total time: 7.55m
+step 00141 (21.05%) | loss: 0.141783 | lrm: 1.00 | dt: 3483.74ms | tok/sec: 150,495 | mfu: 32.17 | epoch: 1 | total time: 7.61m
+step 00142 (21.20%) | loss: 0.140053 | lrm: 1.00 | dt: 3480.62ms | tok/sec: 150,630 | mfu: 32.20 | epoch: 1 | total time: 7.66m
+step 00143 (21.34%) | loss: 0.139960 | lrm: 1.00 | dt: 3478.82ms | tok/sec: 150,708 | mfu: 32.22 | epoch: 1 | total time: 7.72m
+step 00144 (21.49%) | loss: 0.139140 | lrm: 1.00 | dt: 3476.16ms | tok/sec: 150,823 | mfu: 32.24 | epoch: 1 | total time: 7.78m
+step 00145 (21.64%) | loss: 0.138704 | lrm: 1.00 | dt: 3480.12ms | tok/sec: 150,652 | mfu: 32.21 | epoch: 1 | total time: 7.84m
+step 00146 (21.79%) | loss: 0.142238 | lrm: 1.00 | dt: 3479.21ms | tok/sec: 150,691 | mfu: 32.21 | epoch: 1 | total time: 7.90m
+step 00147 (21.94%) | loss: 0.145443 | lrm: 1.00 | dt: 3478.69ms | tok/sec: 150,714 | mfu: 32.22 | epoch: 1 | total time: 7.95m
+step 00148 (22.09%) | loss: 0.146489 | lrm: 1.00 | dt: 3477.25ms | tok/sec: 150,776 | mfu: 32.23 | epoch: 1 | total time: 8.01m
+step 00149 (22.24%) | loss: 0.144781 | lrm: 1.00 | dt: 3479.38ms | tok/sec: 150,684 | mfu: 32.21 | epoch: 1 | total time: 8.07m
+step 00150 (22.39%) | loss: 0.142158 | lrm: 1.00 | dt: 3480.22ms | tok/sec: 150,647 | mfu: 32.20 | epoch: 1 | total time: 8.13m
+step 00151 (22.54%) | loss: 0.141988 | lrm: 1.00 | dt: 3481.92ms | tok/sec: 150,574 | mfu: 32.19 | epoch: 1 | total time: 8.19m
+step 00152 (22.69%) | loss: 0.143064 | lrm: 1.00 | dt: 3482.80ms | tok/sec: 150,536 | mfu: 32.18 | epoch: 1 | total time: 8.24m
+step 00153 (22.84%) | loss: 0.145626 | lrm: 1.00 | dt: 3481.95ms | tok/sec: 150,573 | mfu: 32.19 | epoch: 1 | total time: 8.30m
+step 00154 (22.99%) | loss: 0.147504 | lrm: 1.00 | dt: 3486.12ms | tok/sec: 150,393 | mfu: 32.15 | epoch: 1 | total time: 8.36m
+step 00155 (23.14%) | loss: 0.145244 | lrm: 1.00 | dt: 3484.96ms | tok/sec: 150,443 | mfu: 32.16 | epoch: 1 | total time: 8.42m
+step 00156 (23.29%) | loss: 0.146147 | lrm: 1.00 | dt: 3485.32ms | tok/sec: 150,427 | mfu: 32.16 | epoch: 1 | total time: 8.48m
+step 00157 (23.44%) | loss: 0.143963 | lrm: 1.00 | dt: 3487.65ms | tok/sec: 150,326 | mfu: 32.14 | epoch: 1 | total time: 8.53m
+step 00158 (23.59%) | loss: 0.143420 | lrm: 1.00 | dt: 3491.33ms | tok/sec: 150,168 | mfu: 32.10 | epoch: 1 | total time: 8.59m
+step 00159 (23.74%) | loss: 0.141259 | lrm: 1.00 | dt: 3483.32ms | tok/sec: 150,514 | mfu: 32.18 | epoch: 1 | total time: 8.65m
+step 00160 (23.88%) | loss: 0.139875 | lrm: 1.00 | dt: 3480.47ms | tok/sec: 150,637 | mfu: 32.20 | epoch: 1 | total time: 8.71m
+step 00161 (24.03%) | loss: 0.143466 | lrm: 1.00 | dt: 3487.81ms | tok/sec: 150,320 | mfu: 32.13 | epoch: 1 | total time: 8.77m
+step 00162 (24.18%) | loss: 0.144462 | lrm: 1.00 | dt: 3485.44ms | tok/sec: 150,422 | mfu: 32.16 | epoch: 1 | total time: 8.83m
+step 00163 (24.33%) | loss: 0.142207 | lrm: 1.00 | dt: 3484.11ms | tok/sec: 150,479 | mfu: 32.17 | epoch: 1 | total time: 8.88m
+step 00164 (24.48%) | loss: 0.140685 | lrm: 1.00 | dt: 3480.74ms | tok/sec: 150,625 | mfu: 32.20 | epoch: 1 | total time: 8.94m
+step 00165 (24.63%) | loss: 0.138188 | lrm: 1.00 | dt: 3479.55ms | tok/sec: 150,677 | mfu: 32.21 | epoch: 1 | total time: 9.00m
+step 00166 (24.78%) | loss: 0.139188 | lrm: 1.00 | dt: 3476.97ms | tok/sec: 150,788 | mfu: 32.23 | epoch: 1 | total time: 9.06m
+step 00167 (24.93%) | loss: 0.139234 | lrm: 1.00 | dt: 3472.53ms | tok/sec: 150,981 | mfu: 32.28 | epoch: 1 | total time: 9.12m
+step 00168 (25.08%) | loss: 0.139466 | lrm: 1.00 | dt: 3470.99ms | tok/sec: 151,048 | mfu: 32.29 | epoch: 1 | total time: 9.17m
+step 00169 (25.23%) | loss: 0.138054 | lrm: 1.00 | dt: 3470.46ms | tok/sec: 151,071 | mfu: 32.29 | epoch: 1 | total time: 9.23m
+step 00170 (25.38%) | loss: 0.135827 | lrm: 1.00 | dt: 3473.95ms | tok/sec: 150,919 | mfu: 32.26 | epoch: 1 | total time: 9.29m
+step 00171 (25.52%) | loss: 0.137206 | lrm: 1.00 | dt: 3476.45ms | tok/sec: 150,811 | mfu: 32.24 | epoch: 1 | total time: 9.35m
+step 00172 (25.67%) | loss: 0.137200 | lrm: 1.00 | dt: 3478.07ms | tok/sec: 150,741 | mfu: 32.22 | epoch: 1 | total time: 9.40m
+step 00173 (25.82%) | loss: 0.140852 | lrm: 1.00 | dt: 3478.80ms | tok/sec: 150,709 | mfu: 32.22 | epoch: 1 | total time: 9.46m
+step 00174 (25.97%) | loss: 0.139597 | lrm: 1.00 | dt: 3479.97ms | tok/sec: 150,658 | mfu: 32.21 | epoch: 1 | total time: 9.52m
+step 00175 (26.12%) | loss: 0.138316 | lrm: 1.00 | dt: 3481.49ms | tok/sec: 150,593 | mfu: 32.19 | epoch: 1 | total time: 9.58m
+step 00176 (26.27%) | loss: 0.138097 | lrm: 1.00 | dt: 3482.62ms | tok/sec: 150,544 | mfu: 32.18 | epoch: 1 | total time: 9.64m
+step 00177 (26.42%) | loss: 0.138627 | lrm: 1.00 | dt: 3479.57ms | tok/sec: 150,676 | mfu: 32.21 | epoch: 1 | total time: 9.69m
+step 00178 (26.57%) | loss: 0.138974 | lrm: 1.00 | dt: 3485.21ms | tok/sec: 150,432 | mfu: 32.16 | epoch: 1 | total time: 9.75m
+step 00179 (26.72%) | loss: 0.138107 | lrm: 1.00 | dt: 3483.33ms | tok/sec: 150,513 | mfu: 32.18 | epoch: 1 | total time: 9.81m
+step 00180 (26.87%) | loss: 0.137392 | lrm: 1.00 | dt: 3485.01ms | tok/sec: 150,441 | mfu: 32.16 | epoch: 1 | total time: 9.87m
+step 00181 (27.02%) | loss: 0.134168 | lrm: 1.00 | dt: 3486.29ms | tok/sec: 150,385 | mfu: 32.15 | epoch: 1 | total time: 9.93m
+step 00182 (27.17%) | loss: 0.133178 | lrm: 1.00 | dt: 3486.61ms | tok/sec: 150,371 | mfu: 32.15 | epoch: 1 | total time: 9.99m
+step 00183 (27.32%) | loss: 0.132676 | lrm: 1.00 | dt: 3490.46ms | tok/sec: 150,205 | mfu: 32.11 | epoch: 1 | total time: 10.04m
+step 00184 (27.46%) | loss: 0.131440 | lrm: 1.00 | dt: 3486.85ms | tok/sec: 150,361 | mfu: 32.14 | epoch: 1 | total time: 10.10m
+step 00185 (27.61%) | loss: 0.129254 | lrm: 1.00 | dt: 3485.57ms | tok/sec: 150,416 | mfu: 32.15 | epoch: 1 | total time: 10.16m
+step 00186 (27.76%) | loss: 0.130251 | lrm: 1.00 | dt: 3485.95ms | tok/sec: 150,400 | mfu: 32.15 | epoch: 1 | total time: 10.22m
+step 00187 (27.91%) | loss: 0.132439 | lrm: 1.00 | dt: 3487.13ms | tok/sec: 150,349 | mfu: 32.14 | epoch: 1 | total time: 10.28m
+step 00188 (28.06%) | loss: 0.133950 | lrm: 1.00 | dt: 3486.34ms | tok/sec: 150,383 | mfu: 32.15 | epoch: 1 | total time: 10.33m
+step 00189 (28.21%) | loss: 0.134050 | lrm: 1.00 | dt: 3494.31ms | tok/sec: 150,040 | mfu: 32.07 | epoch: 1 | total time: 10.39m
+step 00190 (28.35%) | loss: 0.134897 | lrm: 1.00 | dt: 3491.83ms | tok/sec: 150,147 | mfu: 32.10 | epoch: 1 | total time: 10.45m
+step 00191 (28.50%) | loss: 0.133211 | lrm: 1.00 | dt: 3488.36ms | tok/sec: 150,296 | mfu: 32.13 | epoch: 1 | total time: 10.51m
+step 00192 (28.65%) | loss: 0.131969 | lrm: 1.00 | dt: 3487.67ms | tok/sec: 150,326 | mfu: 32.14 | epoch: 1 | total time: 10.57m
+step 00193 (28.80%) | loss: 0.131782 | lrm: 1.00 | dt: 3485.95ms | tok/sec: 150,400 | mfu: 32.15 | epoch: 1 | total time: 10.62m
+step 00194 (28.95%) | loss: 0.133306 | lrm: 1.00 | dt: 3486.50ms | tok/sec: 150,376 | mfu: 32.15 | epoch: 1 | total time: 10.68m
+step 00195 (29.10%) | loss: 0.132503 | lrm: 1.00 | dt: 3487.57ms | tok/sec: 150,330 | mfu: 32.14 | epoch: 1 | total time: 10.74m
+step 00196 (29.25%) | loss: 0.131181 | lrm: 1.00 | dt: 3486.14ms | tok/sec: 150,392 | mfu: 32.15 | epoch: 1 | total time: 10.80m
+step 00197 (29.40%) | loss: 0.133154 | lrm: 1.00 | dt: 3488.86ms | tok/sec: 150,274 | mfu: 32.12 | epoch: 1 | total time: 10.86m
+step 00198 (29.55%) | loss: 0.132320 | lrm: 1.00 | dt: 3487.76ms | tok/sec: 150,322 | mfu: 32.13 | epoch: 1 | total time: 10.92m
+step 00199 (29.70%) | loss: 0.130927 | lrm: 1.00 | dt: 3490.74ms | tok/sec: 150,193 | mfu: 32.11 | epoch: 1 | total time: 10.97m
+step 00200 (29.85%) | loss: 0.130838 | lrm: 1.00 | dt: 3491.16ms | tok/sec: 150,175 | mfu: 32.10 | epoch: 1 | total time: 11.03m
+Step 00200 | Validation bpb: 0.1836
+step 00201 (30.00%) | loss: 0.131113 | lrm: 1.00 | dt: 3487.12ms | tok/sec: 150,349 | mfu: 32.14 | epoch: 1 | total time: 11.09m
+step 00202 (30.15%) | loss: 0.131914 | lrm: 1.00 | dt: 3485.38ms | tok/sec: 150,424 | mfu: 32.16 | epoch: 1 | total time: 11.15m
+step 00203 (30.30%) | loss: 0.136402 | lrm: 1.00 | dt: 3484.43ms | tok/sec: 150,465 | mfu: 32.17 | epoch: 1 | total time: 11.21m
+step 00204 (30.45%) | loss: 0.136541 | lrm: 1.00 | dt: 3485.86ms | tok/sec: 150,404 | mfu: 32.15 | epoch: 1 | total time: 11.26m
+step 00205 (30.60%) | loss: 0.136614 | lrm: 1.00 | dt: 3485.08ms | tok/sec: 150,437 | mfu: 32.16 | epoch: 1 | total time: 11.32m
+step 00206 (30.75%) | loss: 0.135934 | lrm: 1.00 | dt: 3482.83ms | tok/sec: 150,534 | mfu: 32.18 | epoch: 1 | total time: 11.38m
+step 00207 (30.90%) | loss: 0.135716 | lrm: 1.00 | dt: 3483.05ms | tok/sec: 150,525 | mfu: 32.18 | epoch: 1 | total time: 11.44m
+step 00208 (31.05%) | loss: 0.136418 | lrm: 1.00 | dt: 3485.36ms | tok/sec: 150,425 | mfu: 32.16 | epoch: 1 | total time: 11.50m
+step 00209 (31.20%) | loss: 0.134125 | lrm: 1.00 | dt: 3487.63ms | tok/sec: 150,327 | mfu: 32.14 | epoch: 1 | total time: 11.55m
+step 00210 (31.35%) | loss: 0.133531 | lrm: 1.00 | dt: 3480.17ms | tok/sec: 150,650 | mfu: 32.20 | epoch: 1 | total time: 11.61m
+step 00211 (31.50%) | loss: 0.133907 | lrm: 1.00 | dt: 3490.09ms | tok/sec: 150,222 | mfu: 32.11 | epoch: 1 | total time: 11.67m
+step 00212 (31.65%) | loss: 0.133153 | lrm: 1.00 | dt: 3492.48ms | tok/sec: 150,119 | mfu: 32.09 | epoch: 1 | total time: 11.73m
+step 00213 (31.79%) | loss: 0.136561 | lrm: 1.00 | dt: 3491.57ms | tok/sec: 150,158 | mfu: 32.10 | epoch: 1 | total time: 11.79m
+step 00214 (31.94%) | loss: 0.134145 | lrm: 1.00 | dt: 3490.71ms | tok/sec: 150,195 | mfu: 32.11 | epoch: 1 | total time: 11.85m
+step 00215 (32.09%) | loss: 0.133127 | lrm: 1.00 | dt: 3492.70ms | tok/sec: 150,109 | mfu: 32.09 | epoch: 1 | total time: 11.90m
+step 00216 (32.24%) | loss: 0.133578 | lrm: 1.00 | dt: 3491.13ms | tok/sec: 150,177 | mfu: 32.10 | epoch: 1 | total time: 11.96m
+step 00217 (32.39%) | loss: 0.133942 | lrm: 1.00 | dt: 3489.18ms | tok/sec: 150,261 | mfu: 32.12 | epoch: 1 | total time: 12.02m
+step 00218 (32.54%) | loss: 0.131737 | lrm: 1.00 | dt: 3487.61ms | tok/sec: 150,328 | mfu: 32.14 | epoch: 1 | total time: 12.08m
+step 00219 (32.69%) | loss: 0.131692 | lrm: 1.00 | dt: 3484.02ms | tok/sec: 150,483 | mfu: 32.17 | epoch: 1 | total time: 12.14m
+step 00220 (32.84%) | loss: 0.132743 | lrm: 1.00 | dt: 3484.75ms | tok/sec: 150,452 | mfu: 32.16 | epoch: 1 | total time: 12.19m
+step 00221 (32.98%) | loss: 0.132954 | lrm: 1.00 | dt: 3481.44ms | tok/sec: 150,595 | mfu: 32.19 | epoch: 1 | total time: 12.25m
+step 00222 (33.13%) | loss: 0.132652 | lrm: 1.00 | dt: 3479.09ms | tok/sec: 150,696 | mfu: 32.21 | epoch: 1 | total time: 12.31m
+step 00223 (33.28%) | loss: 0.134143 | lrm: 1.00 | dt: 3480.35ms | tok/sec: 150,642 | mfu: 32.20 | epoch: 1 | total time: 12.37m
+step 00224 (33.43%) | loss: 0.131448 | lrm: 1.00 | dt: 3482.50ms | tok/sec: 150,549 | mfu: 32.18 | epoch: 1 | total time: 12.43m
+step 00225 (33.58%) | loss: 0.131633 | lrm: 1.00 | dt: 3478.94ms | tok/sec: 150,703 | mfu: 32.22 | epoch: 1 | total time: 12.48m
+step 00226 (33.73%) | loss: 0.131193 | lrm: 1.00 | dt: 3484.48ms | tok/sec: 150,463 | mfu: 32.16 | epoch: 1 | total time: 12.54m
+step 00227 (33.88%) | loss: 0.131189 | lrm: 1.00 | dt: 3481.41ms | tok/sec: 150,596 | mfu: 32.19 | epoch: 1 | total time: 12.60m
+step 00228 (34.03%) | loss: 0.132069 | lrm: 1.00 | dt: 3483.55ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 12.66m
+step 00229 (34.18%) | loss: 0.132222 | lrm: 1.00 | dt: 3482.66ms | tok/sec: 150,542 | mfu: 32.18 | epoch: 1 | total time: 12.72m
+step 00230 (34.33%) | loss: 0.130373 | lrm: 1.00 | dt: 3484.86ms | tok/sec: 150,447 | mfu: 32.16 | epoch: 1 | total time: 12.77m
+step 00231 (34.48%) | loss: 0.132042 | lrm: 1.00 | dt: 3488.47ms | tok/sec: 150,291 | mfu: 32.13 | epoch: 1 | total time: 12.83m
+step 00232 (34.63%) | loss: 0.130647 | lrm: 1.00 | dt: 3484.31ms | tok/sec: 150,471 | mfu: 32.17 | epoch: 1 | total time: 12.89m
+step 00233 (34.78%) | loss: 0.130765 | lrm: 1.00 | dt: 3486.07ms | tok/sec: 150,395 | mfu: 32.15 | epoch: 1 | total time: 12.95m
+step 00234 (34.93%) | loss: 0.130437 | lrm: 1.00 | dt: 3487.62ms | tok/sec: 150,328 | mfu: 32.14 | epoch: 1 | total time: 13.01m
+step 00235 (35.08%) | loss: 0.130936 | lrm: 1.00 | dt: 3489.19ms | tok/sec: 150,260 | mfu: 32.12 | epoch: 1 | total time: 13.06m
+step 00236 (35.23%) | loss: 0.130219 | lrm: 1.00 | dt: 3488.39ms | tok/sec: 150,295 | mfu: 32.13 | epoch: 1 | total time: 13.12m
+step 00237 (35.38%) | loss: 0.130472 | lrm: 1.00 | dt: 3495.51ms | tok/sec: 149,988 | mfu: 32.06 | epoch: 1 | total time: 13.18m
+step 00238 (35.53%) | loss: 0.128531 | lrm: 1.00 | dt: 3494.70ms | tok/sec: 150,023 | mfu: 32.07 | epoch: 1 | total time: 13.24m
+step 00239 (35.67%) | loss: 0.127845 | lrm: 1.00 | dt: 3494.62ms | tok/sec: 150,027 | mfu: 32.07 | epoch: 1 | total time: 13.30m
+step 00240 (35.82%) | loss: 0.128545 | lrm: 1.00 | dt: 3493.16ms | tok/sec: 150,089 | mfu: 32.08 | epoch: 1 | total time: 13.36m
+step 00241 (35.97%) | loss: 0.127666 | lrm: 1.00 | dt: 3494.41ms | tok/sec: 150,036 | mfu: 32.07 | epoch: 1 | total time: 13.41m
+step 00242 (36.12%) | loss: 0.128264 | lrm: 1.00 | dt: 3491.76ms | tok/sec: 150,150 | mfu: 32.10 | epoch: 1 | total time: 13.47m
+step 00243 (36.27%) | loss: 0.127337 | lrm: 1.00 | dt: 3490.99ms | tok/sec: 150,183 | mfu: 32.10 | epoch: 1 | total time: 13.53m
+step 00244 (36.42%) | loss: 0.128669 | lrm: 1.00 | dt: 3493.05ms | tok/sec: 150,094 | mfu: 32.09 | epoch: 1 | total time: 13.59m
+step 00245 (36.57%) | loss: 0.127802 | lrm: 1.00 | dt: 3493.49ms | tok/sec: 150,075 | mfu: 32.08 | epoch: 1 | total time: 13.65m
+step 00246 (36.72%) | loss: 0.128770 | lrm: 1.00 | dt: 3488.44ms | tok/sec: 150,292 | mfu: 32.13 | epoch: 1 | total time: 13.71m
+step 00247 (36.87%) | loss: 0.130040 | lrm: 1.00 | dt: 3489.82ms | tok/sec: 150,233 | mfu: 32.12 | epoch: 1 | total time: 13.76m
+step 00248 (37.02%) | loss: 0.131829 | lrm: 1.00 | dt: 3489.08ms | tok/sec: 150,265 | mfu: 32.12 | epoch: 1 | total time: 13.82m
+step 00249 (37.17%) | loss: 0.130299 | lrm: 1.00 | dt: 3488.92ms | tok/sec: 150,272 | mfu: 32.12 | epoch: 1 | total time: 13.88m
+step 00250 (37.32%) | loss: 0.129025 | lrm: 1.00 | dt: 3487.08ms | tok/sec: 150,351 | mfu: 32.14 | epoch: 1 | total time: 13.94m
+step 00251 (37.46%) | loss: 0.129314 | lrm: 1.00 | dt: 3485.07ms | tok/sec: 150,438 | mfu: 32.16 | epoch: 1 | total time: 14.00m
+step 00252 (37.61%) | loss: 0.126912 | lrm: 1.00 | dt: 3481.50ms | tok/sec: 150,592 | mfu: 32.19 | epoch: 1 | total time: 14.05m
+step 00253 (37.76%) | loss: 0.125093 | lrm: 1.00 | dt: 3482.07ms | tok/sec: 150,567 | mfu: 32.19 | epoch: 1 | total time: 14.11m
+step 00254 (37.91%) | loss: 0.124072 | lrm: 1.00 | dt: 3481.68ms | tok/sec: 150,584 | mfu: 32.19 | epoch: 1 | total time: 14.17m
+step 00255 (38.06%) | loss: 0.124136 | lrm: 1.00 | dt: 3483.84ms | tok/sec: 150,491 | mfu: 32.17 | epoch: 1 | total time: 14.23m
+step 00256 (38.21%) | loss: 0.124217 | lrm: 1.00 | dt: 3481.88ms | tok/sec: 150,576 | mfu: 32.19 | epoch: 1 | total time: 14.29m
+step 00257 (38.36%) | loss: 0.123805 | lrm: 1.00 | dt: 3476.38ms | tok/sec: 150,814 | mfu: 32.24 | epoch: 1 | total time: 14.34m
+step 00258 (38.51%) | loss: 0.123042 | lrm: 1.00 | dt: 3472.99ms | tok/sec: 150,961 | mfu: 32.27 | epoch: 1 | total time: 14.40m
+step 00259 (38.66%) | loss: 0.123165 | lrm: 1.00 | dt: 3474.75ms | tok/sec: 150,885 | mfu: 32.25 | epoch: 1 | total time: 14.46m
+step 00260 (38.81%) | loss: 0.123255 | lrm: 1.00 | dt: 3468.16ms | tok/sec: 151,171 | mfu: 32.32 | epoch: 1 | total time: 14.52m
+step 00261 (38.96%) | loss: 0.121453 | lrm: 1.00 | dt: 3464.73ms | tok/sec: 151,321 | mfu: 32.35 | epoch: 1 | total time: 14.58m
+step 00262 (39.10%) | loss: 0.121121 | lrm: 1.00 | dt: 3472.60ms | tok/sec: 150,978 | mfu: 32.27 | epoch: 1 | total time: 14.63m
+step 00263 (39.26%) | loss: 0.121080 | lrm: 1.00 | dt: 3468.37ms | tok/sec: 151,162 | mfu: 32.31 | epoch: 1 | total time: 14.69m
+step 00264 (39.40%) | loss: 0.122348 | lrm: 1.00 | dt: 3474.58ms | tok/sec: 150,892 | mfu: 32.26 | epoch: 1 | total time: 14.75m
+step 00265 (39.55%) | loss: 0.121053 | lrm: 1.00 | dt: 3472.68ms | tok/sec: 150,975 | mfu: 32.27 | epoch: 1 | total time: 14.81m
+step 00266 (39.70%) | loss: 0.119887 | lrm: 1.00 | dt: 3475.18ms | tok/sec: 150,866 | mfu: 32.25 | epoch: 1 | total time: 14.86m
+step 00267 (39.85%) | loss: 0.120013 | lrm: 1.00 | dt: 3475.03ms | tok/sec: 150,873 | mfu: 32.25 | epoch: 1 | total time: 14.92m
+step 00268 (40.00%) | loss: 0.120839 | lrm: 1.00 | dt: 3476.92ms | tok/sec: 150,790 | mfu: 32.23 | epoch: 1 | total time: 14.98m
+step 00269 (40.15%) | loss: 0.120585 | lrm: 1.00 | dt: 3482.20ms | tok/sec: 150,562 | mfu: 32.19 | epoch: 1 | total time: 15.04m
+step 00270 (40.30%) | loss: 0.121000 | lrm: 1.00 | dt: 3484.75ms | tok/sec: 150,452 | mfu: 32.16 | epoch: 1 | total time: 15.10m
+step 00271 (40.45%) | loss: 0.119961 | lrm: 1.00 | dt: 3481.88ms | tok/sec: 150,576 | mfu: 32.19 | epoch: 1 | total time: 15.15m
+step 00272 (40.60%) | loss: 0.120110 | lrm: 1.00 | dt: 3481.26ms | tok/sec: 150,602 | mfu: 32.19 | epoch: 1 | total time: 15.21m
+step 00273 (40.75%) | loss: 0.120597 | lrm: 1.00 | dt: 3487.80ms | tok/sec: 150,320 | mfu: 32.13 | epoch: 1 | total time: 15.27m
+step 00274 (40.90%) | loss: 0.120481 | lrm: 1.00 | dt: 3484.21ms | tok/sec: 150,475 | mfu: 32.17 | epoch: 1 | total time: 15.33m
+step 00275 (41.05%) | loss: 0.120134 | lrm: 1.00 | dt: 3484.99ms | tok/sec: 150,441 | mfu: 32.16 | epoch: 1 | total time: 15.39m
+step 00276 (41.19%) | loss: 0.120112 | lrm: 1.00 | dt: 3488.84ms | tok/sec: 150,275 | mfu: 32.12 | epoch: 1 | total time: 15.45m
+step 00277 (41.34%) | loss: 0.119198 | lrm: 1.00 | dt: 3488.67ms | tok/sec: 150,282 | mfu: 32.13 | epoch: 1 | total time: 15.50m
+step 00278 (41.49%) | loss: 0.119621 | lrm: 1.00 | dt: 3490.89ms | tok/sec: 150,187 | mfu: 32.11 | epoch: 1 | total time: 15.56m
+step 00279 (41.64%) | loss: 0.123874 | lrm: 1.00 | dt: 3483.92ms | tok/sec: 150,487 | mfu: 32.17 | epoch: 1 | total time: 15.62m
+step 00280 (41.79%) | loss: 0.125950 | lrm: 1.00 | dt: 3487.68ms | tok/sec: 150,325 | mfu: 32.14 | epoch: 1 | total time: 15.68m
+step 00281 (41.94%) | loss: 0.124716 | lrm: 1.00 | dt: 3493.68ms | tok/sec: 150,067 | mfu: 32.08 | epoch: 1 | total time: 15.74m
+step 00282 (42.09%) | loss: 0.125041 | lrm: 1.00 | dt: 3489.10ms | tok/sec: 150,264 | mfu: 32.12 | epoch: 1 | total time: 15.79m
+step 00283 (42.24%) | loss: 0.124356 | lrm: 1.00 | dt: 3488.53ms | tok/sec: 150,289 | mfu: 32.13 | epoch: 1 | total time: 15.85m
+step 00284 (42.39%) | loss: 0.122487 | lrm: 1.00 | dt: 3484.54ms | tok/sec: 150,461 | mfu: 32.16 | epoch: 1 | total time: 15.91m
+step 00285 (42.54%) | loss: 0.120669 | lrm: 1.00 | dt: 3485.87ms | tok/sec: 150,403 | mfu: 32.15 | epoch: 1 | total time: 15.97m
+step 00286 (42.69%) | loss: 0.120134 | lrm: 1.00 | dt: 3478.82ms | tok/sec: 150,708 | mfu: 32.22 | epoch: 1 | total time: 16.03m
+step 00287 (42.84%) | loss: 0.118464 | lrm: 1.00 | dt: 3479.07ms | tok/sec: 150,697 | mfu: 32.21 | epoch: 1 | total time: 16.08m
+step 00288 (42.99%) | loss: 0.118663 | lrm: 1.00 | dt: 3479.56ms | tok/sec: 150,676 | mfu: 32.21 | epoch: 1 | total time: 16.14m
+step 00289 (43.14%) | loss: 0.121283 | lrm: 1.00 | dt: 3478.56ms | tok/sec: 150,720 | mfu: 32.22 | epoch: 1 | total time: 16.20m
+step 00290 (43.29%) | loss: 0.121807 | lrm: 1.00 | dt: 3478.26ms | tok/sec: 150,732 | mfu: 32.22 | epoch: 1 | total time: 16.26m
+step 00291 (43.44%) | loss: 0.122812 | lrm: 1.00 | dt: 3477.12ms | tok/sec: 150,782 | mfu: 32.23 | epoch: 1 | total time: 16.32m
+step 00292 (43.59%) | loss: 0.123266 | lrm: 1.00 | dt: 3476.75ms | tok/sec: 150,798 | mfu: 32.24 | epoch: 1 | total time: 16.37m
+step 00293 (43.73%) | loss: 0.122666 | lrm: 1.00 | dt: 3473.92ms | tok/sec: 150,920 | mfu: 32.26 | epoch: 1 | total time: 16.43m
+step 00294 (43.88%) | loss: 0.121871 | lrm: 1.00 | dt: 3471.19ms | tok/sec: 151,039 | mfu: 32.29 | epoch: 1 | total time: 16.49m
+step 00295 (44.03%) | loss: 0.125257 | lrm: 1.00 | dt: 3482.93ms | tok/sec: 150,530 | mfu: 32.18 | epoch: 1 | total time: 16.55m
+step 00296 (44.18%) | loss: 0.125230 | lrm: 1.00 | dt: 3485.44ms | tok/sec: 150,422 | mfu: 32.16 | epoch: 1 | total time: 16.61m
+step 00297 (44.33%) | loss: 0.122240 | lrm: 1.00 | dt: 3481.63ms | tok/sec: 150,586 | mfu: 32.19 | epoch: 1 | total time: 16.66m
+step 00298 (44.48%) | loss: 0.120032 | lrm: 1.00 | dt: 3482.53ms | tok/sec: 150,548 | mfu: 32.18 | epoch: 1 | total time: 16.72m
+step 00299 (44.63%) | loss: 0.120504 | lrm: 1.00 | dt: 3483.00ms | tok/sec: 150,527 | mfu: 32.18 | epoch: 1 | total time: 16.78m
+step 00300 (44.78%) | loss: 0.120127 | lrm: 1.00 | dt: 3481.43ms | tok/sec: 150,595 | mfu: 32.19 | epoch: 1 | total time: 16.84m
+step 00301 (44.93%) | loss: 0.120646 | lrm: 1.00 | dt: 3485.71ms | tok/sec: 150,410 | mfu: 32.15 | epoch: 1 | total time: 16.90m
+step 00302 (45.08%) | loss: 0.120932 | lrm: 1.00 | dt: 3482.14ms | tok/sec: 150,564 | mfu: 32.19 | epoch: 1 | total time: 16.95m
+step 00303 (45.23%) | loss: 0.120694 | lrm: 1.00 | dt: 3484.07ms | tok/sec: 150,481 | mfu: 32.17 | epoch: 1 | total time: 17.01m
+step 00304 (45.38%) | loss: 0.119355 | lrm: 1.00 | dt: 3486.93ms | tok/sec: 150,357 | mfu: 32.14 | epoch: 1 | total time: 17.07m
+step 00305 (45.52%) | loss: 0.122862 | lrm: 1.00 | dt: 3485.96ms | tok/sec: 150,399 | mfu: 32.15 | epoch: 1 | total time: 17.13m
+step 00306 (45.67%) | loss: 0.125032 | lrm: 1.00 | dt: 3484.96ms | tok/sec: 150,443 | mfu: 32.16 | epoch: 1 | total time: 17.19m
+step 00307 (45.83%) | loss: 0.123778 | lrm: 1.00 | dt: 3486.40ms | tok/sec: 150,380 | mfu: 32.15 | epoch: 1 | total time: 17.24m
+step 00308 (45.97%) | loss: 0.123469 | lrm: 1.00 | dt: 3483.46ms | tok/sec: 150,507 | mfu: 32.17 | epoch: 1 | total time: 17.30m
+step 00309 (46.12%) | loss: 0.122498 | lrm: 1.00 | dt: 3483.54ms | tok/sec: 150,504 | mfu: 32.17 | epoch: 1 | total time: 17.36m
+step 00310 (46.27%) | loss: 0.121641 | lrm: 1.00 | dt: 3479.23ms | tok/sec: 150,690 | mfu: 32.21 | epoch: 1 | total time: 17.42m
+step 00311 (46.42%) | loss: 0.122246 | lrm: 1.00 | dt: 3482.24ms | tok/sec: 150,560 | mfu: 32.19 | epoch: 1 | total time: 17.48m
+step 00312 (46.57%) | loss: 0.122076 | lrm: 1.00 | dt: 3481.83ms | tok/sec: 150,578 | mfu: 32.19 | epoch: 1 | total time: 17.53m
+step 00313 (46.72%) | loss: 0.119685 | lrm: 1.00 | dt: 3490.31ms | tok/sec: 150,212 | mfu: 32.11 | epoch: 1 | total time: 17.59m
+step 00314 (46.87%) | loss: 0.119046 | lrm: 1.00 | dt: 3488.00ms | tok/sec: 150,312 | mfu: 32.13 | epoch: 1 | total time: 17.65m
+step 00315 (47.02%) | loss: 0.120118 | lrm: 1.00 | dt: 3489.61ms | tok/sec: 150,242 | mfu: 32.12 | epoch: 1 | total time: 17.71m
+step 00316 (47.17%) | loss: 0.119404 | lrm: 1.00 | dt: 3492.64ms | tok/sec: 150,112 | mfu: 32.09 | epoch: 1 | total time: 17.77m
+step 00317 (47.32%) | loss: 0.120758 | lrm: 1.00 | dt: 3490.87ms | tok/sec: 150,188 | mfu: 32.11 | epoch: 1 | total time: 17.83m
+step 00318 (47.47%) | loss: 0.121026 | lrm: 1.00 | dt: 3489.04ms | tok/sec: 150,267 | mfu: 32.12 | epoch: 1 | total time: 17.88m
+step 00319 (47.61%) | loss: 0.121419 | lrm: 1.00 | dt: 3489.95ms | tok/sec: 150,228 | mfu: 32.11 | epoch: 1 | total time: 17.94m
+step 00320 (47.77%) | loss: 0.121016 | lrm: 1.00 | dt: 3487.73ms | tok/sec: 150,323 | mfu: 32.13 | epoch: 1 | total time: 18.00m
+step 00321 (47.92%) | loss: 0.120699 | lrm: 1.00 | dt: 3490.16ms | tok/sec: 150,218 | mfu: 32.11 | epoch: 1 | total time: 18.06m
+step 00322 (48.06%) | loss: 0.122061 | lrm: 1.00 | dt: 3492.66ms | tok/sec: 150,111 | mfu: 32.09 | epoch: 1 | total time: 18.12m
+step 00323 (48.21%) | loss: 0.120770 | lrm: 1.00 | dt: 3489.26ms | tok/sec: 150,257 | mfu: 32.12 | epoch: 1 | total time: 18.17m
+step 00324 (48.36%) | loss: 0.120003 | lrm: 1.00 | dt: 3494.20ms | tok/sec: 150,045 | mfu: 32.08 | epoch: 1 | total time: 18.23m
+step 00325 (48.51%) | loss: 0.120084 | lrm: 1.00 | dt: 3486.97ms | tok/sec: 150,356 | mfu: 32.14 | epoch: 1 | total time: 18.29m
+step 00326 (48.66%) | loss: 0.124962 | lrm: 1.00 | dt: 3490.26ms | tok/sec: 150,214 | mfu: 32.11 | epoch: 1 | total time: 18.35m
+step 00327 (48.81%) | loss: 0.125139 | lrm: 1.00 | dt: 3489.19ms | tok/sec: 150,260 | mfu: 32.12 | epoch: 1 | total time: 18.41m
+step 00328 (48.96%) | loss: 0.124838 | lrm: 1.00 | dt: 3475.32ms | tok/sec: 150,860 | mfu: 32.25 | epoch: 1 | total time: 18.47m
+step 00329 (49.11%) | loss: 0.125588 | lrm: 1.00 | dt: 3476.84ms | tok/sec: 150,794 | mfu: 32.24 | epoch: 1 | total time: 18.52m
+step 00330 (49.26%) | loss: 0.123458 | lrm: 1.00 | dt: 3470.83ms | tok/sec: 151,055 | mfu: 32.29 | epoch: 1 | total time: 18.58m
+step 00331 (49.40%) | loss: 0.123313 | lrm: 1.00 | dt: 3464.28ms | tok/sec: 151,341 | mfu: 32.35 | epoch: 1 | total time: 18.64m
+step 00332 (49.55%) | loss: 0.122061 | lrm: 1.00 | dt: 3462.01ms | tok/sec: 151,440 | mfu: 32.37 | epoch: 1 | total time: 18.70m
+step 00333 (49.70%) | loss: 0.120918 | lrm: 1.00 | dt: 3460.47ms | tok/sec: 151,507 | mfu: 32.39 | epoch: 1 | total time: 18.75m
+step 00334 (49.85%) | loss: 0.121620 | lrm: 1.00 | dt: 3461.49ms | tok/sec: 151,463 | mfu: 32.38 | epoch: 1 | total time: 18.81m
+step 00335 (50.00%) | loss: 0.120695 | lrm: 1.00 | dt: 3459.58ms | tok/sec: 151,546 | mfu: 32.40 | epoch: 1 | total time: 18.87m
+step 00336 (50.15%) | loss: 0.120748 | lrm: 1.00 | dt: 3459.55ms | tok/sec: 151,547 | mfu: 32.40 | epoch: 1 | total time: 18.93m
+step 00337 (50.30%) | loss: 0.120351 | lrm: 0.99 | dt: 3459.16ms | tok/sec: 151,565 | mfu: 32.40 | epoch: 1 | total time: 18.98m
+step 00338 (50.45%) | loss: 0.119530 | lrm: 0.99 | dt: 3472.31ms | tok/sec: 150,991 | mfu: 32.28 | epoch: 1 | total time: 19.04m
+step 00339 (50.59%) | loss: 0.118635 | lrm: 0.99 | dt: 3473.60ms | tok/sec: 150,935 | mfu: 32.27 | epoch: 1 | total time: 19.10m
+step 00340 (50.74%) | loss: 0.115494 | lrm: 0.99 | dt: 3478.90ms | tok/sec: 150,704 | mfu: 32.22 | epoch: 1 | total time: 19.16m
+step 00341 (50.89%) | loss: 0.115116 | lrm: 0.98 | dt: 3474.52ms | tok/sec: 150,895 | mfu: 32.26 | epoch: 1 | total time: 19.22m
+step 00342 (51.04%) | loss: 0.113719 | lrm: 0.98 | dt: 3479.49ms | tok/sec: 150,679 | mfu: 32.21 | epoch: 1 | total time: 19.27m
+step 00343 (51.19%) | loss: 0.111750 | lrm: 0.98 | dt: 3480.35ms | tok/sec: 150,642 | mfu: 32.20 | epoch: 1 | total time: 19.33m
+step 00344 (51.34%) | loss: 0.114882 | lrm: 0.97 | dt: 3482.70ms | tok/sec: 150,540 | mfu: 32.18 | epoch: 1 | total time: 19.39m
+step 00345 (51.49%) | loss: 0.114450 | lrm: 0.97 | dt: 3486.99ms | tok/sec: 150,355 | mfu: 32.14 | epoch: 1 | total time: 19.45m
+step 00346 (51.64%) | loss: 0.112500 | lrm: 0.97 | dt: 3482.54ms | tok/sec: 150,547 | mfu: 32.18 | epoch: 1 | total time: 19.51m
+step 00347 (51.79%) | loss: 0.112856 | lrm: 0.96 | dt: 3483.31ms | tok/sec: 150,514 | mfu: 32.18 | epoch: 1 | total time: 19.56m
+step 00348 (51.93%) | loss: 0.111429 | lrm: 0.96 | dt: 3482.62ms | tok/sec: 150,544 | mfu: 32.18 | epoch: 1 | total time: 19.62m
+step 00349 (52.08%) | loss: 0.111765 | lrm: 0.96 | dt: 3482.86ms | tok/sec: 150,533 | mfu: 32.18 | epoch: 1 | total time: 19.68m
+step 00350 (52.23%) | loss: 0.111870 | lrm: 0.96 | dt: 3486.75ms | tok/sec: 150,365 | mfu: 32.14 | epoch: 1 | total time: 19.74m
+step 00351 (52.38%) | loss: 0.111945 | lrm: 0.95 | dt: 3486.85ms | tok/sec: 150,361 | mfu: 32.14 | epoch: 1 | total time: 19.80m
+step 00352 (52.53%) | loss: 0.114165 | lrm: 0.95 | dt: 3485.25ms | tok/sec: 150,430 | mfu: 32.16 | epoch: 1 | total time: 19.86m
+step 00353 (52.68%) | loss: 0.113040 | lrm: 0.95 | dt: 3488.60ms | tok/sec: 150,286 | mfu: 32.13 | epoch: 1 | total time: 19.91m
+step 00354 (52.82%) | loss: 0.111990 | lrm: 0.94 | dt: 3486.65ms | tok/sec: 150,369 | mfu: 32.14 | epoch: 1 | total time: 19.97m
+step 00355 (52.97%) | loss: 0.113007 | lrm: 0.94 | dt: 3486.01ms | tok/sec: 150,397 | mfu: 32.15 | epoch: 1 | total time: 20.03m
+step 00356 (53.12%) | loss: 0.115947 | lrm: 0.94 | dt: 3483.46ms | tok/sec: 150,507 | mfu: 32.17 | epoch: 1 | total time: 20.09m
+step 00357 (53.27%) | loss: 0.114328 | lrm: 0.93 | dt: 3480.98ms | tok/sec: 150,614 | mfu: 32.20 | epoch: 1 | total time: 20.15m
+step 00358 (53.42%) | loss: 0.113905 | lrm: 0.93 | dt: 3479.51ms | tok/sec: 150,678 | mfu: 32.21 | epoch: 1 | total time: 20.20m
+step 00359 (53.57%) | loss: 0.113470 | lrm: 0.93 | dt: 3476.60ms | tok/sec: 150,804 | mfu: 32.24 | epoch: 1 | total time: 20.26m
+step 00360 (53.72%) | loss: 0.115108 | lrm: 0.93 | dt: 3477.36ms | tok/sec: 150,772 | mfu: 32.23 | epoch: 1 | total time: 20.32m
+step 00361 (53.87%) | loss: 0.116182 | lrm: 0.92 | dt: 3478.86ms | tok/sec: 150,706 | mfu: 32.22 | epoch: 1 | total time: 20.38m
+step 00362 (54.02%) | loss: 0.115697 | lrm: 0.92 | dt: 3478.52ms | tok/sec: 150,721 | mfu: 32.22 | epoch: 1 | total time: 20.44m
+step 00363 (54.17%) | loss: 0.115044 | lrm: 0.92 | dt: 3472.81ms | tok/sec: 150,969 | mfu: 32.27 | epoch: 1 | total time: 20.49m
+step 00364 (54.32%) | loss: 0.114791 | lrm: 0.91 | dt: 3477.87ms | tok/sec: 150,749 | mfu: 32.23 | epoch: 1 | total time: 20.55m
+step 00365 (54.47%) | loss: 0.114999 | lrm: 0.91 | dt: 3477.87ms | tok/sec: 150,749 | mfu: 32.23 | epoch: 1 | total time: 20.61m
+step 00366 (54.62%) | loss: 0.116212 | lrm: 0.91 | dt: 3472.30ms | tok/sec: 150,991 | mfu: 32.28 | epoch: 1 | total time: 20.67m
+step 00367 (54.77%) | loss: 0.114807 | lrm: 0.90 | dt: 3469.12ms | tok/sec: 151,129 | mfu: 32.31 | epoch: 1 | total time: 20.73m
+step 00368 (54.92%) | loss: 0.116390 | lrm: 0.90 | dt: 3466.88ms | tok/sec: 151,227 | mfu: 32.33 | epoch: 1 | total time: 20.78m
+step 00369 (55.07%) | loss: 0.115923 | lrm: 0.90 | dt: 3470.87ms | tok/sec: 151,053 | mfu: 32.29 | epoch: 1 | total time: 20.84m
+step 00370 (55.21%) | loss: 0.116467 | lrm: 0.90 | dt: 3472.42ms | tok/sec: 150,986 | mfu: 32.28 | epoch: 1 | total time: 20.90m
+step 00371 (55.36%) | loss: 0.117799 | lrm: 0.89 | dt: 3470.44ms | tok/sec: 151,072 | mfu: 32.29 | epoch: 1 | total time: 20.96m
+step 00372 (55.51%) | loss: 0.117603 | lrm: 0.89 | dt: 3467.93ms | tok/sec: 151,181 | mfu: 32.32 | epoch: 1 | total time: 21.01m
+step 00373 (55.66%) | loss: 0.117243 | lrm: 0.89 | dt: 3468.75ms | tok/sec: 151,146 | mfu: 32.31 | epoch: 1 | total time: 21.07m
+step 00374 (55.81%) | loss: 0.116992 | lrm: 0.88 | dt: 3463.11ms | tok/sec: 151,392 | mfu: 32.36 | epoch: 1 | total time: 21.13m
+step 00375 (55.96%) | loss: 0.119572 | lrm: 0.88 | dt: 3463.57ms | tok/sec: 151,372 | mfu: 32.36 | epoch: 1 | total time: 21.19m
+step 00376 (56.11%) | loss: 0.119410 | lrm: 0.88 | dt: 3463.07ms | tok/sec: 151,394 | mfu: 32.36 | epoch: 1 | total time: 21.25m
+step 00377 (56.26%) | loss: 0.120246 | lrm: 0.87 | dt: 3458.82ms | tok/sec: 151,579 | mfu: 32.40 | epoch: 1 | total time: 21.30m
+step 00378 (56.41%) | loss: 0.119876 | lrm: 0.87 | dt: 3459.84ms | tok/sec: 151,535 | mfu: 32.39 | epoch: 1 | total time: 21.36m
+step 00379 (56.56%) | loss: 0.120372 | lrm: 0.87 | dt: 3459.03ms | tok/sec: 151,570 | mfu: 32.40 | epoch: 1 | total time: 21.42m
+step 00380 (56.71%) | loss: 0.120851 | lrm: 0.87 | dt: 3458.75ms | tok/sec: 151,582 | mfu: 32.40 | epoch: 1 | total time: 21.48m
+step 00381 (56.86%) | loss: 0.118504 | lrm: 0.86 | dt: 3463.99ms | tok/sec: 151,353 | mfu: 32.36 | epoch: 1 | total time: 21.53m
+step 00382 (57.01%) | loss: 0.117447 | lrm: 0.86 | dt: 3463.81ms | tok/sec: 151,361 | mfu: 32.36 | epoch: 1 | total time: 21.59m
+step 00383 (57.15%) | loss: 0.118851 | lrm: 0.86 | dt: 3467.91ms | tok/sec: 151,182 | mfu: 32.32 | epoch: 1 | total time: 21.65m
+step 00384 (57.30%) | loss: 0.116256 | lrm: 0.85 | dt: 3463.77ms | tok/sec: 151,363 | mfu: 32.36 | epoch: 1 | total time: 21.71m
+step 00385 (57.46%) | loss: 0.116837 | lrm: 0.85 | dt: 3463.87ms | tok/sec: 151,359 | mfu: 32.36 | epoch: 1 | total time: 21.76m
+step 00386 (57.60%) | loss: 0.117729 | lrm: 0.85 | dt: 3460.98ms | tok/sec: 151,485 | mfu: 32.38 | epoch: 1 | total time: 21.82m
+step 00387 (57.75%) | loss: 0.117751 | lrm: 0.84 | dt: 3464.96ms | tok/sec: 151,311 | mfu: 32.35 | epoch: 1 | total time: 21.88m
+step 00388 (57.90%) | loss: 0.116384 | lrm: 0.84 | dt: 3460.60ms | tok/sec: 151,502 | mfu: 32.39 | epoch: 1 | total time: 21.94m
+step 00389 (58.06%) | loss: 0.115849 | lrm: 0.84 | dt: 3469.06ms | tok/sec: 151,132 | mfu: 32.31 | epoch: 1 | total time: 22.00m
+step 00390 (58.21%) | loss: 0.115771 | lrm: 0.84 | dt: 3473.14ms | tok/sec: 150,955 | mfu: 32.27 | epoch: 1 | total time: 22.05m
+step 00391 (58.36%) | loss: 0.113692 | lrm: 0.83 | dt: 3478.77ms | tok/sec: 150,710 | mfu: 32.22 | epoch: 1 | total time: 22.11m
+step 00392 (58.51%) | loss: 0.112659 | lrm: 0.83 | dt: 3472.35ms | tok/sec: 150,989 | mfu: 32.28 | epoch: 1 | total time: 22.17m
+step 00393 (58.65%) | loss: 0.113463 | lrm: 0.83 | dt: 3478.26ms | tok/sec: 150,732 | mfu: 32.22 | epoch: 1 | total time: 22.23m
+step 00394 (58.80%) | loss: 0.115021 | lrm: 0.82 | dt: 3477.09ms | tok/sec: 150,783 | mfu: 32.23 | epoch: 1 | total time: 22.29m
+step 00395 (58.95%) | loss: 0.115843 | lrm: 0.82 | dt: 3478.15ms | tok/sec: 150,737 | mfu: 32.22 | epoch: 1 | total time: 22.34m
+step 00396 (59.10%) | loss: 0.115492 | lrm: 0.82 | dt: 3481.35ms | tok/sec: 150,598 | mfu: 32.19 | epoch: 1 | total time: 22.40m
+step 00397 (59.25%) | loss: 0.117358 | lrm: 0.82 | dt: 3480.98ms | tok/sec: 150,615 | mfu: 32.20 | epoch: 1 | total time: 22.46m
+step 00398 (59.40%) | loss: 0.117156 | lrm: 0.81 | dt: 3479.46ms | tok/sec: 150,680 | mfu: 32.21 | epoch: 1 | total time: 22.52m
+step 00399 (59.55%) | loss: 0.117677 | lrm: 0.81 | dt: 3480.68ms | tok/sec: 150,628 | mfu: 32.20 | epoch: 1 | total time: 22.58m
+step 00400 (59.69%) | loss: 0.118666 | lrm: 0.81 | dt: 3478.97ms | tok/sec: 150,702 | mfu: 32.22 | epoch: 1 | total time: 22.63m
+Step 00400 | Validation bpb: 0.1777
+step 00401 (59.84%) | loss: 0.118202 | lrm: 0.80 | dt: 3470.91ms | tok/sec: 151,051 | mfu: 32.29 | epoch: 1 | total time: 22.69m
+step 00402 (59.99%) | loss: 0.117331 | lrm: 0.80 | dt: 3470.91ms | tok/sec: 151,052 | mfu: 32.29 | epoch: 1 | total time: 22.75m
+step 00403 (60.15%) | loss: 0.116646 | lrm: 0.80 | dt: 3470.02ms | tok/sec: 151,090 | mfu: 32.30 | epoch: 1 | total time: 22.81m
+step 00404 (60.29%) | loss: 0.117791 | lrm: 0.79 | dt: 3465.07ms | tok/sec: 151,306 | mfu: 32.35 | epoch: 1 | total time: 22.86m
+step 00405 (60.44%) | loss: 0.116452 | lrm: 0.79 | dt: 3467.75ms | tok/sec: 151,189 | mfu: 32.32 | epoch: 1 | total time: 22.92m
+step 00406 (60.59%) | loss: 0.114478 | lrm: 0.79 | dt: 3466.28ms | tok/sec: 151,253 | mfu: 32.33 | epoch: 1 | total time: 22.98m
+step 00407 (60.74%) | loss: 0.115279 | lrm: 0.79 | dt: 3463.74ms | tok/sec: 151,364 | mfu: 32.36 | epoch: 1 | total time: 23.04m
+step 00408 (60.89%) | loss: 0.115132 | lrm: 0.78 | dt: 3457.92ms | tok/sec: 151,619 | mfu: 32.41 | epoch: 1 | total time: 23.10m
+step 00409 (61.04%) | loss: 0.115170 | lrm: 0.78 | dt: 3459.86ms | tok/sec: 151,534 | mfu: 32.39 | epoch: 1 | total time: 23.15m
+step 00410 (61.19%) | loss: 0.114804 | lrm: 0.78 | dt: 3457.59ms | tok/sec: 151,633 | mfu: 32.41 | epoch: 1 | total time: 23.21m
+step 00411 (61.34%) | loss: 0.115422 | lrm: 0.77 | dt: 3469.25ms | tok/sec: 151,124 | mfu: 32.31 | epoch: 1 | total time: 23.27m
+step 00412 (61.50%) | loss: 0.112374 | lrm: 0.77 | dt: 3471.17ms | tok/sec: 151,040 | mfu: 32.29 | epoch: 1 | total time: 23.33m
+step 00413 (61.64%) | loss: 0.113198 | lrm: 0.77 | dt: 3472.62ms | tok/sec: 150,977 | mfu: 32.27 | epoch: 1 | total time: 23.38m
+step 00414 (61.79%) | loss: 0.116286 | lrm: 0.76 | dt: 3474.63ms | tok/sec: 150,890 | mfu: 32.26 | epoch: 1 | total time: 23.44m
+step 00415 (61.94%) | loss: 0.114649 | lrm: 0.76 | dt: 3475.30ms | tok/sec: 150,861 | mfu: 32.25 | epoch: 1 | total time: 23.50m
+step 00416 (62.09%) | loss: 0.115093 | lrm: 0.76 | dt: 3477.08ms | tok/sec: 150,783 | mfu: 32.23 | epoch: 1 | total time: 23.56m
+step 00417 (62.24%) | loss: 0.116082 | lrm: 0.76 | dt: 3481.09ms | tok/sec: 150,610 | mfu: 32.20 | epoch: 1 | total time: 23.62m
+step 00418 (62.39%) | loss: 0.116619 | lrm: 0.75 | dt: 3476.36ms | tok/sec: 150,815 | mfu: 32.24 | epoch: 1 | total time: 23.67m
+step 00419 (62.53%) | loss: 0.115415 | lrm: 0.75 | dt: 3478.64ms | tok/sec: 150,716 | mfu: 32.22 | epoch: 1 | total time: 23.73m
+step 00420 (62.68%) | loss: 0.115097 | lrm: 0.75 | dt: 3480.62ms | tok/sec: 150,630 | mfu: 32.20 | epoch: 1 | total time: 23.79m
+step 00421 (62.83%) | loss: 0.114490 | lrm: 0.74 | dt: 3479.29ms | tok/sec: 150,688 | mfu: 32.21 | epoch: 1 | total time: 23.85m
+step 00422 (62.98%) | loss: 0.113504 | lrm: 0.74 | dt: 3481.61ms | tok/sec: 150,587 | mfu: 32.19 | epoch: 1 | total time: 23.91m
+step 00423 (63.13%) | loss: 0.112069 | lrm: 0.74 | dt: 3478.21ms | tok/sec: 150,735 | mfu: 32.22 | epoch: 1 | total time: 23.96m
+step 00424 (63.28%) | loss: 0.112951 | lrm: 0.73 | dt: 3475.77ms | tok/sec: 150,840 | mfu: 32.25 | epoch: 1 | total time: 24.02m
+step 00425 (63.43%) | loss: 0.111187 | lrm: 0.73 | dt: 3472.38ms | tok/sec: 150,988 | mfu: 32.28 | epoch: 1 | total time: 24.08m
+step 00426 (63.58%) | loss: 0.110696 | lrm: 0.73 | dt: 3477.76ms | tok/sec: 150,754 | mfu: 32.23 | epoch: 1 | total time: 24.14m
+step 00427 (63.73%) | loss: 0.110849 | lrm: 0.73 | dt: 3476.31ms | tok/sec: 150,817 | mfu: 32.24 | epoch: 1 | total time: 24.20m
+step 00428 (63.88%) | loss: 0.109995 | lrm: 0.72 | dt: 3480.18ms | tok/sec: 150,649 | mfu: 32.20 | epoch: 1 | total time: 24.25m
+step 00429 (64.03%) | loss: 0.109516 | lrm: 0.72 | dt: 3485.63ms | tok/sec: 150,414 | mfu: 32.15 | epoch: 1 | total time: 24.31m
+step 00430 (64.18%) | loss: 0.108758 | lrm: 0.72 | dt: 3479.61ms | tok/sec: 150,674 | mfu: 32.21 | epoch: 1 | total time: 24.37m
+step 00431 (64.33%) | loss: 0.108045 | lrm: 0.71 | dt: 3476.84ms | tok/sec: 150,794 | mfu: 32.24 | epoch: 1 | total time: 24.43m
+step 00432 (64.48%) | loss: 0.106566 | lrm: 0.71 | dt: 3474.92ms | tok/sec: 150,877 | mfu: 32.25 | epoch: 1 | total time: 24.49m
+step 00433 (64.63%) | loss: 0.105855 | lrm: 0.71 | dt: 3467.05ms | tok/sec: 151,220 | mfu: 32.33 | epoch: 1 | total time: 24.54m
+step 00434 (64.78%) | loss: 0.106016 | lrm: 0.70 | dt: 3471.04ms | tok/sec: 151,046 | mfu: 32.29 | epoch: 1 | total time: 24.60m
+step 00435 (64.93%) | loss: 0.106265 | lrm: 0.70 | dt: 3471.42ms | tok/sec: 151,030 | mfu: 32.29 | epoch: 1 | total time: 24.66m
+step 00436 (65.08%) | loss: 0.108194 | lrm: 0.70 | dt: 3470.01ms | tok/sec: 151,091 | mfu: 32.30 | epoch: 1 | total time: 24.72m
+step 00437 (65.23%) | loss: 0.108485 | lrm: 0.70 | dt: 3477.48ms | tok/sec: 150,766 | mfu: 32.23 | epoch: 1 | total time: 24.77m
+step 00438 (65.37%) | loss: 0.110578 | lrm: 0.69 | dt: 3474.73ms | tok/sec: 150,886 | mfu: 32.26 | epoch: 1 | total time: 24.83m
+step 00439 (65.52%) | loss: 0.112016 | lrm: 0.69 | dt: 3478.11ms | tok/sec: 150,739 | mfu: 32.22 | epoch: 1 | total time: 24.89m
+step 00440 (65.67%) | loss: 0.111675 | lrm: 0.69 | dt: 3473.55ms | tok/sec: 150,937 | mfu: 32.27 | epoch: 1 | total time: 24.95m
+step 00441 (65.82%) | loss: 0.110579 | lrm: 0.68 | dt: 3475.17ms | tok/sec: 150,867 | mfu: 32.25 | epoch: 1 | total time: 25.01m
+step 00442 (65.97%) | loss: 0.109629 | lrm: 0.68 | dt: 3478.55ms | tok/sec: 150,720 | mfu: 32.22 | epoch: 1 | total time: 25.06m
+step 00443 (66.12%) | loss: 0.107266 | lrm: 0.68 | dt: 3478.85ms | tok/sec: 150,707 | mfu: 32.22 | epoch: 1 | total time: 25.12m
+step 00444 (66.27%) | loss: 0.107479 | lrm: 0.67 | dt: 3481.56ms | tok/sec: 150,590 | mfu: 32.19 | epoch: 1 | total time: 25.18m
+step 00445 (66.42%) | loss: 0.107171 | lrm: 0.67 | dt: 3481.89ms | tok/sec: 150,575 | mfu: 32.19 | epoch: 1 | total time: 25.24m
+step 00446 (66.56%) | loss: 0.107670 | lrm: 0.67 | dt: 3475.05ms | tok/sec: 150,871 | mfu: 32.25 | epoch: 1 | total time: 25.30m
+step 00447 (66.71%) | loss: 0.105964 | lrm: 0.67 | dt: 3475.92ms | tok/sec: 150,834 | mfu: 32.24 | epoch: 1 | total time: 25.35m
+step 00448 (66.86%) | loss: 0.104846 | lrm: 0.66 | dt: 3476.57ms | tok/sec: 150,805 | mfu: 32.24 | epoch: 1 | total time: 25.41m
+step 00449 (67.01%) | loss: 0.104454 | lrm: 0.66 | dt: 3479.84ms | tok/sec: 150,664 | mfu: 32.21 | epoch: 1 | total time: 25.47m
+step 00450 (67.16%) | loss: 0.107136 | lrm: 0.66 | dt: 3480.89ms | tok/sec: 150,618 | mfu: 32.20 | epoch: 1 | total time: 25.53m
+step 00451 (67.31%) | loss: 0.108146 | lrm: 0.65 | dt: 3478.11ms | tok/sec: 150,739 | mfu: 32.22 | epoch: 1 | total time: 25.59m
+step 00452 (67.46%) | loss: 0.109602 | lrm: 0.65 | dt: 3479.95ms | tok/sec: 150,659 | mfu: 32.21 | epoch: 1 | total time: 25.64m
+step 00453 (67.61%) | loss: 0.109202 | lrm: 0.65 | dt: 3482.71ms | tok/sec: 150,540 | mfu: 32.18 | epoch: 1 | total time: 25.70m
+step 00454 (67.76%) | loss: 0.112013 | lrm: 0.64 | dt: 3483.95ms | tok/sec: 150,486 | mfu: 32.17 | epoch: 1 | total time: 25.76m
+step 00455 (67.91%) | loss: 0.112339 | lrm: 0.64 | dt: 3485.47ms | tok/sec: 150,420 | mfu: 32.16 | epoch: 1 | total time: 25.82m
+step 00456 (68.06%) | loss: 0.110671 | lrm: 0.64 | dt: 3486.60ms | tok/sec: 150,372 | mfu: 32.15 | epoch: 1 | total time: 25.88m
+step 00457 (68.20%) | loss: 0.111472 | lrm: 0.64 | dt: 3483.97ms | tok/sec: 150,485 | mfu: 32.17 | epoch: 1 | total time: 25.93m
+step 00458 (68.35%) | loss: 0.109045 | lrm: 0.63 | dt: 3479.71ms | tok/sec: 150,670 | mfu: 32.21 | epoch: 1 | total time: 25.99m
+step 00459 (68.50%) | loss: 0.107158 | lrm: 0.63 | dt: 3476.19ms | tok/sec: 150,822 | mfu: 32.24 | epoch: 1 | total time: 26.05m
+step 00460 (68.65%) | loss: 0.107624 | lrm: 0.63 | dt: 3477.74ms | tok/sec: 150,755 | mfu: 32.23 | epoch: 1 | total time: 26.11m
+step 00461 (68.80%) | loss: 0.106241 | lrm: 0.62 | dt: 3467.79ms | tok/sec: 151,188 | mfu: 32.32 | epoch: 1 | total time: 26.17m
+step 00462 (68.95%) | loss: 0.105703 | lrm: 0.62 | dt: 3472.74ms | tok/sec: 150,972 | mfu: 32.27 | epoch: 1 | total time: 26.22m
+step 00463 (69.10%) | loss: 0.105084 | lrm: 0.62 | dt: 3473.30ms | tok/sec: 150,948 | mfu: 32.27 | epoch: 1 | total time: 26.28m
+step 00464 (69.25%) | loss: 0.105392 | lrm: 0.62 | dt: 3474.27ms | tok/sec: 150,906 | mfu: 32.26 | epoch: 1 | total time: 26.34m
+step 00465 (69.39%) | loss: 0.106877 | lrm: 0.61 | dt: 3470.04ms | tok/sec: 151,090 | mfu: 32.30 | epoch: 1 | total time: 26.40m
+step 00466 (69.54%) | loss: 0.106049 | lrm: 0.61 | dt: 3471.45ms | tok/sec: 151,028 | mfu: 32.29 | epoch: 1 | total time: 26.46m
+step 00467 (69.69%) | loss: 0.103734 | lrm: 0.61 | dt: 3471.66ms | tok/sec: 151,019 | mfu: 32.28 | epoch: 1 | total time: 26.51m
+step 00468 (69.84%) | loss: 0.103763 | lrm: 0.60 | dt: 3475.20ms | tok/sec: 150,865 | mfu: 32.25 | epoch: 1 | total time: 26.57m
+step 00469 (69.99%) | loss: 0.102390 | lrm: 0.60 | dt: 3473.93ms | tok/sec: 150,920 | mfu: 32.26 | epoch: 1 | total time: 26.63m
+step 00470 (70.14%) | loss: 0.102722 | lrm: 0.60 | dt: 3474.79ms | tok/sec: 150,883 | mfu: 32.25 | epoch: 1 | total time: 26.69m
+step 00471 (70.29%) | loss: 0.102232 | lrm: 0.59 | dt: 3475.89ms | tok/sec: 150,835 | mfu: 32.24 | epoch: 1 | total time: 26.75m
+step 00472 (70.44%) | loss: 0.103435 | lrm: 0.59 | dt: 3479.13ms | tok/sec: 150,695 | mfu: 32.21 | epoch: 1 | total time: 26.80m
+step 00473 (70.59%) | loss: 0.103881 | lrm: 0.59 | dt: 3475.41ms | tok/sec: 150,856 | mfu: 32.25 | epoch: 1 | total time: 26.86m
+step 00474 (70.74%) | loss: 0.104420 | lrm: 0.59 | dt: 3473.50ms | tok/sec: 150,939 | mfu: 32.27 | epoch: 1 | total time: 26.92m
+step 00475 (70.89%) | loss: 0.103551 | lrm: 0.58 | dt: 3476.78ms | tok/sec: 150,796 | mfu: 32.24 | epoch: 1 | total time: 26.98m
+step 00476 (71.04%) | loss: 0.103476 | lrm: 0.58 | dt: 3476.04ms | tok/sec: 150,829 | mfu: 32.24 | epoch: 1 | total time: 27.03m
+step 00477 (71.19%) | loss: 0.103804 | lrm: 0.58 | dt: 3479.76ms | tok/sec: 150,667 | mfu: 32.21 | epoch: 1 | total time: 27.09m
+step 00478 (71.34%) | loss: 0.104232 | lrm: 0.57 | dt: 3481.94ms | tok/sec: 150,573 | mfu: 32.19 | epoch: 1 | total time: 27.15m
+step 00479 (71.49%) | loss: 0.103895 | lrm: 0.57 | dt: 3479.71ms | tok/sec: 150,669 | mfu: 32.21 | epoch: 1 | total time: 27.21m
+step 00480 (71.64%) | loss: 0.104232 | lrm: 0.57 | dt: 3481.07ms | tok/sec: 150,611 | mfu: 32.20 | epoch: 1 | total time: 27.27m
+step 00481 (71.79%) | loss: 0.101759 | lrm: 0.56 | dt: 3482.78ms | tok/sec: 150,537 | mfu: 32.18 | epoch: 1 | total time: 27.33m
+step 00482 (71.93%) | loss: 0.101911 | lrm: 0.56 | dt: 3484.67ms | tok/sec: 150,455 | mfu: 32.16 | epoch: 1 | total time: 27.38m
+step 00483 (72.08%) | loss: 0.100864 | lrm: 0.56 | dt: 3478.69ms | tok/sec: 150,714 | mfu: 32.22 | epoch: 1 | total time: 27.44m
+step 00484 (72.23%) | loss: 0.101356 | lrm: 0.56 | dt: 3477.05ms | tok/sec: 150,785 | mfu: 32.23 | epoch: 1 | total time: 27.50m
+step 00485 (72.38%) | loss: 0.102179 | lrm: 0.55 | dt: 3483.01ms | tok/sec: 150,527 | mfu: 32.18 | epoch: 1 | total time: 27.56m
+step 00486 (72.53%) | loss: 0.102444 | lrm: 0.55 | dt: 3478.65ms | tok/sec: 150,715 | mfu: 32.22 | epoch: 1 | total time: 27.62m
+step 00487 (72.68%) | loss: 0.105364 | lrm: 0.55 | dt: 3483.61ms | tok/sec: 150,501 | mfu: 32.17 | epoch: 1 | total time: 27.67m
+step 00488 (72.83%) | loss: 0.108006 | lrm: 0.54 | dt: 3484.77ms | tok/sec: 150,451 | mfu: 32.16 | epoch: 1 | total time: 27.73m
+step 00489 (72.98%) | loss: 0.109152 | lrm: 0.54 | dt: 3481.09ms | tok/sec: 150,610 | mfu: 32.20 | epoch: 1 | total time: 27.79m
+step 00490 (73.13%) | loss: 0.107648 | lrm: 0.54 | dt: 3481.49ms | tok/sec: 150,593 | mfu: 32.19 | epoch: 1 | total time: 27.85m
+step 00491 (73.27%) | loss: 0.110094 | lrm: 0.53 | dt: 3483.43ms | tok/sec: 150,508 | mfu: 32.17 | epoch: 1 | total time: 27.91m
+step 00492 (73.42%) | loss: 0.109667 | lrm: 0.53 | dt: 3482.15ms | tok/sec: 150,564 | mfu: 32.19 | epoch: 1 | total time: 27.96m
+step 00493 (73.57%) | loss: 0.109956 | lrm: 0.53 | dt: 3482.63ms | tok/sec: 150,543 | mfu: 32.18 | epoch: 1 | total time: 28.02m
+step 00494 (73.72%) | loss: 0.109394 | lrm: 0.53 | dt: 3479.84ms | tok/sec: 150,664 | mfu: 32.21 | epoch: 1 | total time: 28.08m
+step 00495 (73.87%) | loss: 0.107734 | lrm: 0.52 | dt: 3479.07ms | tok/sec: 150,697 | mfu: 32.21 | epoch: 1 | total time: 28.14m
+step 00496 (74.02%) | loss: 0.105429 | lrm: 0.52 | dt: 3476.87ms | tok/sec: 150,793 | mfu: 32.24 | epoch: 1 | total time: 28.20m
+step 00497 (74.17%) | loss: 0.104640 | lrm: 0.52 | dt: 3477.88ms | tok/sec: 150,749 | mfu: 32.23 | epoch: 1 | total time: 28.25m
+step 00498 (74.32%) | loss: 0.106497 | lrm: 0.51 | dt: 3479.17ms | tok/sec: 150,693 | mfu: 32.21 | epoch: 1 | total time: 28.31m
+step 00499 (74.47%) | loss: 0.104958 | lrm: 0.51 | dt: 3477.96ms | tok/sec: 150,745 | mfu: 32.23 | epoch: 1 | total time: 28.37m
+step 00500 (74.62%) | loss: 0.104285 | lrm: 0.51 | dt: 3481.46ms | tok/sec: 150,594 | mfu: 32.19 | epoch: 1 | total time: 28.43m
+step 00501 (74.77%) | loss: 0.103602 | lrm: 0.50 | dt: 3477.05ms | tok/sec: 150,785 | mfu: 32.23 | epoch: 1 | total time: 28.49m
+step 00502 (74.92%) | loss: 0.102603 | lrm: 0.50 | dt: 3480.79ms | tok/sec: 150,623 | mfu: 32.20 | epoch: 1 | total time: 28.54m
+step 00503 (75.07%) | loss: 0.101790 | lrm: 0.50 | dt: 3475.62ms | tok/sec: 150,847 | mfu: 32.25 | epoch: 1 | total time: 28.60m
+step 00504 (75.21%) | loss: 0.102720 | lrm: 0.50 | dt: 3476.88ms | tok/sec: 150,792 | mfu: 32.24 | epoch: 1 | total time: 28.66m
+step 00505 (75.36%) | loss: 0.100663 | lrm: 0.49 | dt: 3478.98ms | tok/sec: 150,701 | mfu: 32.22 | epoch: 1 | total time: 28.72m
+step 00506 (75.51%) | loss: 0.100406 | lrm: 0.49 | dt: 3475.76ms | tok/sec: 150,841 | mfu: 32.25 | epoch: 1 | total time: 28.77m
+step 00507 (75.66%) | loss: 0.101014 | lrm: 0.49 | dt: 3478.91ms | tok/sec: 150,704 | mfu: 32.22 | epoch: 1 | total time: 28.83m
+step 00508 (75.81%) | loss: 0.099599 | lrm: 0.48 | dt: 3476.58ms | tok/sec: 150,805 | mfu: 32.24 | epoch: 1 | total time: 28.89m
+step 00509 (75.96%) | loss: 0.099614 | lrm: 0.48 | dt: 3477.38ms | tok/sec: 150,770 | mfu: 32.23 | epoch: 1 | total time: 28.95m
+step 00510 (76.11%) | loss: 0.099175 | lrm: 0.48 | dt: 3477.16ms | tok/sec: 150,780 | mfu: 32.23 | epoch: 1 | total time: 29.01m
+step 00511 (76.26%) | loss: 0.099074 | lrm: 0.47 | dt: 3478.50ms | tok/sec: 150,722 | mfu: 32.22 | epoch: 1 | total time: 29.06m
+step 00512 (76.41%) | loss: 0.098217 | lrm: 0.47 | dt: 3472.80ms | tok/sec: 150,969 | mfu: 32.27 | epoch: 1 | total time: 29.12m
+step 00513 (76.56%) | loss: 0.099203 | lrm: 0.47 | dt: 3477.73ms | tok/sec: 150,755 | mfu: 32.23 | epoch: 1 | total time: 29.18m
+step 00514 (76.71%) | loss: 0.098436 | lrm: 0.47 | dt: 3482.19ms | tok/sec: 150,562 | mfu: 32.19 | epoch: 1 | total time: 29.24m
+step 00515 (76.86%) | loss: 0.098934 | lrm: 0.46 | dt: 3479.82ms | tok/sec: 150,665 | mfu: 32.21 | epoch: 1 | total time: 29.30m
+step 00516 (77.01%) | loss: 0.098367 | lrm: 0.46 | dt: 3480.93ms | tok/sec: 150,617 | mfu: 32.20 | epoch: 1 | total time: 29.35m
+step 00517 (77.16%) | loss: 0.098080 | lrm: 0.46 | dt: 3476.54ms | tok/sec: 150,807 | mfu: 32.24 | epoch: 1 | total time: 29.41m
+step 00518 (77.31%) | loss: 0.097924 | lrm: 0.45 | dt: 3481.59ms | tok/sec: 150,588 | mfu: 32.19 | epoch: 1 | total time: 29.47m
+step 00519 (77.46%) | loss: 0.096360 | lrm: 0.45 | dt: 3482.38ms | tok/sec: 150,554 | mfu: 32.18 | epoch: 1 | total time: 29.53m
+step 00520 (77.61%) | loss: 0.096417 | lrm: 0.45 | dt: 3478.90ms | tok/sec: 150,705 | mfu: 32.22 | epoch: 1 | total time: 29.59m
+step 00521 (77.76%) | loss: 0.095225 | lrm: 0.44 | dt: 3478.90ms | tok/sec: 150,705 | mfu: 32.22 | epoch: 1 | total time: 29.64m
+step 00522 (77.91%) | loss: 0.095011 | lrm: 0.44 | dt: 3475.65ms | tok/sec: 150,846 | mfu: 32.25 | epoch: 1 | total time: 29.70m
+step 00523 (78.05%) | loss: 0.093715 | lrm: 0.44 | dt: 3477.98ms | tok/sec: 150,744 | mfu: 32.22 | epoch: 1 | total time: 29.76m
+step 00524 (78.20%) | loss: 0.093626 | lrm: 0.44 | dt: 3474.75ms | tok/sec: 150,885 | mfu: 32.25 | epoch: 1 | total time: 29.82m
+step 00525 (78.35%) | loss: 0.093862 | lrm: 0.43 | dt: 3477.56ms | tok/sec: 150,763 | mfu: 32.23 | epoch: 1 | total time: 29.88m
+step 00526 (78.50%) | loss: 0.094012 | lrm: 0.43 | dt: 3477.77ms | tok/sec: 150,754 | mfu: 32.23 | epoch: 1 | total time: 29.93m
+step 00527 (78.65%) | loss: 0.093654 | lrm: 0.43 | dt: 3481.64ms | tok/sec: 150,586 | mfu: 32.19 | epoch: 1 | total time: 29.99m
+step 00528 (78.80%) | loss: 0.095246 | lrm: 0.42 | dt: 3481.51ms | tok/sec: 150,592 | mfu: 32.19 | epoch: 1 | total time: 30.05m
+step 00529 (78.95%) | loss: 0.095242 | lrm: 0.42 | dt: 3483.52ms | tok/sec: 150,505 | mfu: 32.17 | epoch: 1 | total time: 30.11m
+step 00530 (79.10%) | loss: 0.094317 | lrm: 0.42 | dt: 3485.64ms | tok/sec: 150,413 | mfu: 32.15 | epoch: 1 | total time: 30.17m
+step 00531 (79.25%) | loss: 0.096346 | lrm: 0.42 | dt: 3484.56ms | tok/sec: 150,460 | mfu: 32.16 | epoch: 1 | total time: 30.22m
+step 00532 (79.40%) | loss: 0.096092 | lrm: 0.41 | dt: 3485.23ms | tok/sec: 150,431 | mfu: 32.16 | epoch: 1 | total time: 30.28m
+step 00533 (79.55%) | loss: 0.095643 | lrm: 0.41 | dt: 3485.64ms | tok/sec: 150,413 | mfu: 32.15 | epoch: 1 | total time: 30.34m
+step 00534 (79.70%) | loss: 0.095022 | lrm: 0.41 | dt: 3484.84ms | tok/sec: 150,448 | mfu: 32.16 | epoch: 1 | total time: 30.40m
+step 00535 (79.85%) | loss: 0.095607 | lrm: 0.40 | dt: 3483.63ms | tok/sec: 150,500 | mfu: 32.17 | epoch: 1 | total time: 30.46m
+step 00536 (80.00%) | loss: 0.094943 | lrm: 0.40 | dt: 3480.42ms | tok/sec: 150,639 | mfu: 32.20 | epoch: 1 | total time: 30.52m
+step 00537 (80.15%) | loss: 0.094807 | lrm: 0.40 | dt: 3482.94ms | tok/sec: 150,530 | mfu: 32.18 | epoch: 1 | total time: 30.57m
+step 00538 (80.30%) | loss: 0.094212 | lrm: 0.39 | dt: 3464.80ms | tok/sec: 151,318 | mfu: 32.35 | epoch: 1 | total time: 30.63m
+step 00539 (80.45%) | loss: 0.093637 | lrm: 0.39 | dt: 3485.41ms | tok/sec: 150,423 | mfu: 32.16 | epoch: 1 | total time: 30.69m
+step 00540 (80.60%) | loss: 0.093110 | lrm: 0.39 | dt: 3486.49ms | tok/sec: 150,377 | mfu: 32.15 | epoch: 1 | total time: 30.75m
+step 00541 (80.75%) | loss: 0.093509 | lrm: 0.39 | dt: 3486.77ms | tok/sec: 150,364 | mfu: 32.14 | epoch: 1 | total time: 30.81m
+step 00542 (80.90%) | loss: 0.093270 | lrm: 0.38 | dt: 3485.90ms | tok/sec: 150,402 | mfu: 32.15 | epoch: 1 | total time: 30.86m
+step 00543 (81.05%) | loss: 0.093177 | lrm: 0.38 | dt: 3487.74ms | tok/sec: 150,323 | mfu: 32.13 | epoch: 1 | total time: 30.92m
+step 00544 (81.20%) | loss: 0.093753 | lrm: 0.38 | dt: 3488.35ms | tok/sec: 150,296 | mfu: 32.13 | epoch: 1 | total time: 30.98m
+step 00545 (81.35%) | loss: 0.094522 | lrm: 0.37 | dt: 3488.70ms | tok/sec: 150,281 | mfu: 32.13 | epoch: 1 | total time: 31.04m
+step 00546 (81.50%) | loss: 0.093897 | lrm: 0.37 | dt: 3488.41ms | tok/sec: 150,294 | mfu: 32.13 | epoch: 1 | total time: 31.10m
+step 00547 (81.64%) | loss: 0.094352 | lrm: 0.37 | dt: 3486.66ms | tok/sec: 150,369 | mfu: 32.14 | epoch: 1 | total time: 31.15m
+step 00548 (81.79%) | loss: 0.095069 | lrm: 0.36 | dt: 3484.27ms | tok/sec: 150,472 | mfu: 32.17 | epoch: 1 | total time: 31.21m
+step 00549 (81.94%) | loss: 0.092756 | lrm: 0.36 | dt: 3486.44ms | tok/sec: 150,378 | mfu: 32.15 | epoch: 1 | total time: 31.27m
+step 00550 (82.09%) | loss: 0.091851 | lrm: 0.36 | dt: 3487.56ms | tok/sec: 150,330 | mfu: 32.14 | epoch: 1 | total time: 31.33m
+step 00551 (82.24%) | loss: 0.091780 | lrm: 0.36 | dt: 3486.77ms | tok/sec: 150,364 | mfu: 32.14 | epoch: 1 | total time: 31.39m
+step 00552 (82.39%) | loss: 0.090095 | lrm: 0.35 | dt: 3486.91ms | tok/sec: 150,358 | mfu: 32.14 | epoch: 1 | total time: 31.44m
+step 00553 (82.54%) | loss: 0.090414 | lrm: 0.35 | dt: 3486.62ms | tok/sec: 150,371 | mfu: 32.15 | epoch: 1 | total time: 31.50m
+step 00554 (82.69%) | loss: 0.091401 | lrm: 0.35 | dt: 3486.33ms | tok/sec: 150,384 | mfu: 32.15 | epoch: 1 | total time: 31.56m
+step 00555 (82.84%) | loss: 0.092903 | lrm: 0.34 | dt: 3486.46ms | tok/sec: 150,378 | mfu: 32.15 | epoch: 1 | total time: 31.62m
+step 00556 (82.99%) | loss: 0.091775 | lrm: 0.34 | dt: 3487.36ms | tok/sec: 150,339 | mfu: 32.14 | epoch: 1 | total time: 31.68m
+step 00557 (83.14%) | loss: 0.091822 | lrm: 0.34 | dt: 3485.82ms | tok/sec: 150,405 | mfu: 32.15 | epoch: 1 | total time: 31.73m
+step 00558 (83.28%) | loss: 0.090304 | lrm: 0.33 | dt: 3485.51ms | tok/sec: 150,419 | mfu: 32.16 | epoch: 1 | total time: 31.79m
+step 00559 (83.43%) | loss: 0.092178 | lrm: 0.33 | dt: 3487.67ms | tok/sec: 150,326 | mfu: 32.14 | epoch: 1 | total time: 31.85m
+step 00560 (83.58%) | loss: 0.093327 | lrm: 0.33 | dt: 3486.51ms | tok/sec: 150,376 | mfu: 32.15 | epoch: 1 | total time: 31.91m
+step 00561 (83.73%) | loss: 0.093163 | lrm: 0.33 | dt: 3483.78ms | tok/sec: 150,494 | mfu: 32.17 | epoch: 1 | total time: 31.97m
+step 00562 (83.88%) | loss: 0.093036 | lrm: 0.32 | dt: 3482.12ms | tok/sec: 150,565 | mfu: 32.19 | epoch: 1 | total time: 32.03m
+step 00563 (84.03%) | loss: 0.092983 | lrm: 0.32 | dt: 3477.20ms | tok/sec: 150,778 | mfu: 32.23 | epoch: 1 | total time: 32.08m
+step 00564 (84.18%) | loss: 0.091921 | lrm: 0.32 | dt: 3482.56ms | tok/sec: 150,546 | mfu: 32.18 | epoch: 1 | total time: 32.14m
+step 00565 (84.33%) | loss: 0.092448 | lrm: 0.31 | dt: 3490.24ms | tok/sec: 150,215 | mfu: 32.11 | epoch: 1 | total time: 32.20m
+step 00566 (84.47%) | loss: 0.093668 | lrm: 0.31 | dt: 3484.70ms | tok/sec: 150,454 | mfu: 32.16 | epoch: 1 | total time: 32.26m
+step 00567 (84.62%) | loss: 0.092489 | lrm: 0.31 | dt: 3483.86ms | tok/sec: 150,490 | mfu: 32.17 | epoch: 1 | total time: 32.32m
+step 00568 (84.77%) | loss: 0.092102 | lrm: 0.30 | dt: 3483.90ms | tok/sec: 150,488 | mfu: 32.17 | epoch: 1 | total time: 32.37m
+step 00569 (84.92%) | loss: 0.092132 | lrm: 0.30 | dt: 3483.24ms | tok/sec: 150,517 | mfu: 32.18 | epoch: 1 | total time: 32.43m
+step 00570 (85.07%) | loss: 0.092578 | lrm: 0.30 | dt: 3481.87ms | tok/sec: 150,576 | mfu: 32.19 | epoch: 1 | total time: 32.49m
+step 00571 (85.22%) | loss: 0.093685 | lrm: 0.30 | dt: 3483.73ms | tok/sec: 150,496 | mfu: 32.17 | epoch: 1 | total time: 32.55m
+step 00572 (85.37%) | loss: 0.092535 | lrm: 0.29 | dt: 3480.01ms | tok/sec: 150,657 | mfu: 32.21 | epoch: 1 | total time: 32.61m
+step 00573 (85.52%) | loss: 0.091957 | lrm: 0.29 | dt: 3481.33ms | tok/sec: 150,599 | mfu: 32.19 | epoch: 1 | total time: 32.66m
+step 00574 (85.67%) | loss: 0.092292 | lrm: 0.29 | dt: 3482.93ms | tok/sec: 150,530 | mfu: 32.18 | epoch: 1 | total time: 32.72m
+step 00575 (85.82%) | loss: 0.092274 | lrm: 0.28 | dt: 3482.72ms | tok/sec: 150,539 | mfu: 32.18 | epoch: 1 | total time: 32.78m
+step 00576 (85.97%) | loss: 0.093715 | lrm: 0.28 | dt: 3480.35ms | tok/sec: 150,642 | mfu: 32.20 | epoch: 1 | total time: 32.84m
+step 00577 (86.12%) | loss: 0.094326 | lrm: 0.28 | dt: 3480.21ms | tok/sec: 150,648 | mfu: 32.20 | epoch: 1 | total time: 32.90m
+step 00578 (86.27%) | loss: 0.093974 | lrm: 0.27 | dt: 3483.02ms | tok/sec: 150,526 | mfu: 32.18 | epoch: 1 | total time: 32.95m
+step 00579 (86.42%) | loss: 0.092578 | lrm: 0.27 | dt: 3488.62ms | tok/sec: 150,285 | mfu: 32.13 | epoch: 1 | total time: 33.01m
+step 00580 (86.57%) | loss: 0.092487 | lrm: 0.27 | dt: 3482.83ms | tok/sec: 150,535 | mfu: 32.18 | epoch: 1 | total time: 33.07m
+step 00581 (86.72%) | loss: 0.091980 | lrm: 0.27 | dt: 3485.37ms | tok/sec: 150,425 | mfu: 32.16 | epoch: 1 | total time: 33.13m
+step 00582 (86.87%) | loss: 0.091089 | lrm: 0.26 | dt: 3487.39ms | tok/sec: 150,338 | mfu: 32.14 | epoch: 1 | total time: 33.19m
+step 00583 (87.02%) | loss: 0.090926 | lrm: 0.26 | dt: 3488.49ms | tok/sec: 150,290 | mfu: 32.13 | epoch: 1 | total time: 33.24m
+step 00584 (87.17%) | loss: 0.091041 | lrm: 0.26 | dt: 3487.13ms | tok/sec: 150,349 | mfu: 32.14 | epoch: 1 | total time: 33.30m
+step 00585 (87.32%) | loss: 0.090681 | lrm: 0.25 | dt: 3485.33ms | tok/sec: 150,427 | mfu: 32.16 | epoch: 1 | total time: 33.36m
+step 00586 (87.47%) | loss: 0.088918 | lrm: 0.25 | dt: 3481.12ms | tok/sec: 150,608 | mfu: 32.20 | epoch: 1 | total time: 33.42m
+step 00587 (87.62%) | loss: 0.088914 | lrm: 0.25 | dt: 3482.94ms | tok/sec: 150,530 | mfu: 32.18 | epoch: 1 | total time: 33.48m
+step 00588 (87.77%) | loss: 0.089525 | lrm: 0.24 | dt: 3482.10ms | tok/sec: 150,566 | mfu: 32.19 | epoch: 1 | total time: 33.53m
+step 00589 (87.91%) | loss: 0.088812 | lrm: 0.24 | dt: 3480.60ms | tok/sec: 150,631 | mfu: 32.20 | epoch: 1 | total time: 33.59m
+step 00590 (88.06%) | loss: 0.088119 | lrm: 0.24 | dt: 3487.01ms | tok/sec: 150,354 | mfu: 32.14 | epoch: 1 | total time: 33.65m
+step 00591 (88.21%) | loss: 0.087500 | lrm: 0.24 | dt: 3485.18ms | tok/sec: 150,433 | mfu: 32.16 | epoch: 1 | total time: 33.71m
+step 00592 (88.36%) | loss: 0.087853 | lrm: 0.23 | dt: 3477.88ms | tok/sec: 150,749 | mfu: 32.23 | epoch: 1 | total time: 33.77m
+step 00593 (88.51%) | loss: 0.088083 | lrm: 0.23 | dt: 3454.92ms | tok/sec: 151,750 | mfu: 32.44 | epoch: 1 | total time: 33.82m
+step 00594 (88.66%) | loss: 0.087949 | lrm: 0.23 | dt: 3461.13ms | tok/sec: 151,479 | mfu: 32.38 | epoch: 1 | total time: 33.88m
+step 00595 (88.81%) | loss: 0.086364 | lrm: 0.22 | dt: 3481.11ms | tok/sec: 150,609 | mfu: 32.20 | epoch: 1 | total time: 33.94m
+step 00596 (88.96%) | loss: 0.086696 | lrm: 0.22 | dt: 3487.78ms | tok/sec: 150,321 | mfu: 32.13 | epoch: 1 | total time: 34.00m
+step 00597 (89.11%) | loss: 0.087292 | lrm: 0.22 | dt: 3483.12ms | tok/sec: 150,522 | mfu: 32.18 | epoch: 1 | total time: 34.06m
+step 00598 (89.26%) | loss: 0.088437 | lrm: 0.21 | dt: 3484.72ms | tok/sec: 150,453 | mfu: 32.16 | epoch: 1 | total time: 34.11m
+step 00599 (89.41%) | loss: 0.088146 | lrm: 0.21 | dt: 3484.98ms | tok/sec: 150,442 | mfu: 32.16 | epoch: 1 | total time: 34.17m
+step 00600 (89.56%) | loss: 0.087202 | lrm: 0.21 | dt: 3484.72ms | tok/sec: 150,453 | mfu: 32.16 | epoch: 1 | total time: 34.23m
+Step 00600 | Validation bpb: 0.1726
+step 00601 (89.71%) | loss: 0.086891 | lrm: 0.21 | dt: 3483.84ms | tok/sec: 150,491 | mfu: 32.17 | epoch: 1 | total time: 34.29m
+step 00602 (89.86%) | loss: 0.086264 | lrm: 0.20 | dt: 3484.42ms | tok/sec: 150,466 | mfu: 32.17 | epoch: 1 | total time: 34.35m
+step 00603 (90.01%) | loss: 0.086704 | lrm: 0.20 | dt: 3485.74ms | tok/sec: 150,409 | mfu: 32.15 | epoch: 1 | total time: 34.41m
+step 00604 (90.16%) | loss: 0.086115 | lrm: 0.20 | dt: 3485.60ms | tok/sec: 150,415 | mfu: 32.15 | epoch: 1 | total time: 34.46m
+step 00605 (90.30%) | loss: 0.086592 | lrm: 0.19 | dt: 3484.79ms | tok/sec: 150,450 | mfu: 32.16 | epoch: 1 | total time: 34.52m
+step 00606 (90.45%) | loss: 0.086836 | lrm: 0.19 | dt: 3485.14ms | tok/sec: 150,435 | mfu: 32.16 | epoch: 1 | total time: 34.58m
+step 00607 (90.60%) | loss: 0.087197 | lrm: 0.19 | dt: 3482.68ms | tok/sec: 150,541 | mfu: 32.18 | epoch: 1 | total time: 34.64m
+step 00608 (90.75%) | loss: 0.088092 | lrm: 0.18 | dt: 3483.72ms | tok/sec: 150,496 | mfu: 32.17 | epoch: 1 | total time: 34.70m
+step 00609 (90.90%) | loss: 0.088159 | lrm: 0.18 | dt: 3483.61ms | tok/sec: 150,501 | mfu: 32.17 | epoch: 1 | total time: 34.75m
+step 00610 (91.05%) | loss: 0.087146 | lrm: 0.18 | dt: 3484.63ms | tok/sec: 150,457 | mfu: 32.16 | epoch: 1 | total time: 34.81m
+step 00611 (91.20%) | loss: 0.088320 | lrm: 0.18 | dt: 3467.19ms | tok/sec: 151,214 | mfu: 32.33 | epoch: 1 | total time: 34.87m
+step 00612 (91.35%) | loss: 0.087531 | lrm: 0.17 | dt: 3486.78ms | tok/sec: 150,364 | mfu: 32.14 | epoch: 1 | total time: 34.93m
+step 00613 (91.50%) | loss: 0.088357 | lrm: 0.17 | dt: 3486.23ms | tok/sec: 150,388 | mfu: 32.15 | epoch: 1 | total time: 34.99m
+step 00614 (91.65%) | loss: 0.089181 | lrm: 0.17 | dt: 3486.79ms | tok/sec: 150,363 | mfu: 32.14 | epoch: 1 | total time: 35.04m
+step 00615 (91.80%) | loss: 0.089716 | lrm: 0.16 | dt: 3487.36ms | tok/sec: 150,339 | mfu: 32.14 | epoch: 1 | total time: 35.10m
+step 00616 (91.94%) | loss: 0.089462 | lrm: 0.16 | dt: 3482.62ms | tok/sec: 150,544 | mfu: 32.18 | epoch: 1 | total time: 35.16m
+step 00617 (92.09%) | loss: 0.089564 | lrm: 0.16 | dt: 3486.61ms | tok/sec: 150,371 | mfu: 32.15 | epoch: 1 | total time: 35.22m
+step 00618 (92.24%) | loss: 0.089585 | lrm: 0.16 | dt: 3488.24ms | tok/sec: 150,301 | mfu: 32.13 | epoch: 1 | total time: 35.28m
+step 00619 (92.39%) | loss: 0.089833 | lrm: 0.15 | dt: 3489.11ms | tok/sec: 150,264 | mfu: 32.12 | epoch: 1 | total time: 35.33m
+step 00620 (92.54%) | loss: 0.090950 | lrm: 0.15 | dt: 3487.91ms | tok/sec: 150,315 | mfu: 32.13 | epoch: 1 | total time: 35.39m
+step 00621 (92.69%) | loss: 0.089551 | lrm: 0.15 | dt: 3485.42ms | tok/sec: 150,423 | mfu: 32.16 | epoch: 1 | total time: 35.45m
+step 00622 (92.84%) | loss: 0.090255 | lrm: 0.14 | dt: 3485.23ms | tok/sec: 150,431 | mfu: 32.16 | epoch: 1 | total time: 35.51m
+step 00623 (92.99%) | loss: 0.090529 | lrm: 0.14 | dt: 3486.97ms | tok/sec: 150,356 | mfu: 32.14 | epoch: 1 | total time: 35.57m
+step 00624 (93.14%) | loss: 0.090854 | lrm: 0.14 | dt: 3486.73ms | tok/sec: 150,366 | mfu: 32.14 | epoch: 1 | total time: 35.62m
+step 00625 (93.29%) | loss: 0.091074 | lrm: 0.13 | dt: 3487.62ms | tok/sec: 150,328 | mfu: 32.14 | epoch: 1 | total time: 35.68m
+step 00626 (93.43%) | loss: 0.090081 | lrm: 0.13 | dt: 3485.91ms | tok/sec: 150,401 | mfu: 32.15 | epoch: 1 | total time: 35.74m
+step 00627 (93.59%) | loss: 0.089389 | lrm: 0.13 | dt: 3484.94ms | tok/sec: 150,444 | mfu: 32.16 | epoch: 1 | total time: 35.80m
+step 00628 (93.73%) | loss: 0.088070 | lrm: 0.13 | dt: 3490.52ms | tok/sec: 150,203 | mfu: 32.11 | epoch: 1 | total time: 35.86m
+step 00629 (93.89%) | loss: 0.087709 | lrm: 0.12 | dt: 3489.33ms | tok/sec: 150,254 | mfu: 32.12 | epoch: 1 | total time: 35.92m
+step 00630 (94.03%) | loss: 0.088635 | lrm: 0.12 | dt: 3486.84ms | tok/sec: 150,361 | mfu: 32.14 | epoch: 1 | total time: 35.97m
+step 00631 (94.18%) | loss: 0.090562 | lrm: 0.12 | dt: 3486.02ms | tok/sec: 150,397 | mfu: 32.15 | epoch: 1 | total time: 36.03m
+step 00632 (94.33%) | loss: 0.090390 | lrm: 0.11 | dt: 3485.95ms | tok/sec: 150,400 | mfu: 32.15 | epoch: 1 | total time: 36.09m
+step 00633 (94.48%) | loss: 0.090335 | lrm: 0.11 | dt: 3484.77ms | tok/sec: 150,451 | mfu: 32.16 | epoch: 1 | total time: 36.15m
+step 00634 (94.63%) | loss: 0.089690 | lrm: 0.11 | dt: 3486.84ms | tok/sec: 150,361 | mfu: 32.14 | epoch: 1 | total time: 36.21m
+step 00635 (94.78%) | loss: 0.089974 | lrm: 0.10 | dt: 3486.67ms | tok/sec: 150,369 | mfu: 32.14 | epoch: 1 | total time: 36.26m
+step 00636 (94.93%) | loss: 0.089620 | lrm: 0.10 | dt: 3473.69ms | tok/sec: 150,931 | mfu: 32.26 | epoch: 1 | total time: 36.32m
+step 00637 (95.08%) | loss: 0.088532 | lrm: 0.10 | dt: 3486.83ms | tok/sec: 150,362 | mfu: 32.14 | epoch: 1 | total time: 36.38m
+step 00638 (95.23%) | loss: 0.087654 | lrm: 0.10 | dt: 3487.03ms | tok/sec: 150,353 | mfu: 32.14 | epoch: 1 | total time: 36.44m
+step 00639 (95.38%) | loss: 0.089567 | lrm: 0.09 | dt: 3489.46ms | tok/sec: 150,248 | mfu: 32.12 | epoch: 1 | total time: 36.50m
+step 00640 (95.53%) | loss: 0.091489 | lrm: 0.09 | dt: 3489.07ms | tok/sec: 150,265 | mfu: 32.12 | epoch: 1 | total time: 36.55m
+step 00641 (95.68%) | loss: 0.090859 | lrm: 0.09 | dt: 3487.04ms | tok/sec: 150,353 | mfu: 32.14 | epoch: 1 | total time: 36.61m
+step 00642 (95.83%) | loss: 0.090647 | lrm: 0.08 | dt: 3484.50ms | tok/sec: 150,463 | mfu: 32.16 | epoch: 1 | total time: 36.67m
+step 00643 (95.97%) | loss: 0.089818 | lrm: 0.08 | dt: 3488.23ms | tok/sec: 150,301 | mfu: 32.13 | epoch: 1 | total time: 36.73m
+step 00644 (96.12%) | loss: 0.088527 | lrm: 0.08 | dt: 3485.85ms | tok/sec: 150,404 | mfu: 32.15 | epoch: 1 | total time: 36.79m
+step 00645 (96.28%) | loss: 0.088107 | lrm: 0.07 | dt: 3480.03ms | tok/sec: 150,656 | mfu: 32.21 | epoch: 1 | total time: 36.84m
+step 00646 (96.42%) | loss: 0.088210 | lrm: 0.07 | dt: 3459.69ms | tok/sec: 151,541 | mfu: 32.40 | epoch: 1 | total time: 36.90m
+step 00647 (96.57%) | loss: 0.087315 | lrm: 0.07 | dt: 3457.62ms | tok/sec: 151,632 | mfu: 32.41 | epoch: 1 | total time: 36.96m
+step 00648 (96.72%) | loss: 0.088277 | lrm: 0.07 | dt: 3441.43ms | tok/sec: 152,345 | mfu: 32.57 | epoch: 1 | total time: 37.02m
+step 00649 (96.87%) | loss: 0.089810 | lrm: 0.06 | dt: 3437.31ms | tok/sec: 152,528 | mfu: 32.61 | epoch: 1 | total time: 37.07m
+step 00650 (97.02%) | loss: 0.090074 | lrm: 0.06 | dt: 3440.22ms | tok/sec: 152,399 | mfu: 32.58 | epoch: 1 | total time: 37.13m
+step 00651 (97.17%) | loss: 0.089417 | lrm: 0.06 | dt: 3438.04ms | tok/sec: 152,496 | mfu: 32.60 | epoch: 1 | total time: 37.19m
+step 00652 (97.32%) | loss: 0.088626 | lrm: 0.05 | dt: 3438.95ms | tok/sec: 152,455 | mfu: 32.59 | epoch: 1 | total time: 37.25m
+step 00653 (97.47%) | loss: 0.088171 | lrm: 0.05 | dt: 3439.01ms | tok/sec: 152,453 | mfu: 32.59 | epoch: 1 | total time: 37.30m
+step 00654 (97.61%) | loss: 0.087652 | lrm: 0.05 | dt: 3449.01ms | tok/sec: 152,010 | mfu: 32.50 | epoch: 1 | total time: 37.36m
+step 00655 (97.76%) | loss: 0.088035 | lrm: 0.04 | dt: 3473.22ms | tok/sec: 150,951 | mfu: 32.27 | epoch: 1 | total time: 37.42m
+step 00656 (97.91%) | loss: 0.086528 | lrm: 0.04 | dt: 3472.23ms | tok/sec: 150,994 | mfu: 32.28 | epoch: 1 | total time: 37.48m
+step 00657 (98.06%) | loss: 0.087661 | lrm: 0.04 | dt: 3472.21ms | tok/sec: 150,995 | mfu: 32.28 | epoch: 1 | total time: 37.54m
+step 00658 (98.21%) | loss: 0.086832 | lrm: 0.04 | dt: 3467.75ms | tok/sec: 151,189 | mfu: 32.32 | epoch: 1 | total time: 37.59m
+step 00659 (98.36%) | loss: 0.087361 | lrm: 0.03 | dt: 3467.27ms | tok/sec: 151,210 | mfu: 32.32 | epoch: 1 | total time: 37.65m
+step 00660 (98.51%) | loss: 0.086070 | lrm: 0.03 | dt: 3467.79ms | tok/sec: 151,187 | mfu: 32.32 | epoch: 1 | total time: 37.71m
+step 00661 (98.66%) | loss: 0.087176 | lrm: 0.03 | dt: 3466.08ms | tok/sec: 151,262 | mfu: 32.34 | epoch: 1 | total time: 37.77m
+step 00662 (98.80%) | loss: 0.086673 | lrm: 0.02 | dt: 3441.36ms | tok/sec: 152,348 | mfu: 32.57 | epoch: 1 | total time: 37.82m
+step 00663 (98.95%) | loss: 0.087951 | lrm: 0.02 | dt: 3473.00ms | tok/sec: 150,960 | mfu: 32.27 | epoch: 1 | total time: 37.88m
+step 00664 (99.10%) | loss: 0.087717 | lrm: 0.02 | dt: 3472.66ms | tok/sec: 150,976 | mfu: 32.27 | epoch: 1 | total time: 37.94m
+step 00665 (99.25%) | loss: 0.087285 | lrm: 0.01 | dt: 3470.15ms | tok/sec: 151,085 | mfu: 32.30 | epoch: 1 | total time: 38.00m
+step 00666 (99.40%) | loss: 0.085717 | lrm: 0.01 | dt: 3475.68ms | tok/sec: 150,844 | mfu: 32.25 | epoch: 1 | total time: 38.06m
+step 00667 (99.55%) | loss: 0.084215 | lrm: 0.01 | dt: 3475.50ms | tok/sec: 150,852 | mfu: 32.25 | epoch: 1 | total time: 38.11m
+step 00668 (99.70%) | loss: 0.085138 | lrm: 0.01 | dt: 3473.28ms | tok/sec: 150,949 | mfu: 32.27 | epoch: 1 | total time: 38.17m
+step 00669 (99.85%) | loss: 0.086287 | lrm: 0.00 | dt: 3473.87ms | tok/sec: 150,923 | mfu: 32.26 | epoch: 1 | total time: 38.23m
+step 00670 (99.99%) | loss: 0.084727 | lrm: 0.00 | dt: 3474.16ms | tok/sec: 150,910 | mfu: 32.26 | epoch: 2 | total time: 38.29m
+step 00671 (100.00%) | loss: 0.083896 | lrm: 0.00 | dt: 3472.74ms | tok/sec: 150,972 | mfu: 32.27 | epoch: 2 | total time: 38.34m
+Step 00671 | Validation bpb: 0.1758
+  [256/400] running accuracy 30.08% | 16s
+  [400/400] running accuracy 31.00% | 25s
+Step 00671 | validation suite:
+              code/mbpp_easy:   3.23%  (n=62)
+            code/python_math:  72.80%  (n=125)
+             math/arithmetic:   8.87%  (n=124)
+             math/gsm8k_easy:  22.47%  (n=89)
+                 family code:  38.01%
+                 family math:  15.67%
+                 FINAL SCORE:  26.84
+Peak memory usage: 9453.46MiB
+Total training time: 38.34m
+Minimum validation bpb: 0.1726
+Training FLOPs of this run: 2.722e+17 | cumulative incl. parents: 2.707e+18
+2026-12-12 21:39:25,952 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 21:39:25,953 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_COMBO with step 671
+2026-12-12 21:39:26,354 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:d12_fs_fw70_fm30__F_COMBO | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 11.72% | 13s
+  [512/638] running accuracy 32.42% | 24s
+  [638/638] running accuracy 30.88% | 33s
+================================================================================
+              code/mbpp_easy:   3.30%  (n=91)
+            code/python_math:  72.00%  (n=200)
+             math/arithmetic:   8.00%  (n=200)
+             math/gsm8k_easy:  23.13%  (n=147)
+                 family code:  37.65%
+                 family math:  15.56%
+                 FINAL SCORE:  26.61
+--------------------------------------------------------------------------------
+      inference tokens: mean 188 / max 589 per problem (allowance 16,384; inference FLOPs, not charged: 4.22e+10 per problem)
+            C_pretrain: 2.434e+18 FLOPs ( 81.14% of budget)
+                 C_SFT: 2.722e+17 FLOPs (  9.07% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 2.707e+18 FLOPs ( 90.22% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 33s
+Wrote results/sft/d12_fs_fw70_fm30__F_COMBO.json
+Wrote results/sft/d12_fs_fw70_fm30__F_COMBO_outputs.jsonl
+{
+ "arithmetic": {
+  "acc": 0.08,
+  "right_magnitude": 82,
+  "copied_number_from_question": 55,
+  "far_off": 36,
+  "correct": 16,
+  "close_<10%": 4,
+  "degenerate_number": 3,
+  "sign_error": 3,
+  "no_answer": 1
+ },
+ "gsm8k_easy": {
+  "acc": 0.231,
+  "right_magnitude": 77,
+  "correct": 34,
+  "far_off": 22,
+  "copied_number_from_question": 10,
+  "close_<10%": 3,
+  "degenerate_number": 1
+ },
+ "python_math": {
+  "acc": 0.72,
+  "correct": 144,
+  "wrong:wrong_computation": 50,
+  "wrong:returns_a_number_from_question": 6
+ },
+ "mbpp_easy": {
+  "acc": 0.033,
+  "wrong:fails_visible_test": 21,
+  "runtime:TypeError": 18,
+  "syntax:other": 17,
+  "runtime:NameError": 11,
+  "syntax:degenerate_repetition": 6,
+  "syntax:truncated_at_512": 4,
+  "correct": 3,
+  "passes_visible_fails_hidden": 3,
+  "runtime:AttributeError": 3,
+  "runtime:ZeroDivisionError": 2,
+  "runtime:UnboundLocalError": 2,
+  "runtime:RecursionError": 1
+ }
+}
+{"1d composite (a op b) op c": {"correct": 1, "n": 13}, "2d minus": {"correct": 4, "n": 37}, "2d plus": {"correct": 3, "n": 39}, "2d times": {"correct": 4, "n": 43}, "3d minus": {"correct": 4, "n": 33}, "3d plus": {"correct": 0, "n": 35}}
+Wrote results/analysis/d12_fs_fw70_fm30__F_COMBO/summary.json and results/analysis/d12_fs_fw70_fm30__F_COMBO/report.md
+2026-12-12 21:40:06,833 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 21:40:06,833 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/vdimitro/nanochat/chatsft_checkpoints/d12_fs_fw70_fm30__F_COMBO with step 671
+2026-12-12 21:40:07,209 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Wrote 160 raw generations to results/raw/d12_fs_fw70_fm30__F_COMBO_raw.jsonl
+      subset | n | correct | uses calculator | has #### | hit max tokens | mean gen. tokens
+  arithmetic | 40 | 4 | 32 | 35 | 5 | 170
+  gsm8k_easy | 40 | 10 | 39 | 40 | 0 | 106
+   mbpp_easy | 40 | 3 | 0 | 0 | 9 | 179
+ python_math | 40 | 30 | 0 | 0 | 0 | 132
+| run | arithmetic | gsm8k_easy | python_math | mbpp_easy | final | C_SFT | arith: uses calc. (raw n=40) | arith: copies operand | mbpp: valid syntax | mbpp: runs cleanly | hit 512 tok |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| d12_fs_fw70_fm30__F_x2 | 3.0 | 19.7 | 69.5 | 8.8 | 25.25 | 3.0e+17 | 0/40 | 44% | 88% | 46% | 13% |
+| d12_fs_fw70_fm30__F_COMBO | 8.0 | 23.1 | 72.0 | 3.3 | 26.61 | 2.7e+17 | 32/40 | 28% | 70% | 30% | 7% |
+
+Noise: val sampling alone = ±1.7 pts on the final score (95%); SFT rerun gap measured at 1.2 pts (B0_rep).
+FINISHED AT sam 12 déc 2026 21:40:28 CET
