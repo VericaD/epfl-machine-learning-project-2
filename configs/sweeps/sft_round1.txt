@@ -1,4 +1,4 @@
-# SFT round 1 on d12_baseline. One change vs the baseline mixture per line.
+# SFT round 1 on d12_baseline. One change vs the baseline mixture per line. Job 5241895 (ebarde: holds d12_baseline).
 # Baseline: gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1  (tinygsm = 21K rows)
 # Format: <name> <mixture>   (source:epochs; 0.25 = first 25% of the source)
 B0_rep            gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1

@@ -1,6 +1,6 @@
 # Round 4c on the FineMath base d12_fs_fw70_fm30 (vdimitro) = the candidate final base. Final SFT candidates, part 1.
 # R on this base = 23.91. Each pipeline: C_pretrain 2.434e18 + C_SFT <= 3.0e17 -> <= 2.73e18 < B.
-#   sbatch --export=ALL,BASE_TAG=d12_fs_fw70_fm30 runs/sft_sweep.run configs/sweeps/sft_round4c.txt
+#   sbatch --export=ALL,BASE_TAG=d12_fs_fw70_fm30 runs/sft_sweep.run configs/sweeps/sft_round4c.txt          -> job 5286757
 F_R_rep           gsm8k:4,mbpp:8,tinygsm_700k:1,smoltalk:1
 F_H4              gsm8k:4,mbpp:8,tinygsm_700k:1
 F_H5              gsm8k:4,mbpp:8,tinygsm_700k:1,gsm8k_short:8
