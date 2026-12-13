@@ -1,0 +1,99 @@
+{
+  "outputs": "results/sft/d12_baseline__H2_700k_outputs.jsonl",
+  "subsets": {
+    "arithmetic": {
+      "n": 200,
+      "correct": 9,
+      "categories": {
+        "right_magnitude": 89,
+        "copied_number_from_question": 44,
+        "far_off": 40,
+        "close_<10%": 17,
+        "correct": 9,
+        "degenerate_number": 1
+      },
+      "truncated_512": 37,
+      "accuracy": 0.045,
+      "tokens_mean": 230.985,
+      "tokens_median": 172
+    },
+    "gsm8k_easy": {
+      "n": 147,
+      "correct": 20,
+      "categories": {
+        "right_magnitude": 90,
+        "correct": 20,
+        "far_off": 19,
+        "copied_number_from_question": 14,
+        "close_<10%": 4
+      },
+      "truncated_512": 6,
+      "accuracy": 0.1360544217687075,
+      "tokens_mean": 189.95238095238096,
+      "tokens_median": 167
+    },
+    "python_math": {
+      "n": 200,
+      "correct": 131,
+      "categories": {
+        "correct": 131,
+        "wrong:wrong_computation": 56,
+        "wrong:returns_a_number_from_question": 10,
+        "runtime:NameError": 1,
+        "runtime:ZeroDivisionError": 1,
+        "syntax:other": 1
+      },
+      "truncated_512": 0,
+      "accuracy": 0.655,
+      "tokens_mean": 181.85,
+      "tokens_median": 179
+    },
+    "mbpp_easy": {
+      "n": 91,
+      "correct": 1,
+      "categories": {
+        "wrong:fails_visible_test": 25,
+        "runtime:TypeError": 21,
+        "syntax:other": 19,
+        "syntax:degenerate_repetition": 10,
+        "passes_visible_fails_hidden": 5,
+        "runtime:NameError": 3,
+        "runtime:IndexError": 2,
+        "runtime:UnboundLocalError": 2,
+        "runtime:timeout": 2,
+        "runtime:SyntaxError": 1,
+        "correct": 1
+      },
+      "truncated_512": 13,
+      "accuracy": 0.01098901098901099,
+      "tokens_mean": 225.06593406593407,
+      "tokens_median": 162
+    }
+  },
+  "arithmetic_by_type": {
+    "1d composite (a op b) op c": {
+      "correct": 2,
+      "n": 13
+    },
+    "2d minus": {
+      "correct": 1,
+      "n": 37
+    },
+    "2d plus": {
+      "correct": 3,
+      "n": 39
+    },
+    "2d times": {
+      "correct": 3,
+      "n": 43
+    },
+    "3d minus": {
+      "correct": 0,
+      "n": 33
+    },
+    "3d plus": {
+      "correct": 0,
+      "n": 35
+    }
+  }
+}
