@@ -1,0 +1,14 @@
+{
+  "comment": "Data of the submitted model (runs/experiment.sh). Same source names and specs as configs/data/data_exp.json, so the fingerprints match the round-4 runs. fineweb (4 files) only trains the fixed tokenizer. Pretraining: fineweb6 70% + finemath 30% (H6). SFT (COMBO): gsm8k x4, mbpp x8, tinygsm_700k x2 (H1), gsm8k_short x8 (GSM8K train problems with 1-2 calculator calls, my_filters:gsm8k_le2_calls), no SmolTalk (H4).",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "fineweb6": {"registry": "fineweb", "num_shards": 6},
+    "finemath": {"registry": "finemath", "num_shards": 8}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm_700k": {"registry": "tinygsm"},
+    "gsm8k_short": {"registry": "gsm8k", "filter": "my_filters:gsm8k_le2_calls"}
+  }
+}
