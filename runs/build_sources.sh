@@ -22,8 +22,17 @@ if m is None:
     sys.exit(f"[check] {name}: no manifest")
 root, n = source_root(name, kind), m["counts"]["train"]
 if kind == "sft":
-    path = os.path.join(root, "train.jsonl")
-    got = sum(1 for _ in open(path)) if os.path.exists(path) else 0
+    # count only real conversations: in round 4 an old broken build held 2,451 EMPTY lines, which a plain line count
+    # accepted while chat_sft (tasks/customjson.py skips blank lines) loaded 0 rows
+    import json
+    path, got = os.path.join(root, "train.jsonl"), 0
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    got += bool(line.strip()) and bool(json.loads(line).get("messages"))
+                except (json.JSONDecodeError, AttributeError):
+                    pass
     ok = got == n > 0
 else:
     got = len(glob.glob(os.path.join(root, "train", "*.parquet")))
