@@ -242,7 +242,7 @@ def main():
     args = p.parse_args()
 
     if args.compare:
-        # accuracies (%) + diagnostics chosen after round 1 (see report/BROUILLON_RAPPORT.md):
+        # accuracies (%) + diagnostics chosen after round 1 (see the report):
         #   C_SFT (more SFT data = more steps: a confound), arithmetic calculator use (raw traces, if dumped),
         #   mbpp valid syntax / runs cleanly (accuracy is ~0), generations cut at 512 tokens
         diag_names = ["C_SFT", "arith: uses calc. (raw n=40)", "arith: copies operand",
