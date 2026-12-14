@@ -1,5 +1,5 @@
 {
-  "team": "<team name>",
+  "team": "The Machine Learners",
   "sources": [
     {
       "name": "finemath",
@@ -11,7 +11,7 @@
       "train_docs": 835433,
       "contaminated_removed": 7,
       "data_flops": 0.0,
-      "how_used": "<fill in>"
+      "how_used": "Pretraining: 30% of the 3.15B pretraining tokens (token proportion). FineMath-4+, 8 files: 835,433 training documents; decontamination removed 7. FineMath starts a second epoch at step 5231 of 6000, so the last 12.8% of the steps re-read it."
     },
     {
       "name": "fineweb6",
@@ -23,7 +23,7 @@
       "train_docs": 6264401,
       "contaminated_removed": 0,
       "data_flops": 0.0,
-      "how_used": "<fill in>"
+      "how_used": "Pretraining: 70% of the 3.15B pretraining tokens (token proportion). FineWeb 10BT sample, 6 files: 6,264,401 training documents after exact deduplication (9,303 duplicates removed); decontamination removed 0. Seen once."
     },
     {
       "name": "gsm8k",
@@ -34,7 +34,7 @@
       "train_docs": 7100,
       "contaminated_removed": 0,
       "data_flops": 0.0,
-      "how_used": "<fill in>"
+      "how_used": "SFT, repeated 4 times: GSM8K train split, 7,100 problems with calculator tool calls (373 more are the pipeline's own val split). Decontamination removed 0."
     },
     {
       "name": "gsm8k_short",
@@ -46,7 +46,7 @@
       "train_docs": 2451,
       "contaminated_removed": 0,
       "data_flops": 0.0,
-      "how_used": "<fill in>"
+      "how_used": "SFT, repeated 8 times: a selection of the GSM8K train problems whose solution uses one or two calculator calls (filter my_filters:gsm8k_le2_calls; no text is changed or created), 2,451 problems."
     },
     {
       "name": "mbpp",
@@ -57,7 +57,7 @@
       "train_docs": 446,
       "contaminated_removed": 5,
       "data_flops": 0.0,
-      "how_used": "<fill in>"
+      "how_used": "SFT, repeated 8 times: MBPP train/prompt/validation splits (never the test split), 446 problems; decontamination removed 5."
     },
     {
       "name": "tinygsm_700k",
@@ -68,9 +68,9 @@
       "train_docs": 679132,
       "contaminated_removed": 1,
       "data_flops": 0.0,
-      "how_used": "<fill in>"
+      "how_used": "SFT, repeated 2 times: the whole TinyGSM shard of the catalog, 679,132 problems with Python solutions after exact deduplication (17,197 duplicates removed); decontamination removed 1."
     }
   ],
-  "notes": "<anything the graders should know about your data: selection, filtering, dedup, repetition, mixtures, ...>",
+  "notes": "All training data comes from the course catalog and is built with the standard pipeline (exact deduplication, 13/8-word n-gram decontamination against the validation suite, seeded train/val split). Pretraining: fineweb6 0.7 + finemath 0.3 (token proportions), 6000 steps x 512 x 1024 = 3.15B tokens. SFT: one pass over gsm8k:4, mbpp:8, tinygsm_700k:2, gsm8k_short:8 (1,409,840 rows, 671 steps). The only selection is the rule-based filter my_filters:gsm8k_le2_calls (GSM8K train problems with at most 2 calculator calls); no model was used to select data, so C_data = 0. The source 'fineweb' (4 files, 4,182,360 documents) is built only to train the fixed tokenizer and is not in the lineage of the weights. Not used in the final model, after being tested and rejected: SmolTalk (makes the model answer short math questions as a chatbot), MetaMathQA (no gain at 680K TinyGSM rows), CodeParrot in pretraining (no gain after SFT); Magicoder was not used. Decontamination removed 13 training documents in total (7 FineMath, 5 MBPP, 1 TinyGSM). The data and their fingerprints are identical to those of our experiment runs; runs/experiment.sh checks them.",
   "data_flops": 0.0
 }
