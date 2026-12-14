@@ -1,0 +1,90 @@
+{
+  "step": 671,
+  "val_bpb": 0.17923171925159515,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "base",
+    "model_tag": "d12_final",
+    "model_step": null,
+    "output_tag": "d12_final",
+    "load_optimizer": 1,
+    "num_iterations": -1,
+    "max_seq_len": null,
+    "device_batch_size": 16,
+    "batch_size": null,
+    "embedding_lr": null,
+    "unembedding_lr": null,
+    "matrix_lr": null,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": 0,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": -1,
+    "mixture": "gsm8k:4,mbpp:8,tinygsm_700k:2,gsm8k_short:8"
+  },
+  "max_seq_len": 1024,
+  "device_batch_size": 16,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "fcd30ff896894e0e973732bad6107207",
+        "stage": "base_train",
+        "flops": 2.434327350607872e+18,
+        "finished_at": "2026-12-14T02:19:04+00:00",
+        "run": "dummy",
+        "model_tag": "d12_final",
+        "step": 6000,
+        "tokens": 3145728000,
+        "mixture": {
+          "fineweb6": 0.7,
+          "finemath": 0.3
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb6": "dd663ceed59d57b997c81b4f54315804f027970501277884038339bb48a21971",
+            "finemath": "5f89612bf9f81e0cb5f461f1c310f8b8c10b2e03ca22e3af4ce129c6d1cdd6ae"
+          }
+        }
+      },
+      {
+        "uid": "c7fd0c1dcaf840d8826cd97d08ba779d",
+        "stage": "sft",
+        "flops": 2.7223894204298035e+17,
+        "finished_at": "2026-12-14T02:59:58+00:00",
+        "run": "dummy",
+        "model_tag": "d12_final",
+        "step": 671,
+        "tokens": 351797248,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm_700k:2,gsm8k_short:8",
+        "parent": "base:d12_final:None",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm_700k": "f7253d358440d3ef82aa0a6ed747c9dd78f1e1d93600ac40ec7dc317adc0e29f",
+            "gsm8k_short": "80bb791cf665eab9b8c030d006cb62d569a3bda787d3dd6397030aabbc32bc42"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.7065662926508524e+18
+  }
+}
