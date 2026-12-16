@@ -1,0 +1,80 @@
+#!/bin/bash
+#SBATCH --job-name=rl_ablation
+#SBATCH --account=cs-433
+#SBATCH --qos=academic
+#SBATCH --partition=l40s
+#SBATCH --gres=gpu:1
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=46G
+#SBATCH --time=05:00:00
+#SBATCH --output=logs/%j_rl_ablation.out
+#SBATCH --error=logs/%j_rl_ablation.out
+# ABLATION (not in the lineage of the submitted model): the fixed RL stage on top of the final SFT checkpoint.
+#
+# Why: RL is the only stage we never tried, and the submitted model leaves 9.8% of B unused. RL is cheap (the handout
+# measures 2.1e16 FLOPs = 0.7% of B for 1e7 math + 1e7 code tokens on a d12, ~1 h on an A100), and its math reward is
+# "the final number is right": exactly what our SFT models miss on `arithmetic`, where they compute the right number
+# and then keep writing (report: H4, H5). The RL pipeline is fixed: we only choose the token budgets and the start.
+#
+# Design: a PAIRED comparison. The SFT parent and its RL child are evaluated in the same job, on the same checkpoint,
+# so the noise of pretraining and SFT reruns (report §2) does not enter the comparison.
+#
+# Reading, fixed on 2026-12-16 BEFORE the result:
+#   - the result is reported as an ablation whatever it is (a negative result is a result);
+#   - RL counts as an improvement only if the final score of rl: beats its own SFT parent by more than 2.5 points
+#     (our noise threshold) AND arithmetic rises (the failure RL targets);
+#   - the submitted model (sft:d12_final, job 5313168) changes only if both hold AND the team still has time to put RL
+#     into runs/experiment.sh and rerun it from scratch before the deadline. Otherwise it stays as it is.
+#
+# Run it after runs/run_experiment.run, from the repo root, on the same NANOCHAT_BASE_DIR (it reuses sft:d12_final):
+#   sbatch --dependency=afterok:<experiment job> runs/rl_ablation.run
+#   sbatch runs/rl_ablation.run d12_final 1e7 0          # math only
+# Outputs: results/rl/ (scores, outputs, comparison), results/analysis/<tag>/, results/raw/ (40 full answers/subset).
+
+set -e
+cd "$SLURM_SUBMIT_DIR"
+# Refuse to spend another allocation's GPU hours: sbatch without --account uses the user's DEFAULT account,
+# which on Kuma is not necessarily the course's (check: sacctmgr -nP show user $USER format=defaultaccount).
+if [ -n "$SLURM_JOB_ID" ] && [ "$SLURM_JOB_ACCOUNT" != "cs-433" ]; then
+    echo "ABORT: job billed to '$SLURM_JOB_ACCOUNT', not cs-433. Resubmit with --account=cs-433 --qos=academic." >&2
+    exit 1
+fi
+SFT_TAG="${1:-d12_final}"
+MATH_TOKENS="${2:-1e7}"
+CODE_TOKENS="${3:-1e7}"
+SCRATCH_DIR="${SCRATCH:-/scratch/$USER}"
+export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$SCRATCH_DIR/nanochat_repro}"   # where run_experiment.run trained
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$SCRATCH_DIR/uv-cache}"
+export PATH="$HOME/.local/bin:$PATH"
+export OMP_NUM_THREADS=1
+source .venv/bin/activate
+RL_TAG="${SFT_TAG}__rl_m${MATH_TOKENS}_c${CODE_TOKENS}"
+mkdir -p results/rl results/raw
+echo "STARTING AT $(date) on $(hostname) | account=$SLURM_JOB_ACCOUNT | NANOCHAT_BASE_DIR=$NANOCHAT_BASE_DIR"
+echo "sft:$SFT_TAG -> rl:$RL_TAG | math tokens=$MATH_TOKENS | code tokens=$CODE_TOKENS"
+nvidia-smi
+
+# 1. The fixed RL problems (GSM8K train, TinyGSM 50K, MBPP; CPU, a few minutes, skipped if already built)
+python -m scripts.prepare_data --rl
+
+# 2. RL from the final SFT checkpoint. Its ledger inherits the parent's, so the evaluation reports the new C_total.
+python -m scripts.chat_rl --model-tag="$SFT_TAG" --output-tag="$RL_TAG" \
+    --math-tokens="$MATH_TOKENS" --code-tokens="$CODE_TOKENS" --run=dummy
+
+# 3. Official evaluation of the parent AND the child, in the same job (greedy, the official solver)
+python -m scripts.evaluate --model "sft:$SFT_TAG" \
+    --output "results/rl/${SFT_TAG}__sft_parent.json" --save-outputs "results/rl/${SFT_TAG}__sft_parent_outputs.jsonl"
+python -m scripts.evaluate --model "rl:$RL_TAG" \
+    --output "results/rl/${RL_TAG}.json" --save-outputs "results/rl/${RL_TAG}_outputs.jsonl"
+
+# 4. Error analysis and full answers (calculator calls and where the model stops are lost by --save-outputs)
+python -m analysis.error_analysis --outputs "results/rl/${RL_TAG}_outputs.jsonl" --out "results/analysis/${RL_TAG}"
+python -m analysis.dump_generations --model "sft:$SFT_TAG" --per-subset 40 --out "results/raw/${SFT_TAG}__sft_parent_raw.jsonl"
+python -m analysis.dump_generations --model "rl:$RL_TAG" --per-subset 40 --out "results/raw/${RL_TAG}_raw.jsonl"
+
+# 5. Side by side, with the 95% sampling interval of each final score
+python -m analysis.error_analysis --compare "results/rl/${SFT_TAG}__sft_parent_outputs.jsonl" "results/rl/${RL_TAG}_outputs.jsonl" \
+    | tee "results/rl/${RL_TAG}_comparison.md"
+echo "FINISHED AT $(date)"

@@ -24,8 +24,10 @@ problem). Each of the four subsets counts for 25% of the final score.
 
 - **Compute of the submitted model:** pretraining 2.434e18 FLOPs (81.1%), SFT 2.722e17 (9.1%), RL 0.
   We used no model to select data, so the declared data cost C_data is 0.
-- **Noise:** we trained this recipe three times (26.61, 28.91 and 27.73). Mean ± standard deviation: **27.75 ± 1.15**.
-- **Report:** the 4-page PDF report explains every choice, with the ablations behind it.
+- **Noise:** we trained this recipe four times (26.61, 28.91, 27.73 and 25.49; the last two are complete rebuilds by
+  `runs/experiment.sh`, jobs 5313168 and 5341982). Mean ± standard deviation: **27.18 ± 1.47**.
+- **Report:** [report/report.pdf](report/report.pdf) (4 pages + appendix) explains every choice, with the ablations
+  behind it.
 
 **The recipe** (all data comes from the course catalog):
 
@@ -120,8 +122,8 @@ In the output (or in `logs/<job id>_experiment.out`):
   C_total: 2.707e+18 FLOPs ( 90.22% of budget B=3.0e+18)
    status: OK, within budget
   ```
-- `FINAL SCORE:` close to **27.7**. GPU training is not bit-for-bit reproducible: our three runs of this recipe
-  scored between 26.6 and 28.9;
+- `FINAL SCORE:` close to **27.7**. GPU training is not bit-for-bit reproducible: our four runs of this recipe
+  scored between 25.5 and 28.9;
 - `OK: estimates match the measured FLOPs` (from `check_flops`), then `experiment.sh finished at …`.
 
 **Note on the runner version.** The submitted weights come from job 5313168, which ran `runs/experiment.sh` as it
@@ -235,7 +237,8 @@ What we **added** to the starter kit:
 │   ├── sft_sweep.run         # exploration: several SFT mixtures on one pretrained model
 │   ├── pretrain_mix.run      # exploration: pretraining on one mixture, then a fixed SFT
 │   ├── eval_sft_ckpts.run    # exploration: evaluates every saved checkpoint of an SFT run
-│   └── run_baseline.run      # SLURM wrapper of the starter's runs/baseline.sh
+│   ├── run_baseline.run      # SLURM wrapper of the starter's runs/baseline.sh
+│   └── rl_ablation.run       # test of the kit's RL stage on a final checkpoint (not used in the submitted model)
 ├── analysis/
 │   ├── error_analysis.py     # sorts every wrong answer by error type; comparison tables
 │   └── dump_generations.py   # regenerates full answers (40 per subset) to see calculator use
@@ -264,6 +267,8 @@ Every number comes from a file in [results/](results/), and every job left its l
 |---|---|
 | Submitted model: scores and compute ledger | [results/final/d12_final.json](results/final/d12_final.json), [logs/5313168_experiment.out](logs/5313168_experiment.out) |
 | Submitted model: error analysis | [results/analysis/d12_final/report.md](results/analysis/d12_final/report.md) |
+| Second rebuild of the submitted recipe (job 5341982) | [results/final/d12_final_repro2.json](results/final/d12_final_repro2.json), [logs/5341982_experiment.out](logs/5341982_experiment.out) |
+| RL test, not used in the submitted model (job 5345509) | [results/rl/](results/rl/), [logs/5345509_rl_ablation.out](logs/5345509_rl_ablation.out) |
 | Baseline | [results/d12_baseline.json](results/d12_baseline.json), [logs/5219568.out](logs/5219568.out) |
 | One summary table per wave | [round1](results/round1_summary.md), [H3](results/h3_summary.md), [round2](results/round2_summary.md), [round3](results/round3_summary.md), [round4](results/round4_summary.md) |
 | Round 5 (final choice) | [results/sft/d12_fs_fw70_fm30__final_confirm_comparison.md](results/sft/d12_fs_fw70_fm30__final_confirm_comparison.md), [results/sft/d12_baseline__sft_round4e_comparison.md](results/sft/d12_baseline__sft_round4e_comparison.md) |
