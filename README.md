@@ -149,6 +149,14 @@ excludes them. They are on the EPFL cluster, in the directory of the reproducibi
 - `/scratch/ebarde/nanochat_repro/base_checkpoints/d12_final/`: the pretrained model;
 - the cluster copy of `submission/policy/`: the packaged model (`model_000671.pt` and `tokenizer/token_bytes.pt`).
 
+> **Weights temporarily unavailable.** On 17 December 2026 the EPFL clusters (SCITAS) were shut down for security
+> updates. We will upload the weights to this shared Google Drive folder as soon as access is back:
+> **https://drive.google.com/drive/folders/1PS37dzhtmYFDNpPPTYuBgH1kZDvHzg91?usp=sharing**
+>
+> The folder will contain `model_000671.pt` (the submitted SFT model), `tokenizer/token_bytes.pt`, and the pretrained
+> model `model_006000.pt`. To evaluate the submitted model, put `model_000671.pt` in `submission/policy/` and
+> `token_bytes.pt` in `submission/policy/tokenizer/`, then run the command below.
+
 Git holds the rest of [submission/](submission/): the data card, the data manifest (fingerprint of every source), a
 copy of the runner, and `policy/meta_000671.json`, the model configuration with its **compute ledger** (the FLOPs of
 each training stage).
