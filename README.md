@@ -1,4 +1,4 @@
-# Choosing training data under a compute budget
+# What a Small Model Reads Matters More Than How Long It Reads: Choosing Training Data Under a Compute Budget
 
 CS-433 Machine Learning (EPFL), Project 2, Option A: "Build your own LLM under a compute budget".
 
